@@ -5,7 +5,7 @@ status: active
 tags: [domaine, github, hebergement]
 created: 2026-12-07
 updated: 2026-12-07
-summary: "Domaine chez OVH, dépôt privé pour la mémoire, dépôt public séparé proposé pour le site."
+summary: "Domaine chez OVH, dépôt privé pour la mémoire, dépôt public NotFromParis/lfcloud pour le site (GitHub Pages)."
 related: [adr-0001-shared-markdown-memory, site-vitrine]
 author: claude
 ---
@@ -26,11 +26,17 @@ author: claude
 Sur `LF-CLOUD`, les changements vont **directement sur `main`**, sans branche à part
 (demande d'Axel). S'il existe une branche temporaire, la supprimer après fusion.
 
-## Proposé, pas encore validé
+## Site en ligne (2026-12-07)
 
-- Un dépôt **public** `lfcloud` uniquement pour le site, publié avec GitHub Pages, car
-  GitHub Pages gratuit demande un dépôt public. Ce dépôt n'existait pas au 2026-12-07.
-- DNS d'OVH à pointer vers GitHub Pages.
+- Dépôt **public** `NotFromParis/lfcloud` : uniquement le site, publié par GitHub Pages
+  (branche `main`, racine). Aucune note ni mémoire dedans.
+- La source de travail reste `site/` du dépôt privé ; copier vers le dépôt public une fois
+  validé. `contact.php` n'y est pas copié.
+- Zone DNS OVH : 4 enregistrements A vers GitHub Pages (185.199.108.153 à 111.153) et
+  `www` en CNAME vers `notfromparis.github.io.`. MX, SPF et DKIM inchangés.
+- `http://lfcloud.fr` répond. HTTPS pas encore activé : attendre la vérification DNS de
+  GitHub puis cocher « Enforce HTTPS » dans Settings > Pages.
+- Retour arrière possible : historique de la zone DNS chez OVH (version du 7 déc., 19:22).
 
 ## Limite
 

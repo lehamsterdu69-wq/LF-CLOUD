@@ -14,10 +14,12 @@ author: claude
 
 ## Site et domaine
 
-- [ ] Créer le dépôt public du site (voir [[domaine-et-depots]]).
+- [x] Créer le dépôt public du site (voir [[domaine-et-depots]]).
 - [x] Refaire le design avec le skill « impeccable » : dossier `site/` (voir [[site-vitrine]]).
-- [ ] Ajouter les mentions légales et publier.
-- [ ] Pointer `lfcloud.fr` vers l'hébergement.
+- [x] Publier le site.
+- [ ] Ajouter les mentions légales.
+- [x] Pointer `lfcloud.fr` vers l'hébergement.
+- [ ] Activer « Enforce HTTPS » sur GitHub Pages.
 - [x] Boîtes des associés et redirection `contact@lfcloud.fr`.
 - [ ] Tester la réception sur `contact@lfcloud.fr`.
 - [ ] Donner à Éloi un accès OVH (contact technique du domaine).
