@@ -1,0 +1,43 @@
+# Envoie le contenu de site/ sur l'hébergement OVH de lfcloud.fr.
+name: Envoyer le site sur OVH
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/ovh.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ovh
+
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    env:
+      HOTE: ftp.cluster129.hosting.ovh.net
+      LOGIN: ${{ secrets.OVH_FTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Envoi par SFTP
+        run: |
+          set -euo pipefail
+          if [ -z "$LOGIN" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::Secrets OVH_FTP_USER ou OVH_FTP_PASSWORD absents."
+            exit 1
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp > /dev/null
+          mkdir envoi
+          cp -r site/. envoi/
+          cp site/aero/LICENSE-react-bits.md envoi/
+          rm -rf envoi/aero envoi/.nojekyll
+          lftp -c "set cmd:fail-exit yes; set net:max-retries 2;
+            set sftp:connect-program 'ssh -a -x -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/ovh_known_hosts -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o PubkeyAuthentication=no';
+            open --user $LOGIN --env-password sftp://$HOTE;
+            mirror --reverse --no-perms --verbose envoi www"
