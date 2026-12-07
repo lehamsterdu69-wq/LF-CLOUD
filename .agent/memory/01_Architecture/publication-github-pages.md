@@ -43,3 +43,10 @@ Pro ou supérieur.
 - le graphe n'est pas versionné : il est reconstruit à chaque déploiement ;
 - le site est statique et sans authentification : il ne publie que ce que la mémoire contient,
   donc aucun secret ne doit y être écrit.
+
+## Constat du 2026-12-07
+
+Pages n'est pas activé sur le dépôt : le workflow échoue à chaque push (`Get Pages site
+failed`). Rien n'a été modifié. Le site de l'entreprise n'en dépend pas : il est chez OVH
+([[hebergement-ovh]]).
+

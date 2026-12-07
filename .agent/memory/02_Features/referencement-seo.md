@@ -1,0 +1,67 @@
+---
+title: "Référencement Google (SEO)"
+type: feature
+status: active
+tags: [seo, google, search-console, lyon]
+created: 2026-12-07
+updated: 2026-12-07
+summary: "Positionnement visé, pages et mots-clés, balisage technique et suivi dans Google Search Console."
+related: [site-vitrine, clients-cibles, offre-et-tarifs, zone-dns-lfcloud]
+author: claude
+---
+
+# Référencement Google (SEO)
+
+## Positionnement
+
+Beaucoup d'agences IA à Lyon visent des projets chers (certaines à partir de 10 000 €).
+LF Cloud vise le créneau **abordable et de proximité** : TPE et PME, cabinets tenus au secret
+professionnel (IA en local), artisans et commerçants.
+
+## Pages et requêtes visées
+
+| Page | Requête principale |
+| --- | --- |
+| `/` | prestataire IA Lyon entreprise |
+| `/audit-ia-lyon/` | audit IA Lyon |
+| `/assistant-ia-entreprise/` | assistant IA sur mesure entreprise |
+| `/ia-locale-entreprise/` | IA locale, LLM sur site, confidentialité |
+| `/formation-ia-entreprise-lyon/` | formation IA équipes Lyon |
+| `/creation-site-internet-lyon/` | création site internet Lyon pas cher |
+| `/automatisation-ia-pme/` | automatisation IA TPE PME |
+| `/ia-cabinets-avocats-experts-comptables/` | IA cabinet avocat, expert-comptable |
+| `/ia-artisans-commercants/` | IA artisan, commerçant |
+| `/faq/` | questions fréquentes IA en entreprise |
+
+Plus `/mentions-legales/`.
+
+## En place
+
+- Titre et description uniques, un seul `h1` par page, adresse canonique, balises Open Graph
+  et image de partage `assets/partage.png`.
+- Données structurées JSON-LD : `Organization`, `WebSite`, `Service`, `BreadcrumbList`,
+  `FAQPage`.
+- `sitemap.xml` (11 adresses), `robots.txt`, compression et cache dans `.htaccess`, liens
+  internes entre pages et pied de page.
+
+## Règles
+
+- Uniquement des faits vrais : pas de clients, d'avis, de labels ou de chiffres inventés
+  (pas de Qualiopi, pas de financement OPCO).
+- Pas de pages quasi identiques par ville ou par métier : Google les traite comme du spam.
+- Pas de numéro de téléphone dans les données structurées ni sur les nouvelles pages.
+
+## Google Search Console
+
+Propriété de type « Domaine » `lfcloud.fr`, **validée** le 2026-12-07 par un enregistrement
+TXT ([[zone-dns-lfcloud]]), sur le compte Google d'Axel.
+
+## Plus tard
+
+- Fiche d'établissement Google : après immatriculation.
+- Premiers vrais retours clients à publier, avec leur accord.
+- Mettre `DATE` à jour dans `pages.py` quand le contenu change (dates du plan du site).
+
+## Liens
+
+Clients : [[clients-cibles]]. Prix repris sur les pages : [[offre-et-tarifs]].

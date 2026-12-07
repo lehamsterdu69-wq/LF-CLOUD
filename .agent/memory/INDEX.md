@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 17 notes · 44 mentions · 32 référence(s) liée(s) · 51 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 25 notes · 88 mentions · 64 référence(s) liée(s) · 98 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -20,40 +20,45 @@ _Le système de mémoire lui-même : conventions, outillage, gouvernance._
 | [[graph-interface]] | Interface du réseau de mémoire | Meta | Stable | 2026-12-07 | 4 |
 | [[memory-tooling]] | Outillage de la mémoire | Meta | Stable | 2026-12-07 | 5 |
 | [[memory-system-overview]] | Vue d'ensemble de la mémoire du projet | Meta | Stable | 2026-12-05 | 7 |
-| [[agent-workflow]] | Workflow des agents IA | Meta | Stable | 2026-12-05 | 5 |
+| [[agent-workflow]] | Workflow des agents IA | Meta | Stable | 2026-12-05 | 6 |
 
-## 01_Architecture — Architecture (4)
+## 01_Architecture — Architecture (6)
 
 _Décisions techniques, vue d'ensemble, contrats entre composants._
 
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
 | [[adr-0001-shared-markdown-memory]] | ADR 0001 — Une mémoire Markdown partagée plutôt qu'un outil propriétaire | Décision | Stable | 2026-12-05 | 5 |
-| [[domaine-et-depots]] | Domaine, dépôts et hébergement | Décision | Active | 2026-12-07 | 5 |
-| [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-07 | 3 |
+| [[domaine-et-depots]] | Domaine et dépôts | Décision | Active | 2026-12-07 | 6 |
+| [[hebergement-ovh]] | Hébergement OVH et envoi automatique | Décision | Active | 2026-12-07 | 10 |
+| [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-07 | 5 |
 | [[memory-taxonomy]] | Taxonomie de la mémoire | Architecture | Stable | 2026-12-05 | 3 |
+| [[zone-dns-lfcloud]] | Zone DNS de lfcloud.fr | Architecture | Active | 2026-12-07 | 7 |
 
-## 02_Features — Features (2)
+## 02_Features — Features (4)
 
 _Une note par fonctionnalité : comportement attendu, règles, cas limites._
 
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
-| [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-07 | 6 |
-| [[site-vitrine]] | Site vitrine et identité | Feature | Brouillon | 2026-12-07 | 4 |
+| [[email-et-formulaire]] | E-mail professionnel et formulaire de contact | Feature | Active | 2026-12-07 | 5 |
+| [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-07 | 7 |
+| [[referencement-seo]] | Référencement Google (SEO) | Feature | Active | 2026-12-07 | 7 |
+| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-07 | 9 |
 
-## 03_Project_Mgmt — Project Mgmt (6)
+## 03_Project_Mgmt — Project Mgmt (7)
 
 _Périmètre, jalons, décisions d'organisation, priorités._
 
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
-| [[cadre-juridique]] | Cadre juridique | Note | Brouillon | 2026-12-07 | 4 |
-| [[clients-cibles]] | Clients cibles | Note | Brouillon | 2026-12-07 | 3 |
+| [[cadre-juridique]] | Cadre juridique | Note | Brouillon | 2026-12-07 | 5 |
+| [[clients-cibles]] | Clients cibles | Note | Brouillon | 2026-12-07 | 4 |
 | [[memory-lifecycle]] | Cycle de vie et triage de la mémoire | Tâche | Active | 2026-12-05 | 2 |
-| [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-07 | 2 |
-| [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 8 |
-| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-07 | 5 |
+| [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-07 | 3 |
+| [[journal-2026-12-07]] | Journal du 2026-12-07 : lancement de lfcloud.fr | Note | Active | 2026-12-07 | 7 |
+| [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 15 |
+| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-07 | 7 |
 
 ## 04_Archive — Archive (0)
 
@@ -61,11 +66,15 @@ _Notes obsolètes mais conservées pour l'histoire du projet._
 
 _Aucune note pour le moment._
 
-## 05_Dev_Notes — Dev Notes (0)
+## 05_Dev_Notes — Dev Notes (3)
 
 _Apprentissages terrain : pièges, commandes, procédures de debug._
 
-_Aucune note pour le moment._
+| Note | Titre | Type | Statut | Mise à jour | Liens |
+| --- | --- | --- | --- | --- | --- |
+| [[agents-navigateur-et-permissions]] | Agents : navigateur, secrets et permissions | Dev note | Active | 2026-12-07 | 3 |
+| [[pieges-site-statique]] | Pièges du site (cache, fond animé, dossiers, tests) | Dev note | Active | 2026-12-07 | 4 |
+| [[pieges-ovh]] | Pièges OVH (commande, FTP, certificat, espace client) | Dev note | Active | 2026-12-07 | 5 |
 
 ## 99_Inbox — Inbox (0)
 
@@ -75,11 +84,11 @@ _Aucune note pour le moment._
 
 ## Notes les plus connectées
 
-- [[lfcloud-vue-ensemble]] — 8 connexion(s) · Point d'entrée : ce que fait LF Cloud et où trouver chaque sujet.
+- [[lfcloud-vue-ensemble]] — 15 connexion(s) · Point d'entrée : ce que fait LF Cloud, où trouver chaque sujet et l'état actuel.
+- [[hebergement-ovh]] — 10 connexion(s) · Le site est servi par l'hébergement OVH gratuit ; un push sur site/ dans le dépôt privé l'envoie en SFTP.
+- [[site-vitrine]] — 9 connexion(s) · Structure du site en ligne sur lfcloud.fr, identité visuelle et préférences de design d'Axel.
 - [[memory-system-overview]] — 7 connexion(s) · Une mémoire unique, versionnée dans Git, que tous les agents IA lisent et alimentent.
-- [[offre-et-tarifs]] — 6 connexion(s) · Parcours client et prix envisagés pour la prestation IA, l'IA locale et les sites.
-- [[note-conventions]] — 5 connexion(s) · Nommage, métadonnées, taille et ton des notes de mémoire.
-- [[memory-tooling]] — 5 connexion(s) · Commandes, fichiers générés et règles de validation du système de mémoire.
+- [[zone-dns-lfcloud]] — 7 connexion(s) · Enregistrements en place chez OVH, ce qui a changé le 2026-12-07 et ce qu'il ne faut pas toucher.
 
 ## Santé de la mémoire
 

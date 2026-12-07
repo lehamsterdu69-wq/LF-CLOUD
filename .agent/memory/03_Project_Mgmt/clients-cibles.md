@@ -6,7 +6,7 @@ tags: [clients, marche]
 created: 2026-12-07
 updated: 2026-12-07
 summary: "Deux profils de clients et un premier canal par le réseau familial."
-related: [offre-et-tarifs]
+related: [offre-et-tarifs, referencement-seo]
 author: claude
 ---
 
@@ -18,6 +18,14 @@ author: claude
 - **Petits commerces** (fleuriste par exemple) : sites internet.
 
 Aucun secteur n'est exclu.
+
+## Créneaux retenus pour le site (2026-12-07)
+
+- TPE et PME lyonnaises qui n'ont pas le budget des grandes agences IA.
+- Cabinets d'avocats et d'expertise comptable : secret professionnel, donc IA en local.
+- Artisans et commerçants : devis, factures, messages, paperasse.
+
+Pages correspondantes : [[referencement-seo]].
 
 ## Premier canal
 

@@ -34,3 +34,12 @@ ou la CCI de Lyon.
 ## Liens
 
 Contexte : [[lfcloud-vue-ensemble]].
+
+## Conséquences pour le site (2026-12-07)
+
+- Les mentions légales présentent les deux porteurs du projet et disent que l'entreprise
+  n'est pas immatriculée.
+- Il y manque un **directeur de la publication**, qui doit être majeur (un parent par
+  exemple) : à ajouter dans `site/generateur/contenu.py`.
+- Elles annoncent une conservation des messages d'au plus trois ans après le dernier échange.
+

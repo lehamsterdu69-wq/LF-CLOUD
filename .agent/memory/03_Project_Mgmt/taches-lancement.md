@@ -5,24 +5,34 @@ status: active
 tags: [todo, lancement]
 created: 2026-12-07
 updated: 2026-12-07
-summary: "Liste des chantiers ouverts avant le lancement."
-related: [lfcloud-vue-ensemble, site-vitrine, cadre-juridique]
+summary: "Chantiers faits et ouverts avant le lancement."
+related: [lfcloud-vue-ensemble, site-vitrine, cadre-juridique, referencement-seo]
 author: claude
 ---
 
 # Tâches de lancement
 
+## Fait le 2026-12-07
+
+- [x] Domaine, deux boîtes e-mail, redirection `contact@`.
+- [x] Site, page 404, mentions légales, pages de référencement.
+- [x] Passage à l'hébergement OVH et envoi automatique ([[hebergement-ovh]]).
+- [x] Propriété validée dans Google Search Console.
+- [x] Réception d'e-mail testée sur une boîte.
+
 ## Site et domaine
 
-- [x] Créer le dépôt public du site (voir [[domaine-et-depots]]).
-- [x] Refaire le design avec le skill « impeccable » : dossier `site/` (voir [[site-vitrine]]).
-- [x] Publier le site.
-- [ ] Ajouter les mentions légales.
-- [x] Pointer `lfcloud.fr` vers l'hébergement.
-- [x] Activer « Enforce HTTPS » sur GitHub Pages.
-- [x] Boîtes des associés et redirection `contact@lfcloud.fr`.
-- [ ] Tester la réception sur `contact@lfcloud.fr`.
+- [ ] Redirection HTTPS et `www` vers `lfcloud.fr`, une fois le certificat installé.
+- [ ] Envoyer `sitemap.xml` à Google et demander l'indexation ([[referencement-seo]]).
+- [ ] Confirmer la réception du message de test du formulaire.
+- [ ] Nommer un directeur de la publication adulte dans les mentions légales.
+- [ ] Décider si les téléphones restent affichés sur l'accueil (visibles via Google) ;
+      accord de chacun des deux associés.
+- [ ] Garder ou supprimer la redirection `contact@` ; si gardée, la tester.
 - [ ] Donner à Éloi un accès OVH (contact technique du domaine).
+- [ ] Éloi change le mot de passe de sa boîte.
+- [ ] Supprimer la branche distante `memoire/lancement-lfcloud`.
+- [ ] Décider du sort du workflow « Publier la mémoire » qui échoue (Éloi).
 
 ## Communication
 
@@ -30,6 +40,7 @@ author: claude
 - [ ] Numéro d'entreprise commun avec répondeur et horaires. La multi-SIM Bouygues partage
       la data, elle ne donne pas le même numéro d'appel sur deux téléphones. Piste :
       numéro virtuel.
+- [ ] Fiche d'établissement Google, après immatriculation.
 
 ## Entreprise
 
@@ -38,6 +49,5 @@ author: claude
 
 ## Fini quand
 
-Le site est en ligne, l'e-mail répond et le statut juridique est validé.
-
-- [x] Réception d'e-mail testée sur une des deux boîtes (2026-12-07).
+Le site est en ligne en HTTPS, trouvable sur Google, l'e-mail répond et le statut juridique
+est validé.
