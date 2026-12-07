@@ -24,6 +24,17 @@ npm --prefix .agent run memory:new -- --title "Titre" --type note --category 99_
 
 Depuis `.agent/`, les mêmes commandes s'écrivent sans `--prefix .agent`.
 
+## En ligne
+
+L'interface est publiée par GitHub Actions sur GitHub Pages :
+
+<https://lehamsterdu69-wq.github.io/LF-CLOUD/>
+
+Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) reconstruit le graphe
+et redéploie le site à chaque push sur `main`. Si l'environnement n'existe pas encore, activer
+une fois **Settings → Pages → Source : GitHub Actions** (Pages sur un dépôt privé nécessite un
+compte GitHub Pro ou supérieur).
+
 ## Entrées
 
 - [`AGENTS.md`](AGENTS.md) — protocole commun à tous les agents ;

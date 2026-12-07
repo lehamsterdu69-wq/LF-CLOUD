@@ -111,6 +111,18 @@ Pour tout agent : lire [`../AGENTS.md`](../AGENTS.md), le contrat complet dans
 [`memory/README.md`](memory/README.md), et le format exact dans
 [`memory/SCHEMA.md`](memory/SCHEMA.md).
 
+## Publication
+
+Le workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) construit le site à
+chaque push sur `main` et le publie sur GitHub Pages :
+
+<https://lehamsterdu69-wq.github.io/LF-CLOUD/>
+
+Le build utilise une base relative (`base: './'` dans `vite.config.ts`), donc le site fonctionne
+aussi bien à la racine que sous `/LF-CLOUD/`. Le graphe est régénéré par le `prebuild` : il n'est
+pas versionné. GitHub Pages doit être activé une fois dans **Settings → Pages → Source : GitHub
+Actions** ; sur un dépôt privé, cela nécessite un compte GitHub Pro ou supérieur.
+
 ## L'interface
 
 - réseau force-directed : taille des nœuds selon les connexions, clusters par catégorie ;

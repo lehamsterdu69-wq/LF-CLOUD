@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 16 notes · 40 mentions · 30 référence(s) liée(s) · 48 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 17 notes · 43 mentions · 32 référence(s) liée(s) · 51 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -17,19 +17,20 @@ _Le système de mémoire lui-même : conventions, outillage, gouvernance._
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
 | [[note-conventions]] | Conventions d'écriture d'une note | Meta | Stable | 2026-12-05 | 5 |
-| [[graph-interface]] | Interface du réseau de mémoire | Meta | Stable | 2026-12-07 | 3 |
-| [[memory-tooling]] | Outillage de la mémoire | Meta | Stable | 2026-12-07 | 4 |
+| [[graph-interface]] | Interface du réseau de mémoire | Meta | Stable | 2026-12-07 | 4 |
+| [[memory-tooling]] | Outillage de la mémoire | Meta | Stable | 2026-12-07 | 5 |
 | [[memory-system-overview]] | Vue d'ensemble de la mémoire du projet | Meta | Stable | 2026-12-05 | 7 |
 | [[agent-workflow]] | Workflow des agents IA | Meta | Stable | 2026-12-05 | 5 |
 
-## 01_Architecture — Architecture (3)
+## 01_Architecture — Architecture (4)
 
 _Décisions techniques, vue d'ensemble, contrats entre composants._
 
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
 | [[adr-0001-shared-markdown-memory]] | ADR 0001 — Une mémoire Markdown partagée plutôt qu'un outil propriétaire | Décision | Stable | 2026-12-05 | 5 |
-| [[domaine-et-depots]] | Domaine, dépôts et hébergement | Décision | Active | 2026-12-07 | 4 |
+| [[domaine-et-depots]] | Domaine, dépôts et hébergement | Décision | Active | 2026-12-07 | 5 |
+| [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-07 | 3 |
 | [[memory-taxonomy]] | Taxonomie de la mémoire | Architecture | Stable | 2026-12-05 | 3 |
 
 ## 02_Features — Features (2)
@@ -78,7 +79,7 @@ _Aucune note pour le moment._
 - [[memory-system-overview]] — 7 connexion(s) · Une mémoire unique, versionnée dans Git, que tous les agents IA lisent et alimentent.
 - [[offre-et-tarifs]] — 6 connexion(s) · Parcours client et prix envisagés pour la prestation IA, l'IA locale et les sites.
 - [[note-conventions]] — 5 connexion(s) · Nommage, métadonnées, taille et ton des notes de mémoire.
-- [[agent-workflow]] — 5 connexion(s) · Le protocole en cinq temps que suit tout agent qui travaille sur le projet.
+- [[memory-tooling]] — 5 connexion(s) · Commandes, fichiers générés et règles de validation du système de mémoire.
 
 ## Santé de la mémoire
 

@@ -1,0 +1,45 @@
+---
+title: Publication de la visualisation sur GitHub Pages
+type: decision
+status: active
+tags: [publication, github-pages, interface]
+created: 2026-12-07
+updated: 2026-12-07
+summary: Un workflow GitHub Actions construit l'interface et la publie sur GitHub Pages à chaque push sur main.
+related: [graph-interface, memory-tooling]
+---
+
+# Publication de la visualisation sur GitHub Pages
+
+## Contexte
+
+L'interface ne vivait que sur un serveur de développement local (`npm run dev`, voir
+[[graph-interface]]). Pour consulter la mémoire sans cloner le dépôt, il fallait une URL
+publique, reconstruite à partir des notes versionnées.
+
+## Décision
+
+Un workflow GitHub Actions (`.github/workflows/pages.yml`) construit le site à chaque push sur
+`main` et le déploie sur GitHub Pages :
+
+<https://lehamsterdu69-wq.github.io/LF-CLOUD/>
+
+- `npm --prefix .agent run build` régénère `memory/INDEX.md` et `public/graph.json` via le
+  `prebuild`, puis produit `.agent/dist` (voir [[memory-tooling]]) ;
+- l'artefact `.agent/dist` est publié avec `actions/deploy-pages` ;
+- la base Vite est relative (`base: './'`) pour que le site fonctionne dans `/LF-CLOUD/` comme
+  à la racine.
+
+## Prérequis
+
+GitHub Pages doit être activé une fois : **Settings → Pages → Source : GitHub Actions**.
+Le `GITHUB_TOKEN` d'Actions ne peut pas créer l'environnement lui-même. Le dépôt `LF-CLOUD`
+reste privé (voir [[domaine-et-depots]]) : Pages sur un dépôt privé nécessite un compte GitHub
+Pro ou supérieur.
+
+## Conséquences
+
+- la mémoire publiée est toujours celle de `main` ; une branche n'est pas visible avant fusion ;
+- le graphe n'est pas versionné : il est reconstruit à chaque déploiement ;
+- le site est statique et sans authentification : il ne publie que ce que la mémoire contient,
+  donc aucun secret ne doit y être écrit.
