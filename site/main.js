@@ -1,4 +1,6 @@
 (function () {
+  var MAIL = 'contact@lfcloud.fr';
+
   // Apparition au défilement, bloc par bloc
   var motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (motionOk && 'IntersectionObserver' in window) {
@@ -16,15 +18,63 @@
     });
   }
 
-  var copy = document.getElementById('copier');
-  var state = document.getElementById('copie-etat');
-  if (navigator.clipboard && window.isSecureContext) {
-    copy.hidden = false;
-    copy.addEventListener('click', function () {
-      navigator.clipboard.writeText('contact@lfcloud.fr').then(
-        function () { state.textContent = 'Adresse copiée.'; },
-        function () { state.textContent = 'Copie impossible : sélectionnez l’adresse.'; }
-      );
+  var form = document.getElementById('formulaire');
+  var boxes = form.querySelectorAll('input[name="pour[]"]');
+  var feedback = document.getElementById('retour');
+
+  // « Écrire à … » coche la bonne personne
+  document.querySelectorAll('[data-to]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      boxes.forEach(function (box) { box.checked = box.value === button.dataset.to; });
     });
+  });
+
+  function checkRecipients() {
+    var one = Array.prototype.some.call(boxes, function (box) { return box.checked; });
+    boxes[0].setCustomValidity(one ? '' : 'Cochez au moins une personne.');
   }
+  form.addEventListener('change', checkRecipients);
+  form.querySelector('button').addEventListener('click', checkRecipients);
+
+  // Si le serveur ne peut pas envoyer, on prépare un e-mail à la place
+  function fallback(data) {
+    var names = data.getAll('pour[]').map(function (v) { return v === 'axel' ? 'Axel' : 'Éloi'; });
+    var body = data.get('message') + '\n\n' +
+      [data.get('nom'), data.get('entreprise'), data.get('email'), data.get('telephone')]
+        .filter(Boolean).join('\n');
+    var link = document.createElement('a');
+    link.className = 'link';
+    link.textContent = 'Envoyer depuis ma messagerie';
+    link.href = 'mailto:' + MAIL +
+      '?subject=' + encodeURIComponent('Pour ' + names.join(' et ')) +
+      '&body=' + encodeURIComponent(body);
+    feedback.textContent = 'L’envoi direct n’est pas disponible. ';
+    feedback.appendChild(link);
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var data = new FormData(form);
+    feedback.textContent = 'Envoi…';
+    fetch(form.getAttribute('action'), { method: 'POST', body: data })
+      .then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (!result.ok) { throw new Error('refus'); }
+        form.reset();
+        feedback.textContent = 'Message envoyé, merci.';
+      })
+      .catch(function () { fallback(data); });
+  });
+
+  // Un clic sur l’adresse la copie
+  var address = document.getElementById('adresse');
+  var state = document.getElementById('copie-etat');
+  address.addEventListener('click', function (event) {
+    if (!navigator.clipboard || !window.isSecureContext) { return; }
+    event.preventDefault();
+    navigator.clipboard.writeText(MAIL).then(
+      function () { state.textContent = 'Adresse copiée.'; },
+      function () { window.location.href = address.href; }
+    );
+  });
 })();

@@ -106,7 +106,10 @@
         </div>
         <p class="spec">Direction, relation client et prestations</p>
         <ul class="tags"><li>Management</li><li>Administratif</li><li>Marketing</li><li>Prestations</li></ul>
-        <a class="link" href="mailto:contact@lfcloud.fr?subject=Pour%20Axel">Écrire à Axel</a>
+        <div class="reach">
+          <a class="tel" href="tel:+33665503878">06 65 50 38 78</a>
+          <a class="btn btn-main" href="#ecrire" data-to="axel">Écrire à Axel</a>
+        </div>
       </article>
       <article class="card person">
         <div class="who">
@@ -115,14 +118,38 @@
         </div>
         <p class="spec">Direction technique, de la machine aux agents IA</p>
         <ul class="tags"><li>Matériel</li><li>IA</li><li>Agents LLM</li><li>Installation</li><li>Administration réseau et IA</li></ul>
-        <a class="link" href="mailto:contact@lfcloud.fr?subject=Pour%20%C3%89loi">Écrire à Éloi</a>
+        <div class="reach">
+          <a class="tel" href="tel:+33749008585">07 49 00 85 85</a>
+          <a class="btn btn-main" href="#ecrire" data-to="eloi">Écrire à Éloi</a>
+        </div>
       </article>
     </div>
-    <div class="mailbar">
-      <p>Vous ne savez pas à qui écrire&nbsp;? <a class="link" href="mailto:contact@lfcloud.fr">contact@lfcloud.fr</a></p>
-      <button class="btn btn-quiet" id="copier" type="button" hidden>Copier l’adresse</button>
-      <p class="copied" id="copie-etat" role="status"></p>
-    </div>
+  </div>
+</section>
+
+<section class="block alt" id="ecrire" aria-labelledby="t-ecrire">
+  <div class="wrap narrow" data-reveal>
+    <p class="kicker">Formulaire</p>
+    <h2 id="t-ecrire">Écrivez-nous.</h2>
+    <form class="card form" id="formulaire" action="contact.php" method="post">
+      <fieldset>
+        <legend>Votre message est pour</legend>
+        <label class="check"><input type="checkbox" name="pour[]" value="axel" checked> Axel</label>
+        <label class="check"><input type="checkbox" name="pour[]" value="eloi" checked> Éloi</label>
+      </fieldset>
+      <div class="two">
+        <label>Votre nom<input name="nom" autocomplete="name" required maxlength="100"></label>
+        <label>Entreprise (facultatif)<input name="entreprise" autocomplete="organization" maxlength="100"></label>
+        <label>Votre e-mail<input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+        <label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel" maxlength="30"></label>
+      </div>
+      <label>Votre message<textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+      <label class="trap" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+      <p class="small">Ces informations servent uniquement à vous répondre.</p>
+      <button class="btn btn-main" type="submit">Envoyer</button>
+      <p id="retour" role="status"></p>
+    </form>
+    <p class="direct">Ou directement : <a class="link" id="adresse" href="mailto:contact@lfcloud.fr" title="Cliquer pour copier">contact@lfcloud.fr</a> <span id="copie-etat" role="status"></span></p>
   </div>
 </section>
 

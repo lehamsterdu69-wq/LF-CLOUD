@@ -16,6 +16,11 @@ author: claude
 
 Une page unique en français : bandeau sombre, services et tarifs en cartes, méthode en
 4 étapes, contact avec un profil par associé (titre affiché « Co-PDG », non officiel).
+Chaque fiche a un téléphone et un bouton vers le formulaire (destinataires : Axel, Éloi ou
+les deux ; tout arrive sur `contact@lfcloud.fr`). Un clic sur l'adresse la copie.
+
+`site/contact.php` envoie le formulaire : il faut un hébergement avec PHP. Sans PHP, le
+formulaire propose un e-mail prérempli. Envoi réel pas encore testé.
 
 Direction voulue par Axel : style proche de <https://thecodingmachine.com> aux couleurs du
 logo, animations au défilement **par bloc** (pas élément par élément), peu de gras.
