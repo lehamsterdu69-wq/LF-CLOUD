@@ -1,5 +1,5 @@
 <?php
-// Reçoit le formulaire et l'envoie à la boîte commune. Demande un hébergement avec PHP.
+// Reçoit le formulaire et l'envoie aux personnes cochées. Demande un hébergement avec PHP.
 header('Content-Type: application/json; charset=utf-8');
 
 function stop(int $code): void { http_response_code($code); echo json_encode(['ok' => false]); exit; }
@@ -23,9 +23,11 @@ $sujet = '=?UTF-8?B?' . base64_encode('Site : pour ' . implode(' et ', $pour)) .
 $corps = "Nom : $nom\nEntreprise : " . ligne(champ('entreprise', 100))
     . "\nE-mail : $email\nTéléphone : " . ligne(champ('telephone', 30)) . "\n\n$message\n";
 $entetes = [
-    'From' => 'Site LF Cloud <contact@lfcloud.fr>',
+    'From' => 'Site LF Cloud <noreply@lfcloud.fr>',
     'Reply-To' => $email,
     'Content-Type' => 'text/plain; charset=utf-8',
 ];
-if (!mail('contact@lfcloud.fr', $sujet, $corps, $entetes)) stop(500);
+$adresses = ['axel' => 'axel.legroux@lfcloud.fr', 'eloi' => 'eloi.forgeotdarc@lfcloud.fr'];
+$a = implode(', ', array_intersect_key($adresses, $pour));
+if (!mail($a, $sujet, $corps, $entetes)) stop(500);
 echo json_encode(['ok' => true]);

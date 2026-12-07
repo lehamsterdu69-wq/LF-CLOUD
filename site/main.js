@@ -1,5 +1,5 @@
 (function () {
-  var MAIL = 'contact@lfcloud.fr';
+  var MAILS = { axel: 'axel.legroux@lfcloud.fr', eloi: 'eloi.forgeotdarc@lfcloud.fr' };
 
   // Apparition au défilement, bloc par bloc
   var motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,7 +45,7 @@
     var link = document.createElement('a');
     link.className = 'link';
     link.textContent = 'Envoyer depuis ma messagerie';
-    link.href = 'mailto:' + MAIL +
+    link.href = 'mailto:' + data.getAll('pour[]').map(function (v) { return MAILS[v]; }).join(',') +
       '?subject=' + encodeURIComponent('Pour ' + names.join(' et ')) +
       '&body=' + encodeURIComponent(body);
     feedback.textContent = 'L’envoi direct n’est pas disponible. ';
@@ -66,15 +66,16 @@
       .catch(function () { fallback(data); });
   });
 
-  // Un clic sur l’adresse la copie
-  var address = document.getElementById('adresse');
+  // Un clic sur une adresse la copie
   var state = document.getElementById('copie-etat');
-  address.addEventListener('click', function (event) {
-    if (!navigator.clipboard || !window.isSecureContext) { return; }
-    event.preventDefault();
-    navigator.clipboard.writeText(MAIL).then(
-      function () { state.textContent = 'Adresse copiée.'; },
-      function () { window.location.href = address.href; }
-    );
+  document.querySelectorAll('.adresse').forEach(function (address) {
+    address.addEventListener('click', function (event) {
+      if (!navigator.clipboard || !window.isSecureContext) { return; }
+      event.preventDefault();
+      navigator.clipboard.writeText(address.textContent).then(
+        function () { state.textContent = 'Adresse copiée.'; },
+        function () { window.location.href = address.href; }
+      );
+    });
   });
 })();

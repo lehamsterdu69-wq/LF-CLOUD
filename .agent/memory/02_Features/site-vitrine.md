@@ -69,3 +69,5 @@ Prix affichés : [[offre-et-tarifs]]. Mise en ligne : [[domaine-et-depots]].
   portrait (nos dessins), liste des besoins. Palette LF Cloud conservée.
 - **Pas de mot en couleur dans les gros titres** : « ça fait IA ».
 - Les fiches associés affichent l'adresse e-mail personnelle `@lfcloud.fr` et le téléphone.
+- Contact par les adresses **personnelles** uniquement (fiches, formulaire selon les cases, lien
+  direct) : Axel ne veut pas de `contact@lfcloud.fr` sur le site. La redirection existe encore.

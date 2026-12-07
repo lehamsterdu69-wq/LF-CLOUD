@@ -121,7 +121,7 @@ legend{margin-bottom:.6rem;padding:0}
 .form .btn{align-self:flex-start}
 #retour:empty{display:none}
 .direct{margin-top:1.25rem;color:var(--soft)}
-#adresse{cursor:copy}
+.adresse{cursor:copy;overflow-wrap:anywhere}
 
 footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
 
