@@ -7,6 +7,7 @@ SERVICES = [
     ("assistant-ia-entreprise", "Assistants IA"),
     ("ia-locale-entreprise", "IA en local"),
     ("formation-ia-entreprise-lyon", "Formation IA"),
+    ("ai-act-formation-ia-entreprise", "AI Act et formation"),
     ("creation-site-internet-lyon", "Site internet"),
 ]
 METIERS = [
@@ -141,7 +142,33 @@ PAGES = [
 "faq": [
 ("La formation peut-elle se faire sans audit ?", "Écrivez-nous en précisant les outils déjà utilisés : nous vous dirons si nous pouvons aider."),
 ],
-"voir": ["assistant-ia-entreprise", "audit-ia-lyon", "automatisation-ia-pme"],
+"voir": ["ai-act-formation-ia-entreprise", "assistant-ia-entreprise", "audit-ia-lyon", "automatisation-ia-pme"],
+},
+{
+"slug": "ai-act-formation-ia-entreprise",
+"court": "AI Act et formation",
+"titre": "AI Act : la formation à l’IA est-elle obligatoire ?",
+"description": "Article 4 de l’AI Act, version de juillet 2026 : ce qu’une entreprise qui utilise l’IA doit faire pour ses équipes, et par où commencer.",
+"kicker": "Règlement européen sur l’IA",
+"h1": "AI Act : faut-il former ses salariés à l’IA ?",
+"intro": "Si vos salariés utilisent un outil d’IA au travail, le règlement européen sur l’IA vous concerne. Voici ce qu’il demande, sans jargon.",
+"sections": [
+("Ce que dit l’article 4", """<p>Depuis le 2 février 2025, les entreprises qui fournissent ou utilisent des systèmes d’IA ont une obligation sur la « maîtrise de l’IA » de leur personnel. Le <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=OJ%3AL_202601744" rel="noopener">règlement (UE) 2026/1744</a> l’a réécrite en juillet 2026 : elles prennent des mesures pour favoriser le développement de cette maîtrise. Elles n’ont pas à garantir un niveau précis pour chaque personne.</p>"""),
+("Une petite entreprise est-elle concernée ?", """<p>Oui, dès qu’elle utilise l’IA pour son travail. Dans ses <a href="https://digital-strategy.ec.europa.eu/fr/faqs/ai-literacy-questions-answers" rel="noopener">questions et réponses</a>, la Commission européenne prend l’exemple de salariés qui utilisent ChatGPT : ils doivent être informés des risques, comme les réponses fausses présentées avec assurance (les « hallucinations »).</p>"""),
+("Faut-il un certificat ?", """<p>Non, d’après la même page de la Commission. Les mesures à prendre dépendent de votre activité, de vos outils et des connaissances de vos équipes. Vous pouvez tenir un registre interne des formations et des consignes données.</p>"""),
+("Quatre actions pour commencer", """<ul>
+<li>Lister les outils d’IA réellement utilisés, y compris à titre personnel pour le travail.</li>
+<li>Écrire une règle simple : quelles données on peut leur confier, et lesquelles jamais.</li>
+<li>Présenter à chaque équipe les usages et les limites qui la concernent.</li>
+<li>Noter la date, les participants et le contenu.</li>
+</ul>"""),
+("Ce que nous pouvons faire", """<p>Nous préparons une présentation adaptée à vos métiers et à vos outils, devant vos employés. Ce n’est ni une certification ni un conseil juridique : pour un avis sur votre situation, consultez un juriste. Informations à jour en décembre 2026.</p>"""),
+],
+"faq": [
+("Votre formation donne-t-elle un certificat ?", "Non. C’est une prise en main interne, sans certification Qualiopi."),
+("Suffit-elle pour être en règle ?", "C’est une des mesures possibles, pas une attestation de conformité. D’autres obligations du règlement peuvent s’appliquer selon l’usage que vous faites de l’IA."),
+],
+"voir": ["formation-ia-entreprise-lyon", "audit-ia-lyon", "ia-locale-entreprise"],
 },
 {
 "slug": "creation-site-internet-lyon",
