@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild index.jsx --bundle --minify --format=iife --jsx=automatic --jsx-import-source=preact --alias:react=preact/compat --loader:.css=empty --legal-comments=none \"--banner:js=/* AeroShards (c) 2026 David Haz, React Bits, MIT + Commons Clause. vgpu (c) Vercel, MIT. Preact, MIT. */\" --outfile=../aero.js"
+  },
+  "dependencies": {
+    "preact": "^11.3.0",
+    "vgpu": "0.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

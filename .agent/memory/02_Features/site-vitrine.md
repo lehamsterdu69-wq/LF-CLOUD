@@ -52,3 +52,12 @@ ne sont pas notés ici (donnée personnelle).
 ## Liens
 
 Prix affichés : [[offre-et-tarifs]]. Mise en ligne : [[domaine-et-depots]].
+
+## Fond animé du bandeau (2026-12-07)
+
+- Composant AeroShards (React Bits, licence MIT + Commons Clause) demandé par Axel, aux
+  couleurs du logo : bleu nuit, bleu du cercle (#0066f0), blanc.
+- Source dans `site/aero/`, compilé en `site/aero.js` (`npm run build` dans ce dossier,
+  Preact à la place de React). Copier `aero.js` et la licence vers le dépôt public.
+- Garder `vgpu` en **0.3.1** : la 0.6.0 refuse les shaders du composant.
+- Sans WebGPU, le fond reste le dégradé fixe. Pas encore mis en ligne.
