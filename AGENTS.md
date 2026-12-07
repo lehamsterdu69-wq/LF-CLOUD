@@ -5,6 +5,9 @@ le dossier `.agent/memory/`. Elle est versionnée avec le code. Le protocole com
 [`.agent/memory/README.md`](.agent/memory/README.md), le format d'une note dans
 [`.agent/memory/SCHEMA.md`](.agent/memory/SCHEMA.md).
 
+Tout le dispositif — mémoire, outillage, interface — vit dans `.agent/` : la racine ne garde
+que les points d'entrée. L'outillage s'exécute depuis la racine avec `npm --prefix .agent run <script>`.
+
 ## Avant toute tâche
 
 1. Lire [`.agent/memory/INDEX.md`](.agent/memory/INDEX.md) : c'est le catalogue de toutes les notes.
@@ -30,7 +33,7 @@ un transcript de conversation, un secret ou une donnée personnelle.
 Créer une note :
 
 ```bash
-npm run memory:new -- --title "Titre clair" --type decision --category 01_Architecture \
+npm --prefix .agent run memory:new -- --title "Titre clair" --type decision --category 01_Architecture \
   --tags sujet,contexte --summary "Résumé sur une ligne."
 ```
 
@@ -41,16 +44,16 @@ Règles d'écriture :
 - mettre à jour `updated` à chaque modification de fond ;
 - garder 20 à 120 lignes, une seule idée par note ;
 - ne pas renommer un identifiant sans corriger toutes les mentions ;
-- ne pas éditer `.agent/memory/INDEX.md` ni `public/graph.json` (générés).
+- ne pas éditer `.agent/memory/INDEX.md` ni `.agent/public/graph.json` (générés).
 
 ## Après le travail
 
 ```bash
-npm run memory:check   # doit sortir sans erreur
-npm run memory:index   # régénère INDEX.md et les données du graphe
+npm --prefix .agent run memory:check   # doit sortir sans erreur
+npm --prefix .agent run memory:index   # régénère INDEX.md et les données du graphe
 ```
 
-`npm run dev` indexe puis ouvre l'interface de visualisation du réseau.
+`npm --prefix .agent run dev` indexe puis ouvre l'interface de visualisation du réseau.
 
 ## Limites
 

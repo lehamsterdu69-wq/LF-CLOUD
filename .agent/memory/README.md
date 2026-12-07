@@ -94,7 +94,7 @@ Champs requis : `title`, `type`, `status`, `created`, `updated`.
 - Les mentions dans le code inline et les blocs clôturés (``` ou ~~~) sont ignorées, ce
   qui permet de documenter la syntaxe sans créer de faux liens.
 - Une mention qui ne résout rien est une **erreur** de validation, avec une suggestion.
-- Les mentions forment le réseau affiché par l'interface (voir `npm run dev`).
+- Les mentions forment le réseau affiché par l'interface (voir `npm --prefix .agent run dev`).
 
 ## Types et statuts
 
@@ -113,25 +113,25 @@ Le protocole complet est la note [[agent-workflow]] ; les conventions d'écritur
 2. Chercher (`rg --hidden -i "motif" .agent/memory/`) avant d'écrire, pour ne pas dupliquer.
 3. Créer ou mettre à jour une note si une décision, un comportement ou un piège durable
    apparaît. Toujours relier la note à au moins une note existante.
-4. Lancer `npm run memory:check` et corriger les erreurs.
-5. Lancer `npm run memory:index` (ou `npm run dev`, qui le fait au démarrage).
+4. Lancer `npm --prefix .agent run memory:check` et corriger les erreurs.
+5. Lancer `npm --prefix .agent run memory:index` (ou `npm --prefix .agent run dev`, qui le fait au démarrage).
 
 ## Commandes
 
 | Commande | Effet |
 | --- | --- |
-| `npm run memory:index` | Reconstruit `.agent/memory/INDEX.md` et `public/graph.json` |
-| `npm run memory:check` | Valide sans écrire ; sort en erreur s'il reste des erreurs |
-| `npm run memory:new -- --title "…"` | Crée une note depuis un modèle |
-| `npm run dev` | Indexe puis ouvre l'interface de visualisation |
+| `npm --prefix .agent run memory:index` | Reconstruit `.agent/memory/INDEX.md` et `.agent/public/graph.json` |
+| `npm --prefix .agent run memory:check` | Valide sans écrire ; sort en erreur s'il reste des erreurs |
+| `npm --prefix .agent run memory:new -- --title "…"` | Crée une note depuis un modèle |
+| `npm --prefix .agent run dev` | Indexe puis ouvre l'interface de visualisation |
 
 Options de `memory:new` : `--type`, `--category`, `--status`, `--tags a,b`, `--summary`,
-`--id`. Voir `npm run memory:new -- --help`.
+`--id`. Voir `npm --prefix .agent run memory:new -- --help`.
 
 ## Ce qui est généré
 
 - `.agent/memory/INDEX.md` — catalogue lisible par les agents (ne pas éditer).
-- `public/graph.json` — données de l'interface (ignoré par Git, reconstruit à la demande).
+- `.agent/public/graph.json` — données de l'interface (ignoré par Git, reconstruit à la demande).
 
 Les notes ne sont jamais réécrites par l'outillage : `memory:new` en crée une à partir d'un
 modèle, puis c'est à vous (ou à un agent) de l'éditer.

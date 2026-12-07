@@ -764,8 +764,8 @@ export default function GraphView({
               Créez une première note, puis régénérez l'index. Le réseau se dessinera au prochain
               chargement.
             </p>
-            <code>npm run memory:new -- --title "Première note"</code>
-            <code>npm run memory:index</code>
+            <code>npm --prefix .agent run memory:new -- --title "Première note"</code>
+            <code>npm --prefix .agent run memory:index</code>
           </div>
         </div>
       ) : null}

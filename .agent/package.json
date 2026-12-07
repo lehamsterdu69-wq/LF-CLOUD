@@ -5,12 +5,12 @@
   "type": "module",
   "description": "Mémoire partagée du projet LF-CLOUD : notes Markdown versionnées, index généré et interface de visualisation du réseau.",
   "scripts": {
-    "memory:index": "node .agent/tools/memory/index.mjs",
-    "memory:check": "node .agent/tools/memory/index.mjs --check",
-    "memory:new": "node .agent/tools/memory/new.mjs",
-    "predev": "node .agent/tools/memory/index.mjs",
+    "memory:index": "node tools/memory/index.mjs",
+    "memory:check": "node tools/memory/index.mjs --check",
+    "memory:new": "node tools/memory/new.mjs",
+    "predev": "node tools/memory/index.mjs",
     "dev": "vite",
-    "prebuild": "node .agent/tools/memory/index.mjs",
+    "prebuild": "node tools/memory/index.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

@@ -5,8 +5,8 @@ import path from 'node:path'
  * Charge et valide `memory.config.json`, la source de vérité de la taxonomie
  * (catégories = dossiers, types, statuts, couleurs).
  */
-export function loadConfig(repoRoot) {
-  const file = path.join(repoRoot, '.agent', 'memory.config.json')
+export function loadConfig(agentRoot) {
+  const file = path.join(agentRoot, 'memory.config.json')
   const configDir = path.dirname(file)
 
   let raw
@@ -52,9 +52,10 @@ export function loadConfig(repoRoot) {
   }))
 
   const rootDir = path.join(configDir, rootRelative)
+  const rootFromAgent = path.relative(agentRoot, rootDir).split(path.sep).join('/')
 
   return {
-    rootRelative: path.relative(repoRoot, rootDir).split(path.sep).join('/'),
+    rootRelative: `.agent/${rootFromAgent}`.replace(/\/$/, ''),
     rootDir,
     categories: normalizedCategories,
     types: normalizedTypes,

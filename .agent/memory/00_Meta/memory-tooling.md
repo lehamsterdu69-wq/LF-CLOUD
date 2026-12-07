@@ -17,10 +17,10 @@ L'outillage tient en quelques scripts Node sans dépendance, dans `.agent/tools/
 
 | Commande | Effet |
 | --- | --- |
-| `npm run memory:index` | Reconstruit `.agent/memory/INDEX.md` et `public/graph.json` |
-| `npm run memory:check` | Valide la mémoire sans écrire ; code de sortie 1 si erreur |
-| `npm run memory:new -- --title "…"` | Crée une note depuis un modèle |
-| `npm run dev` | Indexe puis lance l'interface de visualisation |
+| `npm --prefix .agent run memory:index` | Reconstruit `.agent/memory/INDEX.md` et `.agent/public/graph.json` |
+| `npm --prefix .agent run memory:check` | Valide la mémoire sans écrire ; code de sortie 1 si erreur |
+| `npm --prefix .agent run memory:new -- --title "…"` | Crée une note depuis un modèle |
+| `npm --prefix .agent run dev` | Indexe puis lance l'interface de visualisation |
 
 ## Ce que vérifie `memory:check`
 
@@ -40,14 +40,14 @@ l'index et dans le panneau « santé » de l'interface (voir [[graph-interface]]
 Ne pas éditer à la main :
 
 - `.agent/memory/INDEX.md` — index Markdown pour les agents ;
-- `public/graph.json` — nœuds et liens consommés par l'interface.
+- `.agent/public/graph.json` — nœuds et liens consommés par l'interface.
 
 Ils sont reconstruits à chaque `memory:index` et ignorés par Git pour le graphe.
 
 ## Ajouter une note
 
 ```bash
-npm run memory:new -- --title "Facturation Stripe" --type feature --category 02_Features \
+npm --prefix .agent run memory:new -- --title "Facturation Stripe" --type feature --category 02_Features \
   --tags paiement,stripe --summary "Ce que fait la facturation, et ses limites."
 ```
 

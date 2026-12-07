@@ -98,7 +98,7 @@ Règles :
 
 ## Validation
 
-`npm run memory:check` vérifie :
+`npm --prefix .agent run memory:check` vérifie :
 
 | Règle | Gravité |
 | --- | --- |
@@ -121,7 +121,7 @@ l'interface.
 
 ## Modèles
 
-`.agent/memory/templates/` contient les modèles utilisés par `npm run memory:new` :
+`.agent/memory/templates/` contient les modèles utilisés par `npm --prefix .agent run memory:new` :
 
 - `note.md` (modèle par défaut), `decision.md`, `feature.md`, `dev-note.md` ;
 - les autres types retombent sur `note.md`.
@@ -132,7 +132,7 @@ Le dossier `templates/` est ignoré par l'indexeur.
 
 ## Fichiers générés
 
-- `.agent/memory/INDEX.md` : catalogue de toutes les notes, régénéré par `npm run memory:index`.
-- `public/graph.json` : nœuds et liens consommés par l'interface.
+- `.agent/memory/INDEX.md` : catalogue de toutes les notes, régénéré par `npm --prefix .agent run memory:index`.
+- `.agent/public/graph.json` : nœuds et liens consommés par l'interface.
 
 Ne pas les éditer à la main.

@@ -5,8 +5,8 @@ node_modules/
 dist/
 .vite/
 
-# Données générées par `npm run memory:index`
-public/graph.json
+# Données générées par `npm --prefix .agent run memory:index`
+.agent/public/graph.json
 
 # Captures de vérification locales
 screenshots/

@@ -125,7 +125,7 @@ export default function App() {
           <h1>Impossible de charger le graphe</h1>
           <p>{error ?? 'Les données du graphe sont absentes.'}</p>
           <p>Générez-les puis réessayez :</p>
-          <code>npm run memory:index</code>
+          <code>npm --prefix .agent run memory:index</code>
           <button type="button" className="primary-button" onClick={() => void load()}>
             Réessayer
           </button>

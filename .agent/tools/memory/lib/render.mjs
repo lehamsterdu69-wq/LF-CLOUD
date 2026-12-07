@@ -7,14 +7,14 @@ export function renderIndex(graph) {
   const statusLabels = new Map(config.statuses.map((status) => [status.id, status.label]))
   const lines = []
 
-  lines.push('<!-- Fichier généré par `npm run memory:index`. Ne pas éditer à la main. -->', '')
+  lines.push('<!-- Fichier généré par `npm --prefix .agent run memory:index`. Ne pas éditer à la main. -->', '')
   lines.push('# Mémoire du projet — index', '')
   lines.push(
     "> Point d'entrée unique de la mémoire partagée. Une note = un fichier Markdown dans `.agent/memory/`,",
     '> identifiable par son nom de fichier sans `.md` et citable avec `[[identifiant]]`.',
     '>',
     '> Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·',
-    '> graphe : `npm run dev` (interface de visualisation).',
+    '> graphe : `npm --prefix .agent run dev` (interface de visualisation).',
     '>',
     `> ${graph.stats.notes} notes · ${graph.stats.mentions} mentions · ${graph.stats.related} référence(s) liée(s) · ` +
       `${graph.stats.links} liens uniques · ${graph.stats.brokenLinks} lien(s) cassé(s) · ${graph.stats.orphans.length} orpheline(s)`,
@@ -70,16 +70,16 @@ export function renderIndex(graph) {
       lines.push(`- **${issue.severity}** \`${issue.code}\`${location} — ${cell(issue.message)}`)
     }
     if (graph.issues.length > shown.length) {
-      lines.push(`- … et ${graph.issues.length - shown.length} autre(s), voir \`npm run memory:check\`.`)
+      lines.push(`- … et ${graph.issues.length - shown.length} autre(s), voir \`npm --prefix .agent run memory:check\`.`)
     }
     lines.push('')
   }
 
   lines.push('## Ajouter une note', '')
-  lines.push('```bash', 'npm run memory:new -- --title "Titre de la note" --type decision --category 01_Architecture', 'npm run memory:index', '```', '')
+  lines.push('```bash', 'npm --prefix .agent run memory:new -- --title "Titre de la note" --type decision --category 01_Architecture', 'npm --prefix .agent run memory:index', '```', '')
   lines.push('Modèle minimal :', '')
   lines.push('```markdown', '---', 'title: Titre de la note', 'type: note', 'status: draft', 'created: 2026-01-31', 'updated: 2026-01-31', 'tags: [sujet]', 'related: []', '---', '', 'Corps de la note, avec des mentions [[autre-note]].', '```', '')
-  lines.push('_Ce fichier est régénéré à chaque `npm run memory:index` ; toute édition manuelle sera perdue._', '')
+  lines.push('_Ce fichier est régénéré à chaque `npm --prefix .agent run memory:index` ; toute édition manuelle sera perdue._', '')
 
   return lines.join('\n')
 }

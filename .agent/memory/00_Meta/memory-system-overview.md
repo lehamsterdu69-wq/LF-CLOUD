@@ -49,10 +49,10 @@ et aux humains qui travaillent sur LF-CLOUD.
 | `.agent/memory/README.md` | Contrat du système de mémoire |
 | `.agent/memory/SCHEMA.md` | Format exact d'une note |
 | `.agent/memory/05_Dev_Notes` | Pièges et procédures |
-| `npm run dev` | Interface de visualisation du réseau |
+| `npm --prefix .agent run dev` | Interface de visualisation du réseau |
 
 ## État actuel
 
 Le socle est en place, mais la mémoire est volontairement presque vide : seules les notes
 qui documentent le système existent. Les notes de projet s'ajoutent au fil de l'eau, avec
-`npm run memory:new` (voir [[agent-workflow]]).
+`npm --prefix .agent run memory:new` (voir [[agent-workflow]]).

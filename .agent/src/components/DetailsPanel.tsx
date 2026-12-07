@@ -136,8 +136,8 @@ function Overview({ index, onSelect }: { index: GraphIndex; onSelect: (id: strin
 
       <div className="hint-card">
         <span className="eyebrow">Ajouter une note</span>
-        <code>npm run memory:new -- --title "…"</code>
-        <code>npm run memory:index</code>
+        <code>npm --prefix .agent run memory:new -- --title "…"</code>
+        <code>npm --prefix .agent run memory:index</code>
         <p>
           Les notes vivent dans <code>{index.graph.root}/</code>. Voir <code>.agent/memory/README.md</code> pour le
           contrat complet.

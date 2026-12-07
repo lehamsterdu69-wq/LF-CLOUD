@@ -6,19 +6,20 @@ import { loadConfig } from './lib/config.mjs'
 import { buildMemory } from './lib/notes.mjs'
 import { renderIndex } from './lib/render.mjs'
 
-const repoRoot = path.resolve(fileURLToPath(new URL('../../..', import.meta.url)))
+const agentRoot = path.resolve(fileURLToPath(new URL('../..', import.meta.url)))
 const args = process.argv.slice(2)
 
 if (args.includes('--help') || args.includes('-h')) {
-  console.log(`Usage : node .agent/tools/memory/index.mjs [options]
+  console.log(`Usage : npm --prefix .agent run memory:index [options]
+           node .agent/tools/memory/index.mjs [options]
 
   --check   Valide la mémoire sans rien écrire ; sort en erreur (code 1) si un problème bloquant est trouvé.
   --quiet   N'affiche que les erreurs.
   --help    Affiche cette aide.
 
 Écrit :
-  .agent/memory/INDEX.md   index lisible par les agents
-  public/graph.json        données de l'interface de visualisation`)
+  .agent/memory/INDEX.md    index lisible par les agents
+  .agent/public/graph.json  données de l'interface de visualisation`)
   process.exit(0)
 }
 
@@ -39,7 +40,7 @@ let graph
 let config
 
 try {
-  config = loadConfig(repoRoot)
+  config = loadConfig(agentRoot)
   graph = buildMemory(config)
 } catch (error) {
   console.error(paint.red(`✕ ${error instanceof Error ? error.message : error}`))
@@ -51,7 +52,7 @@ const warnings = graph.issues.filter((issue) => issue.severity === 'warning')
 
 if (!checkOnly) {
   const indexFile = path.join(config.rootDir, 'INDEX.md')
-  const graphFile = path.join(repoRoot, 'public', 'graph.json')
+  const graphFile = path.join(agentRoot, 'public', 'graph.json')
   writeIfChanged(indexFile, `${renderIndex(graph)}\n`)
   mkdirSync(path.dirname(graphFile), { recursive: true })
   writeFileSync(graphFile, `${JSON.stringify(graph, null, 2)}\n`, 'utf8')
@@ -67,8 +68,8 @@ if (!checkOnly) {
     }
     console.log('')
     printIssues(graph.issues, paint)
-    console.log(`  ${paint.dim('index  ')} ${path.relative(repoRoot, indexFile)}`)
-    console.log(`  ${paint.dim('graphe ')} ${path.relative(repoRoot, graphFile)}`)
+    console.log(`  ${paint.dim('index  ')} ${path.relative(agentRoot, indexFile)}`)
+    console.log(`  ${paint.dim('graphe ')} ${path.relative(agentRoot, graphFile)}`)
     console.log('')
   }
 }
@@ -111,7 +112,7 @@ function printIssues(issues, palette) {
     if (location) console.log(`    ${location}`)
   }
   if (issues.length > shown.length) {
-    console.log(`  ${palette.dim(`… et ${issues.length - shown.length} autre(s) (npm run memory:check).`)}`)
+    console.log(`  ${palette.dim(`… et ${issues.length - shown.length} autre(s) (npm --prefix .agent run memory:check).`)}`)
   }
   console.log('')
 }

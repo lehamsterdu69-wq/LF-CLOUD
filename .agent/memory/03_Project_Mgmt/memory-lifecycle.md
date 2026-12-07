@@ -25,12 +25,12 @@ Une mémoire sans entretien devient un dépotoir. Cette note décrit la routine 
 - À chaque session : vider l'Inbox ou laisser une note explicite sur ce qui reste à trier.
 - Avant une décision structurante : vérifier qu'aucune note ne la contredit.
 - À chaque fin de chantier : mettre à jour les notes touchées, pas seulement le code.
-- Une fois par mois : lancer `npm run memory:check`, traiter les orphelines, archiver les
+- Une fois par mois : lancer `npm --prefix .agent run memory:check`, traiter les orphelines, archiver les
   notes `deprecated`.
 
 ## Critères de fini
 
-- [ ] `npm run memory:check` sans erreur.
+- [ ] `npm --prefix .agent run memory:check` sans erreur.
 - [ ] Chaque note de l'Inbox a une catégorie ou une date de triage.
 - [ ] Les hubs du graphe pointent vers des notes à jour.
 

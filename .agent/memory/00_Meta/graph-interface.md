@@ -11,7 +11,7 @@ related: [memory-tooling, memory-system-overview]
 
 # Interface du réseau de mémoire
 
-`npm run dev` ouvre une interface sombre qui dessine la mémoire comme un graphe :
+`npm --prefix .agent run dev` ouvre une interface sombre qui dessine la mémoire comme un graphe :
 chaque note est un nœud, chaque mention `[[…]]` ou entrée `related` est une arête.
 
 ## Lecture du graphe
@@ -39,7 +39,7 @@ Le bouton de réorganisation libère les nœuds épinglés et relance la simulat
 ## Données
 
 L'interface ne lit jamais les fichiers Markdown directement : elle consomme
-`public/graph.json`, produit par l'indexeur (voir [[memory-tooling]]).
+`.agent/public/graph.json`, produit par l'indexeur (voir [[memory-tooling]]).
 
 ## Limites
 

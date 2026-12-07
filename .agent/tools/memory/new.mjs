@@ -6,11 +6,11 @@ import { loadConfig } from './lib/config.mjs'
 import { buildMemory, slugify } from './lib/notes.mjs'
 import { yamlString } from './lib/serialize.mjs'
 
-const repoRoot = path.resolve(fileURLToPath(new URL('../../..', import.meta.url)))
+const agentRoot = path.resolve(fileURLToPath(new URL('../..', import.meta.url)))
 const args = parseArgs(process.argv.slice(2))
 
 if (args.help) {
-  console.log(`Usage : npm run memory:new -- --title "Titre" [options]
+  console.log(`Usage : npm --prefix .agent run memory:new -- --title "Titre" [options]
 
 Options :
   --title <texte>      Titre de la note (obligatoire)
@@ -26,13 +26,13 @@ Options :
 
 let config
 try {
-  config = loadConfig(repoRoot)
+  config = loadConfig(agentRoot)
 } catch (error) {
   fail(error instanceof Error ? error.message : String(error))
 }
 
 const title = typeof args.title === 'string' ? args.title.trim().replace(/\s+/g, ' ') : ''
-if (!title) fail('--title est requis. Exemple : npm run memory:new -- --title "Facturation Stripe" --type feature --category 02_Features')
+if (!title) fail('--title est requis. Exemple : npm --prefix .agent run memory:new -- --title "Facturation Stripe" --type feature --category 02_Features')
 
 const type = typeof args.type === 'string' ? args.type.trim().toLowerCase() : 'note'
 if (!config.typeIds.includes(type)) fail(`Type inconnu « ${type} ». Valeurs possibles : ${config.typeIds.join(', ')}.`)
@@ -57,13 +57,13 @@ if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
 
 const existing = findById(config.rootDir, id)
 if (existing) {
-  fail(`Une note avec l'identifiant « ${id} » existe déjà : ${path.relative(repoRoot, existing)}. Choisissez un autre titre ou --id.`)
+  fail(`Une note avec l'identifiant « ${id} » existe déjà : ${path.relative(agentRoot, existing)}. Choisissez un autre titre ou --id.`)
 }
 
 const templateFile = path.join(config.rootDir, 'templates', `${type}.md`)
 const fallbackTemplate = path.join(config.rootDir, 'templates', 'note.md')
 const templatePath = existsSync(templateFile) ? templateFile : fallbackTemplate
-if (!existsSync(templatePath)) fail(`Modèle introuvable : ${path.relative(repoRoot, templatePath)}`)
+if (!existsSync(templatePath)) fail(`Modèle introuvable : ${path.relative(agentRoot, templatePath)}`)
 
 const template = readFileSync(templatePath, 'utf8')
 const replacements = {
@@ -83,7 +83,7 @@ const content = template.replace(/\{\{([a-z_]+)\}\}/g, (raw, key) =>
 )
 const unresolved = content.match(/\{\{[a-z_]+\}\}/g)
 if (unresolved) {
-  fail(`Le modèle ${path.relative(repoRoot, templatePath)} contient des variables inconnues : ${[...new Set(unresolved)].join(', ')}`)
+  fail(`Le modèle ${path.relative(agentRoot, templatePath)} contient des variables inconnues : ${[...new Set(unresolved)].join(', ')}`)
 }
 
 const directory = path.join(config.rootDir, category)
@@ -92,7 +92,7 @@ const target = path.join(directory, `${id}.md`)
 writeFileSync(target, content, 'utf8')
 
 console.log('')
-console.log(`  ✓ Note créée : ${path.relative(repoRoot, target).split(path.sep).join('/')}`)
+console.log(`  ✓ Note créée : ${path.relative(agentRoot, target).split(path.sep).join('/')}`)
 console.log(`    id        ${id}`)
 console.log(`    type      ${type} · statut ${status}`)
 console.log(`    catégorie ${category}`)
@@ -109,7 +109,7 @@ if (problems.length > 0) {
 console.log('  Étapes suivantes :')
 console.log('    1. Remplir la note (contexte, contenu, liens).')
 console.log('    2. Relier les notes voisines avec [[identifiant]].')
-console.log('    3. npm run memory:index')
+console.log('    3. npm --prefix .agent run memory:index')
 console.log('')
 
 function parseArgs(argv) {

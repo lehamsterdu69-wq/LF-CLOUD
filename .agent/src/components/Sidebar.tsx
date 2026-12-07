@@ -183,7 +183,7 @@ export default function Sidebar({
           </button>
         </div>
         <p className="sidebar-hint">
-          Éditer <code>.agent/memory/</code> puis <code>npm run memory:index</code>
+          Éditer <code>.agent/memory/</code> puis <code>npm --prefix .agent run memory:index</code>
         </p>
       </div>
     </aside>

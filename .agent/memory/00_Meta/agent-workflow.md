@@ -43,7 +43,7 @@ ou une supposition non vérifiée.
 ## 4. Vérifier
 
 ```bash
-npm run memory:check
+npm --prefix .agent run memory:check
 ```
 
 Zéro erreur attendue. Les avertissements (orpheline, note longue, date incohérente) sont à
@@ -51,20 +51,20 @@ traiter ou à justifier.
 
 ## 5. Mettre à jour l'index
 
-`npm run memory:index` régénère `.agent/memory/INDEX.md` et les données du graphe. C'est aussi ce
-que fait `npm run dev` au démarrage.
+`npm --prefix .agent run memory:index` régénère `.agent/memory/INDEX.md` et les données du graphe. C'est aussi ce
+que fait `npm --prefix .agent run dev` au démarrage.
 
 ## Raccourcis
 
 ```bash
 # Créer une note
-npm run memory:new -- --title "Titre" --type decision --category 01_Architecture
+npm --prefix .agent run memory:new -- --title "Titre" --type decision --category 01_Architecture
 
 # Rechercher
 rg --hidden -i "motif" .agent/memory/
 
 # Visualiser le réseau
-npm run dev
+npm --prefix .agent run dev
 ```
 
 Le détail des champs est dans [[note-conventions]] ; les commandes et règles de validation

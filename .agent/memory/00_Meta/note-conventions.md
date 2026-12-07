@@ -20,7 +20,7 @@ les règles qui font la différence entre une mémoire utile et un cimetière de
 - L'identifiant est le nom du fichier sans `.md` : `kebab-case`, sans accents,
   60 caractères recommandés, unique dans toute la mémoire.
 - On ne renomme pas un identifiant à la légère : les mentions `[[identifiant]]` casseraient.
-  En cas de renommage, mettre à jour les mentions et lancer `npm run memory:check`.
+  En cas de renommage, mettre à jour les mentions et lancer `npm --prefix .agent run memory:check`.
 
 ## Métadonnées
 

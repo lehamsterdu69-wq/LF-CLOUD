@@ -1,4 +1,4 @@
-<!-- Fichier généré par `npm run memory:index`. Ne pas éditer à la main. -->
+<!-- Fichier généré par `npm --prefix .agent run memory:index`. Ne pas éditer à la main. -->
 
 # Mémoire du projet — index
 
@@ -6,7 +6,7 @@
 > identifiable par son nom de fichier sans `.md` et citable avec `[[identifiant]]`.
 >
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
-> graphe : `npm run dev` (interface de visualisation).
+> graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
 > 8 notes · 19 mentions · 15 référence(s) liée(s) · 23 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
@@ -78,8 +78,8 @@ _Aucune note pour le moment._
 ## Ajouter une note
 
 ```bash
-npm run memory:new -- --title "Titre de la note" --type decision --category 01_Architecture
-npm run memory:index
+npm --prefix .agent run memory:new -- --title "Titre de la note" --type decision --category 01_Architecture
+npm --prefix .agent run memory:index
 ```
 
 Modèle minimal :
@@ -98,5 +98,5 @@ related: []
 Corps de la note, avec des mentions [[autre-note]].
 ```
 
-_Ce fichier est régénéré à chaque `npm run memory:index` ; toute édition manuelle sera perdue._
+_Ce fichier est régénéré à chaque `npm --prefix .agent run memory:index` ; toute édition manuelle sera perdue._
 
