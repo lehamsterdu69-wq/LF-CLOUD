@@ -20,6 +20,11 @@ author: claude
 - Le dépôt `LF-CLOUD` (compte d'Éloi) reste **privé** et porte la mémoire, voir
   [[adr-0001-shared-markdown-memory]].
 
+## Convention Git
+
+Sur `LF-CLOUD`, les changements vont **directement sur `main`**, sans branche à part
+(demande d'Axel). S'il existe une branche temporaire, la supprimer après fusion.
+
 ## Proposé, pas encore validé
 
 - Un dépôt **public** `lfcloud` uniquement pour le site, publié avec GitHub Pages, car
