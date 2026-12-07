@@ -1,5 +1,6 @@
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
+Options -Indexes
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml
