@@ -14,7 +14,12 @@ author: claude
 
 ## Comportement attendu
 
-Une page unique en français : accroche, services, tarifs, déroulé en 4 étapes, contact.
+Une page unique en français : bandeau sombre, services et tarifs en cartes, méthode en
+4 étapes, contact avec un profil par associé (titre affiché « Co-PDG », non officiel).
+
+Direction voulue par Axel : style proche de <https://thecodingmachine.com> aux couleurs du
+logo, animations au défilement **par bloc** (pas élément par élément), peu de gras.
+Police Open Sans hébergée dans `site/assets/`, aucune requête externe.
 Pied de page : entreprise en cours de création, aucune affiliation avec Anthropic.
 
 ## État

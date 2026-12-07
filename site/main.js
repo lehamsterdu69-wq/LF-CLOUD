@@ -1,36 +1,29 @@
 (function () {
-  var MAIL = 'contact@lfcloud.fr';
-  var plan = document.getElementById('plan');
-  var send = document.getElementById('envoyer');
-  var summary = document.getElementById('resume');
-  var idle = summary.textContent;
-
-  function update() {
-    var picked = Array.prototype.map.call(
-      plan.querySelectorAll('input:checked'),
-      function (box) { return box.value; }
-    );
-    var body = 'Bonjour,\n\n' +
-      (picked.length ? 'Je m’intéresse à :\n- ' + picked.join('\n- ') + '\n\n' : '') +
-      'Mon entreprise et son activité :\n\n';
-    send.href = 'mailto:' + MAIL +
-      '?subject=' + encodeURIComponent('Demande à LF Cloud') +
-      '&body=' + encodeURIComponent(body);
-    summary.textContent = picked.length ? 'Votre demande : ' + picked.join(', ') + '.' : idle;
+  // Apparition au défilement, bloc par bloc
+  var motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionOk && 'IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function (block) {
+      block.classList.add('reveal');
+      observer.observe(block);
+    });
   }
-
-  plan.addEventListener('change', update);
-  plan.addEventListener('submit', function (e) { e.preventDefault(); });
-  update();
 
   var copy = document.getElementById('copier');
   var state = document.getElementById('copie-etat');
   if (navigator.clipboard && window.isSecureContext) {
     copy.hidden = false;
     copy.addEventListener('click', function () {
-      navigator.clipboard.writeText(MAIL).then(
+      navigator.clipboard.writeText('contact@lfcloud.fr').then(
         function () { state.textContent = 'Adresse copiée.'; },
-        function () { state.textContent = 'Copie impossible : sélectionnez l’adresse ci-dessus.'; }
+        function () { state.textContent = 'Copie impossible : sélectionnez l’adresse.'; }
       );
     });
   }
