@@ -19,7 +19,7 @@ author: claude
 - [x] Publier le site.
 - [ ] Ajouter les mentions légales.
 - [x] Pointer `lfcloud.fr` vers l'hébergement.
-- [ ] Activer « Enforce HTTPS » sur GitHub Pages.
+- [x] Activer « Enforce HTTPS » sur GitHub Pages.
 - [x] Boîtes des associés et redirection `contact@lfcloud.fr`.
 - [ ] Tester la réception sur `contact@lfcloud.fr`.
 - [ ] Donner à Éloi un accès OVH (contact technique du domaine).

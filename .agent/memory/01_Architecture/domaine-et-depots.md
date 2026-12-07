@@ -34,8 +34,9 @@ Sur `LF-CLOUD`, les changements vont **directement sur `main`**, sans branche à
   validé. `contact.php` n'y est pas copié.
 - Zone DNS OVH : 4 enregistrements A vers GitHub Pages (185.199.108.153 à 111.153) et
   `www` en CNAME vers `notfromparis.github.io.`. MX, SPF et DKIM inchangés.
-- `http://lfcloud.fr` répond. HTTPS pas encore activé : attendre la vérification DNS de
-  GitHub puis cocher « Enforce HTTPS » dans Settings > Pages.
+- `https://lfcloud.fr` répond ; « Enforce HTTPS » activé le 2026-12-07 (Settings > Pages).
+- Hébergement OVH gratuit 100 Mo envisagé pour la suite (GitHub resterait l'espace de travail des
+  agents) : commande non finalisée au 2026-12-07.
 - Retour arrière possible : historique de la zone DNS chez OVH (version du 7 déc., 19:22).
 
 ## Limite
