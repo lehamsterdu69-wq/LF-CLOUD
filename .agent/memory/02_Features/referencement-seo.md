@@ -27,6 +27,7 @@ professionnel (IA en local), artisans et commerçants.
 | `/assistant-ia-entreprise/` | assistant IA sur mesure entreprise |
 | `/ia-locale-entreprise/` | IA locale, LLM sur site, confidentialité |
 | `/formation-ia-entreprise-lyon/` | formation IA équipes Lyon |
+| `/ai-act-formation-ia-entreprise/` | AI Act formation IA obligatoire entreprise |
 | `/creation-site-internet-lyon/` | création site internet Lyon pas cher |
 | `/automatisation-ia-pme/` | automatisation IA TPE PME |
 | `/ia-cabinets-avocats-experts-comptables/` | IA cabinet avocat, expert-comptable |
@@ -35,13 +36,20 @@ professionnel (IA en local), artisans et commerçants.
 
 Plus `/mentions-legales/`.
 
+## Page AI Act : à tenir à jour
+
+Elle repose sur l'article 4 tel que réécrit par le règlement (UE) 2026/1744 (en vigueur
+depuis le 27 juillet 2026) et sur les questions-réponses de la Commission, vérifiés le
+2026-12-07. Revoir la page si le texte change. Elle n'est ni un conseil juridique ni une
+promesse de conformité.
+
 ## En place
 
 - Titre et description uniques, un seul `h1` par page, adresse canonique, balises Open Graph
   et image de partage `assets/partage.png`.
 - Données structurées JSON-LD : `Organization`, `WebSite`, `Service`, `BreadcrumbList`,
   `FAQPage`.
-- `sitemap.xml` (11 adresses), `robots.txt`, compression et cache dans `.htaccess`, liens
+- `sitemap.xml` (12 adresses), `robots.txt`, compression et cache dans `.htaccess`, liens
   internes entre pages et pied de page.
 
 ## Règles

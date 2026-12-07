@@ -36,6 +36,9 @@ page et laisse l'humain payer.
 **Cause** : le certificat Let's Encrypt est encore « En création » (onglet SSL de
 l'hébergement) ; le serveur présente un certificat d'un autre nom.
 
+Le statut peut passer à « Actif » dans l'espace client alors que le serveur présente encore
+son certificat générique `cluster129.hosting.ovh.net` : seul un test de `https://` fait foi.
+
 **Solution** : attendre. N'ajouter la redirection vers HTTPS dans `.htaccess` qu'une fois le
 certificat installé, puis vérifier qu'il n'y a pas de boucle.
 

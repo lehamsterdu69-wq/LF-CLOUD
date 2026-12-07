@@ -18,7 +18,7 @@ Site statique en français, sans framework, dans `site/` :
 
 - accueil `index.html` : bandeau sombre animé, cartes produits avec tarifs, méthode en
   4 étapes, besoins et métiers, fiches des deux associés, formulaire ;
-- 10 pages (services, métiers, FAQ, mentions légales) générées par
+- 11 pages (services, métiers, AI Act, FAQ, mentions légales) générées par
   `python3 site/generateur/pages.py` à partir de `site/generateur/contenu.py`
   ([[referencement-seo]]). **Modifier `contenu.py`, pas le HTML généré** ;
 - `404.html` (retour à l'accueil après 6 s), `contact.php`, `.htaccess`, `robots.txt`,
