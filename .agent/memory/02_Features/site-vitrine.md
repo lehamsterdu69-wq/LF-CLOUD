@@ -20,7 +20,13 @@ Pied de page : entreprise en cours de création, aucune affiliation avec Anthrop
 ## État
 
 Aperçu privé (compte Claude d'Axel) :
-<https://claude.ai/artifact/5HfvoE5q5NHAhuY5KoehoV>. Le code n'est pas encore dans un dépôt.
+<https://claude.ai/artifact/5HfvoE5q5NHAhuY5KoehoV>. 
+Code du site : dossier `site/` à la racine du dépôt (HTML, CSS, JS, sans build). Pas encore en ligne.
+
+## À régler avant mise en ligne
+
+- Page « mentions légales » absente.
+- Prix des assistants IA et de la formation non fixés : le site affiche « Nous consulter ».
 
 ## Identité
 

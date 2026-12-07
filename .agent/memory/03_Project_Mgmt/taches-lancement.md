@@ -15,8 +15,8 @@ author: claude
 ## Site et domaine
 
 - [ ] Créer le dépôt public du site (voir [[domaine-et-depots]]).
-- [ ] Retravailler le design et publier (voir [[site-vitrine]]). Axel souhaite utiliser un
-      skill nommé « impeccable », introuvable dans ses skills Claude au 2026-12-07.
+- [x] Refaire le design avec le skill « impeccable » : dossier `site/` (voir [[site-vitrine]]).
+- [ ] Ajouter les mentions légales et publier.
 - [ ] Pointer `lfcloud.fr` vers l'hébergement.
 - [ ] Confirmer l'adresse `contact@lfcloud.fr`.
 
