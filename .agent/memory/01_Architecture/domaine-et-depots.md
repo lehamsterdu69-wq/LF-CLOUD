@@ -15,8 +15,9 @@ author: claude
 ## Décidé
 
 - Domaine `lfcloud.fr` **chez OVH** (choisi face à Hostinger : moins cher).
-- Une boîte e-mail est liée au domaine. Adresse prévue sur le site : `contact@lfcloud.fr`
-  (à confirmer).
+- E-mail : offre Zimbra Starter d'OVH, 2 boîtes (une par associé, les deux utilisées).
+  `contact@lfcloud.fr` n'est pas une boîte : c'est une redirection vers les deux (créée le
+  2026-12-07, réception pas encore testée). C'est l'adresse affichée sur le site.
 - Le dépôt `LF-CLOUD` (compte d'Éloi) reste **privé** et porte la mémoire, voir
   [[adr-0001-shared-markdown-memory]].
 

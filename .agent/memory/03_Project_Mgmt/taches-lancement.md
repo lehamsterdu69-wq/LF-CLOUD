@@ -18,7 +18,9 @@ author: claude
 - [x] Refaire le design avec le skill « impeccable » : dossier `site/` (voir [[site-vitrine]]).
 - [ ] Ajouter les mentions légales et publier.
 - [ ] Pointer `lfcloud.fr` vers l'hébergement.
-- [ ] Confirmer l'adresse `contact@lfcloud.fr`.
+- [x] Boîtes des associés et redirection `contact@lfcloud.fr`.
+- [ ] Tester la réception sur `contact@lfcloud.fr`.
+- [ ] Donner à Éloi un accès OVH (contact technique du domaine).
 
 ## Communication
 
