@@ -36,7 +36,7 @@ jobs:
           mkdir envoi
           cp -r site/. envoi/
           cp site/aero/LICENSE-react-bits.md envoi/
-          rm -rf envoi/aero envoi/.nojekyll
+          rm -rf envoi/aero envoi/generateur envoi/.nojekyll
           lftp -c "set cmd:fail-exit yes; set net:max-retries 2;
             set sftp:connect-program 'ssh -a -x -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/ovh_known_hosts -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o PubkeyAuthentication=no';
             open --user $LOGIN --env-password sftp://$HOTE;

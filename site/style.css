@@ -150,3 +150,41 @@ footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.reveal{opacity:1;transform:none}}
+
+.savoir{align-self:center;display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:.95rem}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.metiers{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;margin-top:2.25rem}
+.metiers a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1.1rem;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:.95rem}
+.metiers a:hover{border-color:var(--blue);color:var(--blue)}
+
+.article{max-width:820px}
+.article h2{max-width:none}
+.entete{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.entete h1{font-size:clamp(2rem,4.6vw,3.1rem);max-width:24ch}
+.entete .lead{color:#d3def6}
+.fil{margin-bottom:1.6rem;font-size:.9rem;color:#d3def6}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:3rem;font-size:clamp(1.45rem,3vw,1.95rem)}
+.prose>h2:first-child,.prose>.faq:first-child{margin-top:0}
+.prose h3{margin-top:1.8rem}
+.prose h3+p{margin-top:.35rem}
+.prose ul{margin-top:1rem;padding-left:1.25rem;list-style:disc}
+.prose li+li{margin-top:.4rem}
+.prose p a{color:var(--blue)}
+.tarif{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;padding:1.1rem 1.4rem;background:var(--mist);border-radius:14px}
+.tarif b{font-size:1.6rem}
+.tarif span{color:var(--soft);font-size:.95rem}
+.tableau{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:.7rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{padding:1rem 0;font-weight:600;cursor:pointer}
+.faq details p{padding-bottom:1.1rem;color:var(--soft)}
+.voir{margin-top:1.2rem}
+.appel h2+p{margin-top:1rem;color:#d3def6}
+.appel .btn{margin-top:1.8rem}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));align-items:start;gap:1.5rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid rgb(255 255 255 / .14)}
+.foot-titre{margin-bottom:.4rem;color:#fff;font-weight:600}
+.foot a{display:inline-flex;align-items:center;min-height:34px;text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline}

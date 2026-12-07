@@ -19,6 +19,7 @@
   }
 
   var form = document.getElementById('formulaire');
+  if (!form) { return; } // pages sans formulaire
   var boxes = form.querySelectorAll('input[name="pour[]"]');
   var feedback = document.getElementById('retour');
 
