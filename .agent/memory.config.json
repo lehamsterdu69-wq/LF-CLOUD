@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "root": "memory",
+  "categories": [
+    {
+      "id": "00_Meta",
+      "label": "Meta",
+      "description": "Le système de mémoire lui-même : conventions, outillage, gouvernance.",
+      "color": "#9BAEC8"
+    },
+    {
+      "id": "01_Architecture",
+      "label": "Architecture",
+      "description": "Décisions techniques, vue d'ensemble, contrats entre composants.",
+      "color": "#86A9DB"
+    },
+    {
+      "id": "02_Features",
+      "label": "Features",
+      "description": "Une note par fonctionnalité : comportement attendu, règles, cas limites.",
+      "color": "#86CFA4"
+    },
+    {
+      "id": "03_Project_Mgmt",
+      "label": "Project Mgmt",
+      "description": "Périmètre, jalons, décisions d'organisation, priorités.",
+      "color": "#DDCB7C"
+    },
+    {
+      "id": "04_Archive",
+      "label": "Archive",
+      "description": "Notes obsolètes mais conservées pour l'histoire du projet.",
+      "color": "#6C7480"
+    },
+    {
+      "id": "05_Dev_Notes",
+      "label": "Dev Notes",
+      "description": "Apprentissages terrain : pièges, commandes, procédures de debug.",
+      "color": "#B6A4E0"
+    },
+    {
+      "id": "99_Inbox",
+      "label": "Inbox",
+      "description": "Capture rapide à trier : brouillons, questions ouvertes, idées.",
+      "color": "#DCA382"
+    }
+  ],
+  "types": [
+    {
+      "id": "note",
+      "label": "Note",
+      "description": "Note générale : contexte, fait durable, référence.",
+      "color": "#CBD2DC"
+    },
+    {
+      "id": "meta",
+      "label": "Meta",
+      "description": "Fait ou règle concernant le système de mémoire.",
+      "color": "#9BAEC8"
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "description": "Choix structurant sur la technique et les composants.",
+      "color": "#86A9DB"
+    },
+    {
+      "id": "feature",
+      "label": "Feature",
+      "description": "Comportement du produit vu de l'utilisateur.",
+      "color": "#86CFA4"
+    },
+    {
+      "id": "decision",
+      "label": "Décision",
+      "description": "Décision actée, avec alternatives et conséquences.",
+      "color": "#DDCB7C"
+    },
+    {
+      "id": "task",
+      "label": "Tâche",
+      "description": "Travail à faire, avec son périmètre et sa définition de fini.",
+      "color": "#DCA382"
+    },
+    {
+      "id": "dev-note",
+      "label": "Dev note",
+      "description": "Piège, procédure ou apprentissage d'implémentation.",
+      "color": "#B6A4E0"
+    },
+    {
+      "id": "archive",
+      "label": "Archive",
+      "description": "Contenu historique conservé pour référence.",
+      "color": "#6C7480"
+    }
+  ],
+  "statuses": [
+    { "id": "draft", "label": "Brouillon" },
+    { "id": "active", "label": "Active" },
+    { "id": "stable", "label": "Stable" },
+    { "id": "deprecated", "label": "Dépréciée" },
+    { "id": "archived", "label": "Archivée" }
+  ],
+  "limits": {
+    "maxLines": 200
+  }
+}

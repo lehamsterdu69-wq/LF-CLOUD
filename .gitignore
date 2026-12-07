@@ -1,0 +1,17 @@
+# Dépendances
+node_modules/
+
+# Build de l'interface
+dist/
+.vite/
+
+# Données générées par `npm run memory:index`
+public/graph.json
+
+# Captures de vérification locales
+screenshots/
+
+# Divers
+.DS_Store
+*.log
+/freebuff-sites-build/

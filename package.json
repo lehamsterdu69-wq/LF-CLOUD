@@ -1,0 +1,34 @@
+{
+  "name": "lf-cloud",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Mémoire partagée du projet LF-CLOUD : notes Markdown versionnées, index généré et interface de visualisation du réseau.",
+  "scripts": {
+    "memory:index": "node .agent/tools/memory/index.mjs",
+    "memory:check": "node .agent/tools/memory/index.mjs --check",
+    "memory:new": "node .agent/tools/memory/new.mjs",
+    "predev": "node .agent/tools/memory/index.mjs",
+    "dev": "vite",
+    "prebuild": "node .agent/tools/memory/index.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
