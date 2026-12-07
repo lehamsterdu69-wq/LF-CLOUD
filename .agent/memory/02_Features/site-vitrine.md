@@ -61,3 +61,11 @@ Prix affichés : [[offre-et-tarifs]]. Mise en ligne : [[domaine-et-depots]].
   Preact à la place de React). Copier `aero.js` et la licence vers le dépôt public.
 - Garder `vgpu` en **0.3.1** : la 0.6.0 refuse les shaders du composant.
 - Sans WebGPU, le fond reste le dégradé fixe. Pas encore mis en ligne.
+
+## Mise en page « blocs » (2026-12-07)
+
+- Axel aime la structure de celev-conseil.com (s'en inspirer, ne pas copier) : grands blocs
+  arrondis, bandeau, cartes produits avec visuel et caractéristiques, fiches associés avec
+  portrait (nos dessins), liste des besoins. Palette LF Cloud conservée.
+- **Pas de mot en couleur dans les gros titres** : « ça fait IA ».
+- Les fiches associés affichent l'adresse e-mail personnelle `@lfcloud.fr` et le téléphone.

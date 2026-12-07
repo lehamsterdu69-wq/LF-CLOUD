@@ -17,123 +17,196 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="top">
-  <div class="wrap top-in">
+  <div class="top-in">
     <a class="brand" href="#contenu">
       <img src="assets/logo.webp" width="240" height="197" alt="">
       <span>LF&nbsp;Cloud</span>
     </a>
     <nav aria-label="Navigation principale">
-      <a href="#services">Services</a>
-      <a href="#methode">Méthode</a>
-      <a class="nav-cta" href="#contact">Contact</a>
+      <div class="pill">
+        <a href="#services">Services</a>
+        <a href="#methode">Méthode</a>
+        <a href="#equipe">L’équipe</a>
+      </div>
+      <a class="btn btn-dark" href="#ecrire">Nous contacter</a>
     </nav>
   </div>
 </header>
 
 <main id="contenu">
 
-<section class="hero" aria-labelledby="titre">
+<section class="panel hero" aria-labelledby="titre">
   <div class="hero-bg" id="aero" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <h1 id="titre">Services d’IA <em>sur mesure</em> pour votre entreprise.</h1>
-    <p>Nous regardons comment vous travaillez, repérons ce qui peut être automatisé, installons les outils après votre accord et formons vos équipes.</p>
+    <p class="kicker">Prestataire IA pour les entreprises</p>
+    <h1 id="titre">Services d’IA sur mesure pour votre entreprise</h1>
+    <p class="lead">Nous regardons comment vous travaillez, repérons ce qui peut être automatisé, installons les outils après votre accord et formons vos équipes.</p>
     <div class="actions">
-      <a class="btn btn-main" href="#contact">Parler de votre projet</a>
-      <a class="btn btn-ghost" href="#services">Voir les services</a>
+      <a class="btn btn-light" href="#ecrire">Parler de votre projet <span aria-hidden="true">→</span></a>
+      <a class="btn btn-main" href="#services">Voir les services <span aria-hidden="true">↘</span></a>
     </div>
   </div>
 </section>
 
-<section class="block" id="services" aria-labelledby="t-services">
+<section class="panel white" aria-labelledby="t-qui">
+  <div class="wrap" data-reveal>
+    <p class="kicker">Qui sommes-nous&nbsp;?</p>
+    <h2 id="t-qui">De l’idée à l’installation, avec les mêmes personnes</h2>
+    <p class="lead">LF Cloud aide les entreprises à utiliser l’IA concrètement&nbsp;: conseil, assistants, IA en local, sites internet et formation.</p>
+    <ul class="figures">
+      <li><b>5</b><span>services,<br>du conseil à la formation</span></li>
+      <li><b>2</b><span>associés,<br>vos interlocuteurs directs</span></li>
+      <li><b>4</b><span>étapes,<br>rien sans votre accord</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel tint" id="services" aria-labelledby="t-services">
   <div class="wrap" data-reveal>
     <p class="kicker">Nos services</p>
-    <h2 id="t-services">Ce que nous faisons, <em>et à quel prix.</em></h2>
-    <ul class="grid services">
-      <li class="card">
-        <h3>Audit et conseil IA</h3>
-        <p>Analyse de vos tâches et propositions concrètes d’automatisation. L’étude détaillée précise les outils, leurs coûts, les quotas par employé et les tâches à automatiser.</p>
-        <p class="price"><span>Étude détaillée</span> <b>400 à 600&nbsp;€</b></p>
+    <h2 id="t-services">Ce que nous faisons, et à quel prix</h2>
+    <ul class="products">
+      <li class="product">
+        <div class="visual"><svg class="art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="86" y="24" width="116" height="108" rx="12" stroke="#fff" stroke-width="3"/><path d="M106 54h60M106 76h76M106 98h44" stroke="#4db2ff" stroke-width="3"/><circle cx="204" cy="92" r="30" fill="#0066f0" stroke="#fff" stroke-width="3"/><path d="m226 114 20 20" stroke="#fff" stroke-width="3"/></g></svg></div>
+        <div class="product-in">
+          <h3>Audit et conseil IA</h3>
+          <p>Analyse de vos tâches et propositions concrètes d’automatisation.</p>
+          <ul class="points"><li>Outils recommandés et leurs coûts</li><li>Quotas par employé</li><li>Liste des tâches à automatiser</li></ul>
+          <p class="price"><span>Étude détaillée</span> <b>400 à 600&nbsp;€</b></p>
+          <a class="btn btn-dark" href="#ecrire">En parler <span aria-hidden="true">→</span></a>
+        </div>
       </li>
-      <li class="card">
-        <h3>Assistants IA sur mesure</h3>
-        <p>Choix et configuration d’abonnements à des assistants comme Claude, adaptés à vos équipes.</p>
-        <p class="price"><span>Prix</span> <b>Nous consulter</b></p>
+      <li class="product">
+        <div class="visual"><svg class="art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="30" width="136" height="64" rx="18" stroke="#fff" stroke-width="3"/><path d="M92 94v20l24-20" stroke="#fff" stroke-width="3"/><path d="M86 52h84M86 70h56" stroke="#4db2ff" stroke-width="3"/><rect x="152" y="76" width="108" height="50" rx="16" fill="#0066f0" stroke="#fff" stroke-width="3"/><path d="M182 101h.1M206 101h.1M230 101h.1" stroke="#fff" stroke-width="9"/></g></svg></div>
+        <div class="product-in">
+          <h3>Assistants IA sur mesure</h3>
+          <p>Des assistants comme Claude, réglés pour vos équipes.</p>
+          <ul class="points"><li>Choix de l’abonnement</li><li>Configuration</li><li>Adaptation à vos métiers</li></ul>
+          <p class="price"><span>Prix</span> <b>Nous consulter</b></p>
+          <a class="btn btn-dark" href="#ecrire">En parler <span aria-hidden="true">→</span></a>
+        </div>
       </li>
-      <li class="card">
-        <h3>IA en local</h3>
-        <p>Un modèle de langage installé sur vos propres machines, pour garder la main sur vos données.</p>
-        <p class="price"><span>À partir de, matériel non compris</span> <b>1&#8239;000&nbsp;€</b></p>
+      <li class="product">
+        <div class="visual"><svg class="art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="90" y="26" width="140" height="30" rx="8" stroke="#fff" stroke-width="3"/><rect x="90" y="62" width="140" height="30" rx="8" fill="#0066f0" stroke="#fff" stroke-width="3"/><rect x="90" y="98" width="140" height="30" rx="8" stroke="#fff" stroke-width="3"/><path d="M110 41h.1M110 77h.1M110 113h.1" stroke="#4db2ff" stroke-width="9"/><path d="M170 41h40M170 77h40M170 113h40" stroke="#4db2ff" stroke-width="3"/></g></svg></div>
+        <div class="product-in">
+          <h3>IA en local</h3>
+          <p>Un modèle de langage installé sur vos propres machines.</p>
+          <ul class="points"><li>Vos données restent chez vous</li><li>Installation par nos soins</li><li>Matériel non compris</li></ul>
+          <p class="price"><span>À partir de</span> <b>1&#8239;000&nbsp;€</b></p>
+          <a class="btn btn-dark" href="#ecrire">En parler <span aria-hidden="true">→</span></a>
+        </div>
       </li>
-      <li class="card">
-        <h3>Site internet</h3>
-        <p>Création d’un site ou remise à neuf de l’actuel. La maintenance est en option.</p>
-        <p class="price"><span>Hors maintenance</span> <b>100 à 200&nbsp;€</b></p>
+      <li class="product">
+        <div class="visual"><svg class="art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="24" width="196" height="108" rx="12" stroke="#fff" stroke-width="3"/><path d="M62 50h196" stroke="#fff" stroke-width="3"/><path d="M78 37h.1M92 37h.1M106 37h.1" stroke="#4db2ff" stroke-width="7"/><rect x="80" y="66" width="76" height="48" rx="8" fill="#0066f0" stroke="#fff" stroke-width="3"/><path d="M174 72h64M174 90h64M174 108h38" stroke="#4db2ff" stroke-width="3"/></g></svg></div>
+        <div class="product-in">
+          <h3>Site internet</h3>
+          <p>Création d’un site ou remise à neuf de l’actuel.</p>
+          <ul class="points"><li>Nouveau site ou refonte</li><li>Maintenance en option</li></ul>
+          <p class="price"><span>Hors maintenance</span> <b>100 à 200&nbsp;€</b></p>
+          <a class="btn btn-dark" href="#ecrire">En parler <span aria-hidden="true">→</span></a>
+        </div>
       </li>
-      <li class="card">
-        <h3>Formation des équipes</h3>
-        <p>Une présentation à vos employés pour prendre en main leurs nouveaux outils.</p>
-        <p class="price"><span>Prix</span> <b>Nous consulter</b></p>
+      <li class="product">
+        <div class="visual"><svg class="art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="94" y="20" width="132" height="76" rx="10" stroke="#fff" stroke-width="3"/><path d="M116 72l26-24 22 16 38-30" stroke="#4db2ff" stroke-width="3"/><circle cx="108" cy="120" r="11" fill="#0066f0" stroke="#fff" stroke-width="3"/><circle cx="160" cy="120" r="11" fill="#0066f0" stroke="#fff" stroke-width="3"/><circle cx="212" cy="120" r="11" fill="#0066f0" stroke="#fff" stroke-width="3"/></g></svg></div>
+        <div class="product-in">
+          <h3>Formation des équipes</h3>
+          <p>Une présentation à vos employés sur leurs nouveaux outils.</p>
+          <ul class="points"><li>Prise en main des outils</li><li>Pour vos employés</li></ul>
+          <p class="price"><span>Prix</span> <b>Nous consulter</b></p>
+          <a class="btn btn-dark" href="#ecrire">En parler <span aria-hidden="true">→</span></a>
+        </div>
       </li>
-      <li class="card card-cta">
-        <h3>Un autre besoin&nbsp;?</h3>
-        <p>Décrivez-le-nous, nous vous dirons si nous pouvons aider.</p>
-        <p><a class="link" href="#contact">Nous contacter</a></p>
+      <li class="product more">
+        <div class="product-in">
+          <h3>Un autre besoin&nbsp;?</h3>
+          <p>Décrivez-le-nous, nous vous dirons si nous pouvons aider.</p>
+          <a class="btn btn-light" href="#ecrire">Nous contacter <span aria-hidden="true">→</span></a>
+        </div>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="block alt" id="methode" aria-labelledby="t-methode">
+<section class="panel dark" aria-labelledby="t-pourquoi">
+  <div class="wrap why" data-reveal>
+    <div>
+      <p class="kicker">LF Cloud</p>
+      <h2 id="t-pourquoi">Pourquoi nous choisir&nbsp;?</h2>
+      <ol class="reasons">
+        <li><b aria-hidden="true">01</b><p><strong>Interlocuteurs directs.</strong> Vous parlez à ceux qui font le travail.</p></li>
+        <li><b aria-hidden="true">02</b><p><strong>Votre accord d’abord.</strong> Rien n’est installé avant que vous ayez validé.</p></li>
+        <li><b aria-hidden="true">03</b><p><strong>Deux spécialités.</strong> La relation client d’un côté, la technique de l’autre.</p></li>
+        <li><b aria-hidden="true">04</b><p><strong>IA chez vous si besoin.</strong> Elle peut tourner sur vos propres machines.</p></li>
+      </ol>
+    </div>
+    <div class="emblem" aria-hidden="true"><img src="assets/logo.webp" width="240" height="197" alt="" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="panel white" aria-labelledby="t-besoins">
+  <div class="wrap" data-reveal>
+    <h2 id="t-besoins" class="center">À chaque besoin, une réponse adaptée</h2>
+    <ul class="needs">
+      <li><a href="#ecrire"><span>Gagner du temps sur les tâches répétitives</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="#ecrire"><span>Savoir quel abonnement IA choisir</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="#ecrire"><span>Garder vos données dans l’entreprise</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="#ecrire"><span>Refaire votre site internet</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="#ecrire"><span>Former vos employés à l’IA</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="#ecrire"><span>Vous ne savez pas par où commencer</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel tint" id="methode" aria-labelledby="t-methode">
   <div class="wrap" data-reveal>
     <p class="kicker">Notre méthode</p>
-    <h2 id="t-methode">Quatre étapes, <em>à votre rythme.</em></h2>
-    <ol class="grid steps">
-      <li class="card"><span class="num" aria-hidden="true">1</span><h3>Première rencontre</h3><p>Nous venons comprendre votre activité et vous présentons des pistes.</p></li>
-      <li class="card"><span class="num" aria-hidden="true">2</span><h3>Étude détaillée</h3><p>Outils, coûts, quotas par employé et tâches à automatiser&nbsp;: tout est posé avant de commencer.</p></li>
-      <li class="card"><span class="num" aria-hidden="true">3</span><h3>Installation</h3><p>Après votre accord, et seulement après, nous mettons en place les outils retenus.</p></li>
-      <li class="card"><span class="num" aria-hidden="true">4</span><h3>Formation</h3><p>Vos employés apprennent à s’en servir.</p></li>
+    <h2 id="t-methode">Quatre étapes, à votre rythme</h2>
+    <ol class="steps">
+      <li><b aria-hidden="true">1</b><h3>Première rencontre</h3><p>Nous venons comprendre votre activité et vous présentons des pistes.</p></li>
+      <li><b aria-hidden="true">2</b><h3>Étude détaillée</h3><p>Outils, coûts, quotas et tâches à automatiser&nbsp;: tout est posé avant de commencer.</p></li>
+      <li><b aria-hidden="true">3</b><h3>Installation</h3><p>Après votre accord, et seulement après, nous mettons en place les outils retenus.</p></li>
+      <li><b aria-hidden="true">4</b><h3>Formation</h3><p>Vos employés apprennent à s’en servir.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="block" id="contact" aria-labelledby="t-contact">
+<section class="panel white" id="equipe" aria-labelledby="t-equipe">
   <div class="wrap" data-reveal>
-    <p class="kicker">Contact</p>
-    <h2 id="t-contact">Deux dirigeants, <em>deux spécialités.</em></h2>
-    <div class="grid people">
-      <article class="card person">
-        <div class="who">
-          <img src="assets/axel.webp" width="360" height="360" alt="Portrait dessiné de Axel Legroux" loading="lazy" decoding="async">
-          <div><h3>Axel Legroux</h3><p class="role">Co-PDG</p></div>
-        </div>
+    <h2 id="t-equipe" class="center">Deux associés impliqués dans chaque projet</h2>
+    <div class="people">
+      <article class="person">
+        <div class="portrait"><img src="assets/axel.webp" width="720" height="720" alt="Portrait dessiné de Axel Legroux" loading="lazy" decoding="async"></div>
+        <h3>Axel Legroux</h3>
+        <p class="role">Co-PDG</p>
         <p class="spec">Direction, relation client et prestations</p>
         <ul class="tags"><li>Management</li><li>Administratif</li><li>Marketing</li><li>Prestations</li></ul>
-        <div class="reach">
-          <a class="tel" href="tel:+33665503878">06 65 50 38 78</a>
-          <a class="btn btn-main" href="#ecrire" data-to="axel">Écrire à Axel</a>
-        </div>
+        <ul class="coords">
+          <li><a href="mailto:axel.legroux@lfcloud.fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>axel.legroux<wbr>@lfcloud.fr</span></a></li>
+          <li><a href="tel:+33665503878"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>06 65 50 38 78</span></a></li>
+        </ul>
+        <a class="btn btn-dark" href="#ecrire" data-to="axel">Écrire à Axel <span aria-hidden="true">→</span></a>
       </article>
-      <article class="card person">
-        <div class="who">
-          <img src="assets/eloi.webp" width="360" height="360" alt="Portrait dessiné de Éloi Forgeot d’Arc" loading="lazy" decoding="async">
-          <div><h3>Éloi Forgeot d’Arc</h3><p class="role">Co-PDG</p></div>
-        </div>
+      <article class="person">
+        <div class="portrait"><img src="assets/eloi.webp" width="720" height="720" alt="Portrait dessiné de Éloi Forgeot d’Arc" loading="lazy" decoding="async"></div>
+        <h3>Éloi Forgeot d’Arc</h3>
+        <p class="role">Co-PDG</p>
         <p class="spec">Direction technique, de la machine aux agents IA</p>
-        <ul class="tags"><li>Matériel</li><li>IA</li><li>Agents LLM</li><li>Installation</li><li>Administration réseau et IA</li></ul>
-        <div class="reach">
-          <a class="tel" href="tel:+33749008585">07 49 00 85 85</a>
-          <a class="btn btn-main" href="#ecrire" data-to="eloi">Écrire à Éloi</a>
-        </div>
+        <ul class="tags"><li>Matériel</li><li>IA</li><li>Agents LLM</li><li>Installation</li><li>Réseau et IA</li></ul>
+        <ul class="coords">
+          <li><a href="mailto:eloi.forgeotdarc@lfcloud.fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>eloi.forgeotdarc<wbr>@lfcloud.fr</span></a></li>
+          <li><a href="tel:+33749008585"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>07 49 00 85 85</span></a></li>
+        </ul>
+        <a class="btn btn-dark" href="#ecrire" data-to="eloi">Écrire à Éloi <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="block alt" id="ecrire" aria-labelledby="t-ecrire">
+<section class="panel tint" id="ecrire" aria-labelledby="t-ecrire">
   <div class="wrap narrow" data-reveal>
-    <p class="kicker">Formulaire</p>
-    <h2 id="t-ecrire">Écrivez-nous.</h2>
-    <form class="card form" id="formulaire" action="contact.php" method="post">
+    <p class="kicker">Contact</p>
+    <h2 id="t-ecrire">Écrivez-nous</h2>
+    <form class="form" id="formulaire" action="contact.php" method="post">
       <fieldset>
         <legend>Votre message est pour</legend>
         <label class="check"><input type="checkbox" name="pour[]" value="axel" checked> Axel</label>
@@ -157,7 +230,7 @@
 
 </main>
 
-<footer>
+<footer class="panel dark">
   <div class="wrap">
     <p>LF Cloud. Entreprise en cours de création.</p>
     <p>LF&nbsp;Cloud n’est pas affiliée à Anthropic, éditeur de Claude.</p>
