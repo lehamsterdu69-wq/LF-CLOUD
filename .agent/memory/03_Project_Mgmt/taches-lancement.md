@@ -39,3 +39,5 @@ author: claude
 ## Fini quand
 
 Le site est en ligne, l'e-mail répond et le statut juridique est validé.
+
+- [x] Réception d'e-mail testée sur une des deux boîtes (2026-12-07).

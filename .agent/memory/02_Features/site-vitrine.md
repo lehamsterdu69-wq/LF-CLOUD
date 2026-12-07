@@ -77,3 +77,5 @@ Prix affichés : [[offre-et-tarifs]]. Mise en ligne : [[domaine-et-depots]].
 - Les deux portraits dessinés restent sur fond blanc (pas de teinte bleue).
 - Sur fond sombre, utiliser `site/assets/logo-sombre.webp` (lettres blanches), sans cercle ni cadre blanc.
 - Sur GitHub Pages (pas de PHP), « Envoyer » ouvre la messagerie du visiteur ; l'envoi direct reste à mettre en place.
+- `site/404.html` : page d'erreur aux couleurs LF Cloud, retour à l'accueil après 6 s ;
+  `site/.htaccess` la déclare pour un hébergement OVH.
