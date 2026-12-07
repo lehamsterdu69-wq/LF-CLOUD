@@ -1,0 +1,39 @@
+---
+title: "Offre et tarifs"
+type: feature
+status: draft
+tags: [offre, prix, services]
+created: 2026-12-07
+updated: 2026-12-07
+summary: "Parcours client et prix envisagés pour la prestation IA, l'IA locale et les sites."
+related: [lfcloud-vue-ensemble, clients-cibles]
+author: claude
+---
+
+# Offre et tarifs
+
+## Parcours de la prestation IA (coeur de l'activité)
+
+1. **Première rencontre** : on va voir l'entreprise, on comprend son travail, on présente des pistes.
+2. **Étude détaillée** (si accord) : agents, structure, coûts, quotas par employé, tâches
+   automatisées et nouvelles missions des employés concernés.
+3. **Mise en place** après accord du dirigeant.
+4. **Formation** : présentation (diaporama) devant les employés.
+
+## Tarifs envisagés
+
+| Prestation | Prix | Remarque |
+| --- | --- | --- |
+| Étude détaillée | 400 à 600 € | selon la quantité de travail |
+| IA en local | 1 000 € hors matériel | matériel payé en plus par le client |
+| Site internet | 100 à 200 € | maintenance en option |
+| Maintenance de site | **non décidé** | à revoir avec les premiers clients |
+
+## Points ouverts
+
+- La mise en place des outils est-elle comprise dans les 400 à 600 € ou facturée à part ?
+- La première rencontre est-elle toujours gratuite ?
+- Abonnement ou suivi mensuel après installation : non discuté.
+
+Les abonnements à des outils d'IA sont à souscrire au nom des clients ou d'un adulte
+responsable, selon les conditions de chaque éditeur. Voir [[cadre-juridique]].

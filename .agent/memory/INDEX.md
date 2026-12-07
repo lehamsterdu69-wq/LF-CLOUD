@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 8 notes · 19 mentions · 15 référence(s) liée(s) · 23 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 16 notes · 40 mentions · 30 référence(s) liée(s) · 48 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -20,30 +20,39 @@ _Le système de mémoire lui-même : conventions, outillage, gouvernance._
 | [[graph-interface]] | Interface du réseau de mémoire | Meta | Stable | 2026-12-07 | 3 |
 | [[memory-tooling]] | Outillage de la mémoire | Meta | Stable | 2026-12-07 | 4 |
 | [[memory-system-overview]] | Vue d'ensemble de la mémoire du projet | Meta | Stable | 2026-12-05 | 7 |
-| [[agent-workflow]] | Workflow des agents IA | Meta | Stable | 2026-12-05 | 4 |
+| [[agent-workflow]] | Workflow des agents IA | Meta | Stable | 2026-12-05 | 5 |
 
-## 01_Architecture — Architecture (2)
+## 01_Architecture — Architecture (3)
 
 _Décisions techniques, vue d'ensemble, contrats entre composants._
 
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
-| [[adr-0001-shared-markdown-memory]] | ADR 0001 — Une mémoire Markdown partagée plutôt qu'un outil propriétaire | Décision | Stable | 2026-12-05 | 4 |
+| [[adr-0001-shared-markdown-memory]] | ADR 0001 — Une mémoire Markdown partagée plutôt qu'un outil propriétaire | Décision | Stable | 2026-12-05 | 5 |
+| [[domaine-et-depots]] | Domaine, dépôts et hébergement | Décision | Active | 2026-12-07 | 4 |
 | [[memory-taxonomy]] | Taxonomie de la mémoire | Architecture | Stable | 2026-12-05 | 3 |
 
-## 02_Features — Features (0)
+## 02_Features — Features (2)
 
 _Une note par fonctionnalité : comportement attendu, règles, cas limites._
 
-_Aucune note pour le moment._
+| Note | Titre | Type | Statut | Mise à jour | Liens |
+| --- | --- | --- | --- | --- | --- |
+| [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-07 | 6 |
+| [[site-vitrine]] | Site vitrine et identité | Feature | Brouillon | 2026-12-07 | 4 |
 
-## 03_Project_Mgmt — Project Mgmt (1)
+## 03_Project_Mgmt — Project Mgmt (6)
 
 _Périmètre, jalons, décisions d'organisation, priorités._
 
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
+| [[cadre-juridique]] | Cadre juridique | Note | Brouillon | 2026-12-07 | 4 |
+| [[clients-cibles]] | Clients cibles | Note | Brouillon | 2026-12-07 | 3 |
 | [[memory-lifecycle]] | Cycle de vie et triage de la mémoire | Tâche | Active | 2026-12-05 | 2 |
+| [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-07 | 2 |
+| [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 8 |
+| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-07 | 5 |
 
 ## 04_Archive — Archive (0)
 
@@ -65,11 +74,11 @@ _Aucune note pour le moment._
 
 ## Notes les plus connectées
 
+- [[lfcloud-vue-ensemble]] — 8 connexion(s) · Point d'entrée : ce que fait LF Cloud et où trouver chaque sujet.
 - [[memory-system-overview]] — 7 connexion(s) · Une mémoire unique, versionnée dans Git, que tous les agents IA lisent et alimentent.
+- [[offre-et-tarifs]] — 6 connexion(s) · Parcours client et prix envisagés pour la prestation IA, l'IA locale et les sites.
 - [[note-conventions]] — 5 connexion(s) · Nommage, métadonnées, taille et ton des notes de mémoire.
-- [[memory-tooling]] — 4 connexion(s) · Commandes, fichiers générés et règles de validation du système de mémoire.
-- [[agent-workflow]] — 4 connexion(s) · Le protocole en cinq temps que suit tout agent qui travaille sur le projet.
-- [[adr-0001-shared-markdown-memory]] — 4 connexion(s) · La mémoire du projet est un dossier de notes Markdown versionné, pas une base ni un SaaS.
+- [[agent-workflow]] — 5 connexion(s) · Le protocole en cinq temps que suit tout agent qui travaille sur le projet.
 
 ## Santé de la mémoire
 

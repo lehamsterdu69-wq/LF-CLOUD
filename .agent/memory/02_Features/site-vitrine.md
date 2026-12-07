@@ -1,0 +1,38 @@
+---
+title: "Site vitrine et identité"
+type: feature
+status: draft
+tags: [site, logo, marque]
+created: 2026-12-07
+updated: 2026-12-07
+summary: "Contenu du site en aperçu, couleurs, logo et projet de cartes de visite."
+related: [offre-et-tarifs, domaine-et-depots]
+author: claude
+---
+
+# Site vitrine et identité
+
+## Comportement attendu
+
+Une page unique en français : accroche, services, tarifs, déroulé en 4 étapes, contact.
+Pied de page : entreprise en cours de création, aucune affiliation avec Anthropic.
+
+## État
+
+Aperçu privé (compte Claude d'Axel) :
+<https://claude.ai/artifact/5HfvoE5q5NHAhuY5KoehoV>. Le code n'est pas encore dans un dépôt.
+
+## Identité
+
+- Logo existant : lettres « LF » bleu nuit entourées d'orbites bleues.
+- Couleurs du site : texte `#031b4e`, accent `#0054e0`, fond blanc.
+- Chaque associé a un portrait dessiné, prévu pour les cartes de visite.
+
+## Cartes de visite (à faire)
+
+Une par associé : portrait, nom, numéro personnel, numéro d'entreprise commun. Les numéros
+ne sont pas notés ici (donnée personnelle).
+
+## Liens
+
+Prix affichés : [[offre-et-tarifs]]. Mise en ligne : [[domaine-et-depots]].
