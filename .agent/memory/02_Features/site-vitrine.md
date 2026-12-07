@@ -60,7 +60,7 @@ Prix affichés : [[offre-et-tarifs]]. Mise en ligne : [[domaine-et-depots]].
 - Source dans `site/aero/`, compilé en `site/aero.js` (`npm run build` dans ce dossier,
   Preact à la place de React). Copier `aero.js` et la licence vers le dépôt public.
 - Garder `vgpu` en **0.3.1** : la 0.6.0 refuse les shaders du composant.
-- Sans WebGPU, le fond reste le dégradé fixe. Pas encore mis en ligne.
+- Sans WebGPU, le fond reste le dégradé fixe. Poussé sur le dépôt public le 2026-12-07.
 
 ## Mise en page « blocs » (2026-12-07)
 
