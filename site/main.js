@@ -44,12 +44,14 @@
         .filter(Boolean).join('\n');
     var link = document.createElement('a');
     link.className = 'link';
-    link.textContent = 'Envoyer depuis ma messagerie';
     link.href = 'mailto:' + data.getAll('pour[]').map(function (v) { return MAILS[v]; }).join(',') +
       '?subject=' + encodeURIComponent('Pour ' + names.join(' et ')) +
       '&body=' + encodeURIComponent(body);
-    feedback.textContent = 'L’envoi direct n’est pas disponible. ';
+    link.textContent = 'cliquez ici';
+    feedback.textContent = 'Votre messagerie s’ouvre avec le message prêt : il reste à l’envoyer. Sinon, ';
     feedback.appendChild(link);
+    feedback.appendChild(document.createTextNode('.'));
+    window.location.href = link.href;
   }
 
   form.addEventListener('submit', function (event) {

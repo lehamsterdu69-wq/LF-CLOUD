@@ -76,8 +76,8 @@ nav{display:flex;align-items:center;gap:1.25rem}
 .reasons b{font-size:2.2rem;font-weight:600;line-height:1;color:#fff}
 .reasons p{color:#d3def6}
 .reasons strong{color:#fff}
-.emblem{display:grid;place-items:center;aspect-ratio:4/3;border-radius:18px;background:radial-gradient(circle at 50% 45%,#fff,#dbe7fd)}
-.emblem img{width:62%}
+.emblem{display:grid;place-items:center}
+.emblem img{width:min(78%,360px);height:auto}
 
 .needs{display:grid;column-gap:3rem;margin-top:2.75rem}
 .needs a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.15rem;transition:color .2s,border-color .2s}
@@ -91,8 +91,8 @@ nav{display:flex;align-items:center;gap:1.25rem}
 .people{display:grid;gap:1.25rem;max-width:820px;margin:2.75rem auto 0}
 .person{display:flex;flex-direction:column;gap:.6rem;padding:.75rem .75rem 1.25rem;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 50px -40px rgb(3 27 78 / .6)}
 .person>:not(.portrait){margin-inline:.6rem}
-.portrait{margin-bottom:.5rem;border-radius:16px;overflow:hidden;background:linear-gradient(170deg,#e4eeff,#a9c6fb)}
-.portrait img{width:100%;aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply}
+.portrait{margin-bottom:.5rem;border-radius:16px;overflow:hidden;background:#fff}
+.portrait img{width:100%;aspect-ratio:1;object-fit:cover}
 .role{font-weight:600}
 .spec{color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem}

@@ -71,3 +71,9 @@ Prix affichés : [[offre-et-tarifs]]. Mise en ligne : [[domaine-et-depots]].
 - Les fiches associés affichent l'adresse e-mail personnelle `@lfcloud.fr` et le téléphone.
 - Contact par les adresses **personnelles** uniquement (fiches, formulaire selon les cases, lien
   direct) : Axel ne veut pas de `contact@lfcloud.fr` sur le site. La redirection existe encore.
+
+## Retours du 2026-12-07 au soir
+
+- Les deux portraits dessinés restent sur fond blanc (pas de teinte bleue).
+- Sur fond sombre, utiliser `site/assets/logo-sombre.webp` (lettres blanches), sans cercle ni cadre blanc.
+- Sur GitHub Pages (pas de PHP), « Envoyer » ouvre la messagerie du visiteur ; l'envoi direct reste à mettre en place.
