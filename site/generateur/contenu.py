@@ -365,7 +365,7 @@ PAGES = [
 "slug": "contact",
 "court": "Contact",
 "titre": "Contacter LF Cloud, prestataire IA à Lyon",
-"description": "Écrivez à Axel et Éloi, de LF Cloud, à Lyon : téléphone, formulaire de contact et adresses e-mail.",
+"description": "Écrivez à Axel et Éloi, de LF Cloud, à Lyon : WhatsApp, téléphone, formulaire et adresses e-mail.",
 "kicker": "Contact",
 "h1": "Écrivez-nous",
 "intro": "",
@@ -389,6 +389,7 @@ PAGES = [
 <p>Téléphone : <a href="tel:+33482534425">04&nbsp;82&nbsp;53&nbsp;44&nbsp;25</a>.</p>"""),
 ("Hébergeur", """<p>OVH SAS, société au capital de 50&nbsp;000&nbsp;000&nbsp;€, RCS Lille Métropole 424 761 419 00045.<br>2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007.</p>"""),
 ("Données personnelles", """<p>Le formulaire de contact recueille votre nom, votre e-mail, votre message et, si vous les donnez, le nom de votre entreprise et votre téléphone. Ces informations sont envoyées par e-mail aux personnes cochées et servent uniquement à vous répondre. Elles ne sont ni vendues ni transmises à des tiers à des fins commerciales.</p>
+<p>Si vous nous écrivez sur WhatsApp, vos messages passent par ce service, édité par Meta, selon sa propre politique de confidentialité. Vous pouvez toujours préférer l’e-mail, le formulaire ou le téléphone.</p>
 <p>Elles sont conservées le temps de traiter votre demande, et au plus trois ans après le dernier échange. Comme tout hébergeur, OVH tient des journaux techniques (dont l’adresse IP) pour la sécurité du service.</p>
 <p>Vous pouvez demander l’accès, la correction ou la suppression de vos données, ou vous opposer à leur utilisation, en écrivant aux adresses ci-dessus. Vous pouvez aussi saisir la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.</p>"""),
 ("Cookies", """<p>Ce site ne dépose aucun cookie publicitaire ni outil de mesure d’audience.</p>"""),

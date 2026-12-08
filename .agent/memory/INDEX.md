@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 26 notes · 98 mentions · 68 référence(s) liée(s) · 103 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 26 notes · 99 mentions · 68 référence(s) liée(s) · 104 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -33,7 +33,7 @@ _Décisions techniques, vue d'ensemble, contrats entre composants._
 | [[hebergement-ovh]] | Hébergement OVH et envoi automatique | Décision | Active | 2026-12-07 | 11 |
 | [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-08 | 5 |
 | [[memory-taxonomy]] | Taxonomie de la mémoire | Architecture | Stable | 2026-12-05 | 3 |
-| [[telephonie-voip-ovh]] | Téléphonie VoIP OVH | Décision | Active | 2026-12-08 | 4 |
+| [[telephonie-voip-ovh]] | Téléphonie VoIP OVH | Décision | Active | 2026-12-08 | 5 |
 | [[zone-dns-lfcloud]] | Zone DNS de lfcloud.fr | Architecture | Active | 2026-12-07 | 7 |
 
 ## 02_Features — Features (4)
@@ -53,7 +53,7 @@ _Périmètre, jalons, décisions d'organisation, priorités._
 
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
-| [[cadre-juridique]] | Cadre juridique | Note | Brouillon | 2026-12-07 | 5 |
+| [[cadre-juridique]] | Cadre juridique | Note | Brouillon | 2026-12-07 | 6 |
 | [[clients-cibles]] | Clients cibles | Note | Brouillon | 2026-12-07 | 4 |
 | [[memory-lifecycle]] | Cycle de vie et triage de la mémoire | Tâche | Active | 2026-12-05 | 2 |
 | [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-08 | 4 |

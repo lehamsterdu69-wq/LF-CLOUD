@@ -78,6 +78,14 @@ notifications autorisés pour Softcall, test sans Wi-Fi, puis compte supprimé e
 - Hors Softcall, une ligne ne s'enregistre que sur un appareil : revenir aux deux lignes + alias.
 - Le mot de passe SIP est choisi et saisi par un associé, jamais par un agent ni dans le dépôt.
 
+## WhatsApp Business (2026-12-08, à la demande d'Axel)
+
+- Compte ouvert sur le 04 ; le site invite d'abord à écrire sur WhatsApp (lien `wa.me`, sans logo).
+- Les appels normaux ne passent pas par WhatsApp : la ligne OVH reste nécessaire (appels, et
+  nouvelle vérification du numéro si l'application est réinstallée).
+- Point ouvert : les conditions de l'application fixent des exigences sur le titulaire du compte
+  ([[cadre-juridique]]).
+
 ## Liens
 
 Notes liées : [[hebergement-ovh]], [[taches-lancement]], [[lfcloud-vue-ensemble]].

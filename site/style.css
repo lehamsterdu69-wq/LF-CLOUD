@@ -35,6 +35,8 @@ nav{display:flex;align-items:center;gap:1.25rem}
 .btn-dark:hover{background:var(--blue)}
 .btn-light{background:#fff;color:var(--navy)}
 .btn-light:hover{background:var(--page)}
+.btn-wa{background:#0e7a47;color:#fff}
+.btn-wa:hover{background:#0b6439}
 
 .panel{margin:var(--gap);border-radius:var(--r);padding-block:clamp(3.5rem,8vw,6rem);overflow:hidden}
 .white{background:#fff}
@@ -204,7 +206,7 @@ th{font-weight:600}
 .faq details p{padding-bottom:1.1rem;color:var(--soft)}
 .voir{margin-top:1.2rem}
 .appel h2+p{margin-top:1rem;color:#d3def6}
-.appel .btn{margin-top:1.8rem}
+.appel .actions{margin-top:1.8rem}
 .foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));align-items:start;gap:1.5rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid rgb(255 255 255 / .14)}
 .foot-titre{margin-bottom:.4rem;color:#fff;font-weight:600}
 .foot a{display:inline-flex;align-items:center;min-height:34px;text-decoration:none}
@@ -318,7 +320,7 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
 .contact{padding-block:clamp(2rem,5vw,4rem)}
 .contact h1{font-size:clamp(2rem,5vw,3rem)}
 .contact .lead{margin-top:.8rem}
-.appeler{margin-top:1.1rem}
+.actions.appeler{margin-top:1.3rem}
 #ecrire.contact .form{margin-top:1.5rem}
 .duo .tags{gap:.3rem}
 .duo .tags li{font-size:.82rem;padding:.18rem .6rem}
@@ -332,5 +334,4 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
 /* Accueil : chaque bandeau introduit sa page */
 .suite{margin-top:1.75rem;text-align:center}
 .why .suite{text-align:left}
-.appel .vers-faq{display:inline-flex;align-items:center;min-height:48px;margin-left:1.25rem;vertical-align:bottom;color:#d3def6}
-@media (max-width:760px){.appel .vers-faq{display:flex;margin:.75rem 0 0}}
+.appel .vers-faq{display:flex;align-items:center;width:fit-content;min-height:48px;margin-top:.75rem;color:#d3def6}
