@@ -16,7 +16,7 @@ author: claude
 
 Site statique en français, sans framework, dans `site/` :
 
-- accueil `index.html` : bandeau sombre animé, 3 offres avec photo et tarifs, méthode en
+- accueil `index.html` : bandeau avec une photo de Lyon, 3 offres avec photo et tarifs, méthode en
   4 étapes, besoins et métiers, fiches des deux associés, formulaire ;
 - 11 pages (services, métiers, AI Act, FAQ, mentions légales) générées par
   `python3 site/generateur/pages.py` à partir de `site/generateur/contenu.py`
@@ -40,6 +40,7 @@ et liens de `index.html`) : le serveur les garde un mois en cache.
 - Structure inspirée de celev-conseil.com (sans copier) : grands blocs arrondis, cartes
   avec visuel et caractéristiques, fiches associés avec portrait, liste des besoins.
 - **Aucun mot en couleur dans les gros titres** : « ça fait IA ».
+- De **vraies photos de Lyon** plutôt que des modèles 3D ou des dessins IA : « plus vivant ».
 - Animations au défilement **par bloc**, pas élément par élément ; peu de gras.
 - Écartés : le premier bandeau d'accueil, un bandeau contact trop gras, un bouton « copier
   l'adresse » jugé inutile.
@@ -71,11 +72,16 @@ Un clic n'importe où sur une tuile ouvre la page détaillée du service (demand
 - **Aucun numéro de téléphone** sur le site : retirés à la demande d'Axel le 2026-12-08. Le
   contact passe par l'e-mail et le formulaire (le champ « Téléphone » du visiteur reste).
 
-## Fond animé
+## Photo du bandeau (choisie par Axel le 2026-12-08)
 
-Composant AeroShards (React Bits, licence MIT + Commons Clause), demandé par Axel. Source
-dans `site/aero/`, compilé en `site/aero.js` (`npm run build` dans ce dossier, Preact à la
-place de React). Sans WebGPU, le fond reste le dégradé fixe. Voir [[pieges-site-statique]].
+Quais de Saône, église Saint-Georges et Fourvière, par Meg von Haartman (licence Unsplash,
+`unsplash.com/fr/photos/h-aFVa7lWMM`), créditée dans les mentions légales. Fichiers
+`site/assets/lyon-fourviere-{1280,2000}.webp`. Voile bleu nuit en CSS (`.hero-bg::after`) ;
+sous 760 px, la photo passe sous les boutons, en fondu.
+
+Elle remplace le fond animé AeroShards : `site/aero/` et `site/aero.js` restent dans le dépôt
+mais ne sont plus chargés. Autres photos proposées, si Axel veut changer : `VC6G1P8_6vA`
+(Saône et passerelle), `lACDVl97BMQ` (vue vers la Part-Dieu), `RpjOXvgB8TM` (matin à Fourvière).
 
 ## Cartes de visite (reporté)
 

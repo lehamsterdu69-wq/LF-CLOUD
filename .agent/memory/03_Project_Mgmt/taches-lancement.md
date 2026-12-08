@@ -55,13 +55,6 @@ author: claude
 Le site est en ligne en HTTPS, trouvable sur Google, l'e-mail répond et le statut juridique
 est validé.
 
-## Bandeau d'accueil en photos (choix en attente)
+## Bandeau d'accueil
 
-Axel préfère de vraies photos de Lyon aux visuels 3D ou IA (2026-12-08). Rien n'est changé
-sur le site tant qu'il n'a pas choisi. Aperçus testés avec un voile bleu nuit aux couleurs du
-site ; photos sous licence Unsplash gratuite ([[site-vitrine]]) :
-
-- [ ] 1. Saint-Georges et Fourvière : https://unsplash.com/fr/photos/h-aFVa7lWMM
-- [ ] 2. Saône et passerelle : https://unsplash.com/fr/photos/VC6G1P8_6vA
-- [ ] 3. Panorama vers la Part-Dieu : https://unsplash.com/fr/photos/lACDVl97BMQ
-- [ ] 4. Matin à Fourvière : https://unsplash.com/fr/photos/RpjOXvgB8TM
+- [x] Photo de Lyon à la place des cristaux, choisie par Axel le 2026-12-08 ([[site-vitrine]]).
