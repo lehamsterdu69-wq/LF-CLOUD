@@ -22,7 +22,9 @@ Opérateur : OVHcloud. Première piste à essayer : **une seule ligne VoIP Déco
 (0,99 € HT, 1,19 € TTC par mois, sans engagement) avec un numéro géographique (Lyon) et
 l'application Softcall sur les deux iPhones. **Ligne commandée et active depuis le 2026-12-08** (livrée en quelques minutes). L'onglet
 Softphone de la ligne annonce jusqu'à 3 appareils, configurés un par un avec un code à usage
-unique. Reste : les deux iPhones, messagerie, limite hors-forfait, annuaire, tests.
+unique. Un iPhone sur deux est
+configuré. Réglages par défaut vérifiés : annuaire sur « Non », hors-forfait plafonné à
+10 € HT (seule valeur proposée). Reste : le second iPhone, la messagerie, les tests d'appel.
 
 ## Alternatives envisagées
 
