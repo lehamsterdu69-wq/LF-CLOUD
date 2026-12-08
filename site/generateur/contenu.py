@@ -76,7 +76,7 @@ PAGES = [
 <p>Tout dépend de vous. Nous pouvons aussi assurer la maintenance du système.</p>"""),
 ("5. Le bilan final", """<p>Avec le dirigeant, nous passons en revue tout ce qui a été fait. La formation de vos employés vient ensuite, si vous la demandez.</p>"""),
 ("L’IA en local, en option", """<p>C’est possible, mais plus cher : il faut acheter du matériel, l’installation demande plus de main-d’œuvre et la maintenance coûte davantage. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Elle se justifie surtout quand vos données doivent rester chez vous. <a href="/ia-locale-entreprise/">En savoir plus sur l’IA en local</a>.</p>"""),
-("Les prix", """<p>L’entretien préalable est gratuit. Le bilan coûte environ 100 €, validé avec vous avant l’observation et compris dans le total si vous faites installer. Le prix de l’installation, lui, varie beaucoup selon la taille de l’entreprise. Les abonnements aux outils d’IA, pris à votre nom, et le matériel éventuel s’ajoutent. Il n’y a pas de devis en ligne.</p>"""),
+("Les prix", """<p>L’entretien préalable est gratuit. Le bilan coûte environ 100 €, validé avec vous avant l’observation et compris dans le total si vous faites installer. Le prix de l’installation, lui, varie beaucoup selon la taille de l’entreprise. La formation, si vous la demandez ensuite, coûte environ 50 € la séance. Les abonnements aux outils d’IA, pris à votre nom, et le matériel éventuel s’ajoutent. Il n’y a pas de devis en ligne.</p>"""),
 ],
 "faq": [
 ("Mes données servent-elles à entraîner le modèle ?", "Cela dépend de l’éditeur et de l’offre choisie. C’est un des points que nous vérifions avant de vous recommander un abonnement."),
@@ -126,7 +126,7 @@ PAGES = [
 "h1": "Former vos employés à leurs nouveaux outils d’IA",
 "intro": "Un outil que personne n’ose utiliser ne sert à rien. Nous présentons à vos équipes ce qu’il fait, comment lui parler et où s’arrêter.",
 "service": {"nom": "Formation des équipes à l’intelligence artificielle"},
-"prix": ("Conseil et formation, environ", "200\u00a0€", "sans installation ; après une installation, nous consulter"),
+"prix": ("Après une installation, environ", "50\u00a0€", "la séance ; sans installation, conseil et formation pour environ 200\u00a0€ (indicatif)"),
 "sections": [
 ("Au programme", """<ul>
 <li>Ce que l’IA sait faire, et ce qu’elle fait mal.</li>
@@ -299,7 +299,7 @@ PAGES = [
 "faq": [
 ("Que fait LF Cloud ?", "Trois offres sur mesure pour les entreprises : une IA adaptée à votre travail (bilan, installation, formation, maintenance), des sites internet, et du conseil et de la formation sur l’IA sans installation."),
 ("Où êtes-vous ?", "À Lyon. Le bilan peut se faire à distance, avec des comptes rendus en vidéo ou par écrit, ou lors d’une visite de quelques heures. Pour une adresse éloignée, écrivez-nous d’abord."),
-("Combien coûte une prestation ?", "À titre indicatif : l’entretien préalable est gratuit et le bilan coûte environ 100\u00a0€, compris dans le total si vous faites installer. Le prix de l’installation varie beaucoup selon la taille de l’entreprise, et une IA en local coûte plus cher. Le conseil avec formation, sans installation, coûte environ 200\u00a0€, et un site internet environ 100 à 200\u00a0€ hors maintenance."),
+("Combien coûte une prestation ?", "À titre indicatif : l’entretien préalable est gratuit et le bilan coûte environ 100\u00a0€, compris dans le total si vous faites installer. Le prix de l’installation varie beaucoup selon la taille de l’entreprise, et une IA en local coûte plus cher. La formation après installation coûte environ 50\u00a0€ la séance. Le conseil avec formation, sans installation, coûte environ 200\u00a0€, et un site internet environ 100 à 200\u00a0€ hors maintenance."),
 ("Peut-on obtenir un devis en ligne ?", "Non. Le devis se fait uniquement après un échange avec nous."),
 ("Installez-vous quelque chose sans mon accord ?", "Non. Nous vous remettons un bilan préalable puis un devis, et nous n’installons qu’après votre accord."),
 ("Qui paie l’abonnement à l’outil d’IA ?", "L’abonnement est souscrit à votre nom et réglé directement à son éditeur."),

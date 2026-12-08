@@ -51,6 +51,7 @@ Fixés par Axel le 2026-12-08 après-midi (ils remplacent les « environ 400 €
 | Entretien préalable | gratuit |
 | Bilan préalable (avec installation ensuite) | environ 100 €, accepté avant l'observation, compris dans le total |
 | Installation | variable selon la taille de l'entreprise |
+| Formation après installation, sur demande | environ 50 € la séance |
 | Conseil + formation, sans installation | environ 200 €, quelle que soit la taille |
 | Site internet | environ 100 à 200 €, selon la demande |
 | IA en local | aucun montant, « plus cher » |
@@ -64,7 +65,7 @@ le matériel s'ajoutent. Pas de prix dans les données structurées.
 
 ## Points ouverts
 
-- Prix de la formation après une installation, et de la maintenance.
+- Prix de la maintenance.
 
 Les abonnements à des outils d'IA sont à souscrire au nom des clients ou d'un adulte
 responsable, selon les conditions de chaque éditeur. Voir [[cadre-juridique]].
