@@ -1,11 +1,11 @@
 ---
 title: "Téléphonie VoIP OVH"
 type: decision
-status: draft
+status: active
 tags: ["telephonie", "ovh", "voip"]
 created: 2026-12-08
 updated: 2026-12-08
-summary: "Un numéro en 04 qui doit sonner sur deux iPhones, via une ligne VoIP OVH Découverte et Softcall. Ligne commandée le 2026-12-08, en validation chez OVH."
+summary: "Un numéro en 04 qui doit sonner sur deux iPhones, via une ligne VoIP OVH Découverte et Softcall. Ligne active depuis le 2026-12-08, configuration des iPhones en cours."
 related: ["hebergement-ovh", "taches-lancement", "lfcloud-vue-ensemble"]
 ---
 
@@ -20,8 +20,9 @@ sans SIM et sans local, pour environ 2 à 3 € par mois. Les SMS ne sont pas pr
 
 Opérateur : OVHcloud. Première piste à essayer : **une seule ligne VoIP Découverte**
 (0,99 € HT, 1,19 € TTC par mois, sans engagement) avec un numéro géographique (Lyon) et
-l'application Softcall sur les deux iPhones. **Commandée et payée le 2026-12-08** ; état « Validation » le soir même, ligne pas encore
-livrée. Reste : activer Softphone, configurer les deux iPhones, régler, tester.
+l'application Softcall sur les deux iPhones. **Ligne commandée et active depuis le 2026-12-08** (livrée en quelques minutes). L'onglet
+Softphone de la ligne annonce jusqu'à 3 appareils, configurés un par un avec un code à usage
+unique. Reste : les deux iPhones, messagerie, limite hors-forfait, annuaire, tests.
 
 ## Alternatives envisagées
 
