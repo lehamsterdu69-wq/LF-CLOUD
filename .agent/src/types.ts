@@ -25,6 +25,7 @@ export type MemoryNote = {
   type: string
   status: string
   tags: string[]
+  keyword: string
   summary: string
   author: string
   created: string

@@ -17,7 +17,7 @@ _Le système de mémoire lui-même : conventions, outillage, gouvernance._
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
 | [[note-conventions]] | Conventions d'écriture d'une note | Meta | Stable | 2026-12-05 | 5 |
-| [[graph-interface]] | Interface du réseau de mémoire | Meta | Stable | 2026-12-07 | 4 |
+| [[graph-interface]] | Interface du réseau de mémoire | Meta | Stable | 2026-12-08 | 4 |
 | [[memory-tooling]] | Outillage de la mémoire | Meta | Stable | 2026-12-07 | 5 |
 | [[memory-system-overview]] | Vue d'ensemble de la mémoire du projet | Meta | Stable | 2026-12-05 | 7 |
 | [[agent-workflow]] | Workflow des agents IA | Meta | Stable | 2026-12-05 | 6 |

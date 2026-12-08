@@ -632,6 +632,34 @@ code {
   fill: transparent;
 }
 
+.cluster-ellipse {
+  fill-opacity: 0.055;
+  stroke-opacity: 0.2;
+  stroke-width: 1;
+  stroke-dasharray: 3 6;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.cluster-ellipse.is-quiet,
+.cluster-label.is-quiet {
+  opacity: 0.35;
+}
+
+.cluster-label {
+  fill-opacity: 0.62;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+  user-select: none;
+  paint-order: stroke;
+  stroke: rgba(9, 10, 12, 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
 .link {
   stroke: rgba(176, 188, 204, 0.18);
   stroke-width: 1;
@@ -699,50 +727,24 @@ code {
   opacity: 0.07;
 }
 
-.node-label-hit {
-  fill: transparent;
-  pointer-events: all;
-}
-
 .node-dot-hit {
   fill: transparent;
   pointer-events: all;
   cursor: pointer;
 }
 
-.graph.is-compact .node-label {
-  opacity: 0;
-}
-
-.graph.is-compact .node-label-hit {
-  pointer-events: none;
-}
-
-.graph.is-compact .node.is-hovered .node-label,
-.graph.is-compact .node.is-selected .node-label {
-  opacity: 1;
-}
-
-.node-label {
-  fill: rgba(198, 205, 216, 0.62);
+.node-keyword {
+  fill: #0a0c10;
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.005em;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   pointer-events: none;
-  paint-order: stroke;
-  stroke: rgba(9, 10, 12, 0.92);
-  stroke-width: 2.4px;
-  stroke-linejoin: round;
-  transition: fill 0.15s ease, opacity 0.15s ease;
+  user-select: none;
 }
 
-.node.is-hovered .node-label,
-.node.is-selected .node-label {
-  fill: #f3f4f6;
-}
-
-.node.is-dimmed .node-label {
-  fill: rgba(198, 205, 216, 0.28);
+.node.is-selected .node-keyword {
+  fill: #000;
 }
 
 .graph-empty {

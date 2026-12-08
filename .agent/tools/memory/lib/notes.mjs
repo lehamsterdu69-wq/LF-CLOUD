@@ -115,6 +115,8 @@ export function buildMemory(config, options = {}) {
     }
   }
 
+  const keywords = assignKeywords(notes)
+
   const jsonNotes = notes.map((note) => ({
     id: note.id,
     title: note.title,
@@ -122,6 +124,7 @@ export function buildMemory(config, options = {}) {
     type: note.type,
     status: note.status,
     tags: note.tags,
+    keyword: keywords.get(note.id) ?? note.id,
     summary: note.summary,
     author: note.author,
     created: note.created,
@@ -581,6 +584,48 @@ function maskCode(body) {
   }
 
   return output.join('\n')
+}
+
+const KEYWORD_MAX_LENGTH = 14
+const KEYWORD_STOPWORDS = new Set([
+  'dans', 'avec', 'sans', 'pour', 'plus', 'leur', 'leurs', 'cette', 'cettes', 'entre', 'sous',
+  'les', 'des', 'une', 'aux', 'son', 'ses', 'sur', 'par', 'est', 'sont', 'que', 'qui', 'the',
+  'and', 'of', 'la', 'le', 'un', 'de', 'du', 'et', 'en', 'au', 'ce',
+])
+
+// Un mot-clé court par note, unique dans sa catégorie : le premier tag encore libre,
+// sinon le premier mot significatif du titre. Il s'affiche dans le rond du graphe.
+function assignKeywords(notes) {
+  const usedByCategory = new Map()
+  const keywords = new Map()
+  const ordered = [...notes].sort(
+    (left, right) =>
+      String(left.category).localeCompare(String(right.category)) || left.id.localeCompare(right.id),
+  )
+
+  for (const note of ordered) {
+    const used = usedByCategory.get(note.category) ?? new Set()
+    const candidates = [
+      ...(Array.isArray(note.tags) ? note.tags : []),
+      ...titleKeywords(note.title),
+      note.id,
+    ]
+    const keyword =
+      candidates.find((candidate) => candidate && !used.has(String(candidate).toLowerCase())) ??
+      note.id
+    used.add(String(keyword).toLowerCase())
+    usedByCategory.set(note.category, used)
+    keywords.set(note.id, String(keyword).slice(0, KEYWORD_MAX_LENGTH))
+  }
+
+  return keywords
+}
+
+function titleKeywords(title) {
+  return String(title ?? '')
+    .toLowerCase()
+    .split(/[^a-z\u00e0-\u00f6\u00f8-\u00ff0-9]+/i)
+    .filter((word) => word.length >= 4 && !KEYWORD_STOPWORDS.has(word))
 }
 
 function buildEdges(notes) {

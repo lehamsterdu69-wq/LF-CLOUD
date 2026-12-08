@@ -4,8 +4,8 @@ type: meta
 status: stable
 tags: [interface, graphe, visualisation]
 created: 2026-12-05
-updated: 2026-12-07
-summary: Une vue force-directed des notes, de leurs catégories et de leurs mentions.
+updated: 2026-12-08
+summary: Une vue force-directed des notes, groupées par catégorie et étiquetées par mot-clé.
 related: [memory-tooling, memory-system-overview]
 ---
 
@@ -16,12 +16,23 @@ chaque note est un nœud, chaque mention `[[…]]` ou entrée `related` est une 
 
 ## Lecture du graphe
 
-- La taille d'un nœud reflète son nombre de connexions ; les hubs structurent la carte.
-- La couleur suit le **type** de note par défaut, ou la **catégorie** via le sélecteur.
+- Les nœuds se regroupent par **catégorie** : chaque groupe occupe une « île » elliptique, avec le
+  nom de la catégorie au-dessus et la couleur de la catégorie.
+- Chaque rond porte un **mot-clé** centré, et sa taille suit la longueur de ce mot-clé (plus un
+  léger bonus selon le nombre de connexions).
+- La couleur du rond suit le **type** de note par défaut, ou la **catégorie** via le sélecteur.
+- Le titre complet apparaît au survol (infobulle) et dans le panneau de détail.
 - Le panneau de gauche liste les catégories, leur nombre de notes et les types présents.
 - Un clic sur un nœud ouvre son détail : métadonnées, extrait, liens sortants et entrants
   (mentions et références `related`).
 - Survoler un nœud met en évidence son voisinage immédiat.
+
+## Mot-clé d'un nœud
+
+L'indexeur attribue à chaque note le premier tag encore libre **dans sa catégorie** ; si tous ses
+tags sont déjà pris, il prend le premier mot significatif du titre. Le mot-clé est tronqué à
+12 caractères à l'affichage. Il est stocké dans `graph.json` (champ `keyword`), jamais dans le
+frontmatter : changer un mot-clé se fait en changeant les tags ou l'ordre des notes.
 
 ## Interactions
 
@@ -45,5 +56,6 @@ L'interface ne lit jamais les fichiers Markdown directement : elle consomme
 
 - Pas d'édition depuis le navigateur : les notes se modifient dans l'éditeur ou via
   [[agent-workflow]].
-- Le graphe ne montre pas le contenu, seulement les titres et les relations.
+- Le graphe ne montre pas le contenu : les ronds portent un mot-clé, le titre complet passe par
+  l'infobulle et le panneau de détail.
 - Au-delà de quelques centaines de notes, il faudra probablement passer à un rendu canvas.

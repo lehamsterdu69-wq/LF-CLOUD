@@ -24,6 +24,14 @@ type SimLink = SimulationLinkDatum<SimNode> & {
   count: number
 }
 
+type Cluster = {
+  id: string
+  label: string
+  color: string
+  x: number
+  y: number
+}
+
 type GraphViewProps = {
   index: GraphIndex
   colorMode: ColorMode
@@ -51,16 +59,61 @@ type DragState = {
 
 const MIN_ZOOM = 0.2
 const MAX_ZOOM = 3.2
-const LABEL_CHAR_WIDTH = 5.15
-const LABEL_MAX_CHARS_WIDE = 38
-const LABEL_MAX_CHARS_NARROW = 26
+const KEYWORD_CHAR_WIDTH = 4.9
+const KEYWORD_MAX_CHARS = 12
+const MIN_NODE_RADIUS = 16
+const MAX_NODE_RADIUS = 37
+const CLUSTER_COLUMNS = 3
+const CLUSTER_PAD_X = 32
+const CLUSTER_PAD_TOP = 48
+const CLUSTER_PAD_BOTTOM = 30
 
-function labelMaxChars(width: number) {
-  return width < 720 ? LABEL_MAX_CHARS_NARROW : LABEL_MAX_CHARS_WIDE
+function keywordOf(note: MemoryNote): string {
+  const raw = (note.keyword || note.title || note.id).trim()
+  return raw.length > KEYWORD_MAX_CHARS ? `${raw.slice(0, KEYWORD_MAX_CHARS - 1)}…` : raw
 }
 
-function isPhoneViewport() {
-  return typeof window !== 'undefined' && window.innerWidth < 560
+// Le rond doit contenir son mot-clé : le rayon suit la longueur du texte,
+// avec un léger bonus pour les notes les plus connectées.
+function radiusFor(note: MemoryNote, keyword: string): number {
+  const textWidth = keyword.length * KEYWORD_CHAR_WIDTH + 12
+  const byText = Math.sqrt((textWidth / 2) ** 2 + 11 ** 2)
+  const byDegree = Math.min(5, Math.sqrt(note.degree) * 1.4)
+  return clamp(Math.max(MIN_NODE_RADIUS, byText) + byDegree, MIN_NODE_RADIUS, MAX_NODE_RADIUS)
+}
+
+function buildClusters(index: GraphIndex, width: number, height: number): Map<string, Cluster> {
+  const groups = index.graph.config.categories
+    .map((category) => ({
+      category,
+      count: index.notesByCategory.get(category.id)?.length ?? 0,
+    }))
+    .filter((group) => group.count > 0)
+
+  const clusters = new Map<string, Cluster>()
+  if (groups.length === 0) return clusters
+
+  const columns = Math.min(CLUSTER_COLUMNS, Math.ceil(Math.sqrt(groups.length)))
+  const rows = Math.ceil(groups.length / columns)
+  const footprint = (count: number) => 56 + Math.sqrt(count) * 22
+  const cell = Math.max(...groups.map((group) => footprint(group.count))) * 2.5
+  const rowGap = cell * 1.5
+  const totalWidth = (columns - 1) * cell
+  const totalHeight = (rows - 1) * rowGap
+
+  groups.forEach((group, position) => {
+    const column = position % columns
+    const row = Math.floor(position / columns)
+    clusters.set(group.category.id, {
+      id: group.category.id,
+      label: group.category.label,
+      color: group.category.color,
+      x: width / 2 + (column * cell - totalWidth / 2),
+      y: height / 2 + (row * rowGap - totalHeight / 2),
+    })
+  })
+
+  return clusters
 }
 
 export default function GraphView({
@@ -75,8 +128,8 @@ export default function GraphView({
   const svgRef = useRef<SVGSVGElement | null>(null)
   const nodeElements = useRef(new Map<string, SVGGElement>())
   const linkElements = useRef(new Map<string, SVGLineElement>())
-  const labelTextElements = useRef(new Map<string, SVGTextElement>())
-  const labelHitElements = useRef(new Map<string, SVGRectElement>())
+  const clusterEllipses = useRef(new Map<string, SVGEllipseElement>())
+  const clusterLabels = useRef(new Map<string, SVGTextElement>())
   const dotHitElements = useRef(new Map<string, SVGCircleElement>())
   const simulationRef = useRef<Simulation<SimNode, SimLink> | null>(null)
   const nodesData = useRef<SimNode[]>([])
@@ -86,20 +139,33 @@ export default function GraphView({
   const viewRef = useRef(view)
   viewRef.current = view
   const [hoverId, setHoverId] = useState<string | null>(null)
-  const [labelSides, setLabelSides] = useState<LabelSides>({})
   const [tooltip, setTooltip] = useState<{ id: string; x: number; y: number } | null>(null)
   const [panning, setPanning] = useState(false)
   const panRef = useRef<PanState | null>(null)
   const dragRef = useRef<DragState | null>(null)
   const viewInteracted = useRef(false)
 
-  const simNodes = useMemo<SimNode[]>(
-    () =>
-      index.graph.notes.map((note) => ({
-        ...note,
-        radius: Math.min(17, 3.6 + Math.sqrt(note.degree) * 2.6),
-      })),
+  const clusters = useMemo(
+    () => buildClusters(index, sizeRef.current.w, sizeRef.current.h),
     [index],
+  )
+
+  const clusterMembers = useMemo(() => {
+    const map = new Map<string, SimNode[]>()
+    for (const node of index.graph.notes.map((note) => ({
+      ...note,
+      radius: radiusFor(note, keywordOf(note)),
+    }))) {
+      const list = map.get(node.category) ?? []
+      list.push(node)
+      map.set(node.category, list)
+    }
+    return map
+  }, [index])
+
+  const simNodes = useMemo<SimNode[]>(
+    () => [...clusterMembers.values()].flat(),
+    [clusterMembers],
   )
 
   const simLinks = useMemo<SimLink[]>(
@@ -122,57 +188,7 @@ export default function GraphView({
     return set
   }, [focusNote, index])
 
-  const computeLabelSides = useCallback((): LabelSides => {
-    const nodes = nodesData.current
-    const sides: LabelSides = {}
-    if (nodes.length === 0 || isPhoneViewport()) {
-      setLabelSides(sides)
-      return sides
-    }
-
-    const maxChars = labelMaxChars(sizeRef.current.w)
-    const occupied: Box[] = nodes.map((node) => {
-      const x = node.x ?? 0
-      const y = node.y ?? 0
-      return {
-        left: x - node.radius - 3,
-        right: x + node.radius + 3,
-        top: y - node.radius - 3,
-        bottom: y + node.radius + 3,
-      }
-    })
-
-    const ordered = [...nodes].sort(
-      (left, right) => right.degree - left.degree || left.title.localeCompare(right.title, 'fr'),
-    )
-
-    for (const node of ordered) {
-      const x = node.x ?? 0
-      const y = node.y ?? 0
-      const width = Math.min(node.title.length, maxChars) * LABEL_CHAR_WIDTH + 8
-      const rightBox = {
-        left: x + node.radius + 6,
-        right: x + node.radius + 6 + width,
-        top: y - 5.5,
-        bottom: y + 5.5,
-      }
-      const leftBox = {
-        left: x - node.radius - 6 - width,
-        right: x - node.radius - 6,
-        top: y - 5.5,
-        bottom: y + 5.5,
-      }
-      const side: 'left' | 'right' =
-        overlapArea(leftBox, occupied) < overlapArea(rightBox, occupied) ? 'left' : 'right'
-      sides[node.id] = side
-      occupied.push(side === 'left' ? leftBox : rightBox)
-    }
-
-    setLabelSides(sides)
-    return sides
-  }, [])
-
-  const fitView = useCallback((markInteracted = true, sides: LabelSides = {}) => {
+  const fitView = useCallback((markInteracted = true) => {
     const nodes = nodesData.current.filter((node) => node.x != null && node.y != null)
     if (nodes.length === 0) return
     const { w, h } = sizeRef.current
@@ -180,24 +196,15 @@ export default function GraphView({
     let minY = Number.POSITIVE_INFINITY
     let maxX = Number.NEGATIVE_INFINITY
     let maxY = Number.NEGATIVE_INFINITY
-    const maxChars = labelMaxChars(sizeRef.current.w)
-    const compact = isPhoneViewport()
     for (const node of nodes) {
       const x = node.x ?? 0
       const y = node.y ?? 0
-      const textWidth = Math.min(node.title.length, maxChars) * LABEL_CHAR_WIDTH + 8
-      minX = Math.min(minX, x - node.radius - 10)
-      minY = Math.min(minY, y - node.radius - 12)
-      maxX = Math.max(maxX, x + node.radius + 10)
-      maxY = Math.max(maxY, y + node.radius + 14)
-      if (compact) continue
-      if ((sides[node.id] ?? 'right') === 'left') {
-        minX = Math.min(minX, x - node.radius - 6 - textWidth)
-      } else {
-        maxX = Math.max(maxX, x + node.radius + 6 + textWidth)
-      }
+      minX = Math.min(minX, x - node.radius - 20)
+      minY = Math.min(minY, y - node.radius - 24)
+      maxX = Math.max(maxX, x + node.radius + 20)
+      maxY = Math.max(maxY, y + node.radius + 24)
     }
-    const padding = 44
+    const padding = 42
     const k = clamp(
       Math.min((w - padding * 2) / Math.max(1, maxX - minX), (h - padding * 2) / Math.max(1, maxY - minY)),
       MIN_ZOOM + 0.06,
@@ -220,17 +227,22 @@ export default function GraphView({
     viewInteracted.current = false
 
     const { w, h } = sizeRef.current
-    const sparse = nodes.length < 24
-    nodes.forEach((node, position) => {
+    const placed = new Map<string, number>()
+    nodes.forEach((node) => {
+      const cluster = clusters.get(node.category)
+      const position = placed.get(node.category) ?? 0
+      placed.set(node.category, position + 1)
       const angle = position * 2.399963229728653
-      const radius = 34 + Math.sqrt(position) * 24
-      node.x = w / 2 + Math.cos(angle) * radius
-      node.y = h / 2 + Math.sin(angle) * radius * 0.82
+      const spread = position === 0 ? 0 : 14 + Math.sqrt(position) * (node.radius + 12)
+      node.x = (cluster?.x ?? w / 2) + Math.cos(angle) * spread
+      node.y = (cluster?.y ?? h / 2) + Math.sin(angle) * spread * 0.9
       node.vx = 0
       node.vy = 0
       node.fx = null
       node.fy = null
     })
+
+    const anchorOf = (node: SimNode) => clusters.get(node.category)
 
     const simulation = forceSimulation<SimNode>(nodes)
       .force(
@@ -240,22 +252,25 @@ export default function GraphView({
           .distance((link) => {
             const source = link.source as SimNode
             const target = link.target as SimNode
-            if (source.category === target.category) return sparse ? 96 : 62
-            return sparse ? 176 : 118
+            return source.category === target.category ? 66 : 190
           })
-          .strength(0.32),
+          .strength((link) => {
+            const source = link.source as SimNode
+            const target = link.target as SimNode
+            return source.category === target.category ? 0.55 : 0.05
+          }),
       )
-      .force('charge', forceManyBody<SimNode>().strength(-190).distanceMax(600))
+      .force('charge', forceManyBody<SimNode>().strength(-90).distanceMax(320))
       .force(
         'collide',
-        forceCollide<SimNode>((node) => node.radius + 6)
-          .strength(0.9)
-          .iterations(2),
+        forceCollide<SimNode>((node) => node.radius + 4)
+          .strength(0.95)
+          .iterations(3),
       )
-      .force('x', forceX<SimNode>(() => sizeRef.current.w / 2).strength(0.04))
-      .force('y', forceY<SimNode>(() => sizeRef.current.h / 2).strength(0.055))
+      .force('x', forceX<SimNode>((node) => anchorOf(node)?.x ?? w / 2).strength(0.26))
+      .force('y', forceY<SimNode>((node) => anchorOf(node)?.y ?? h / 2).strength(0.3))
       .alpha(1)
-      .alphaDecay(0.026)
+      .alphaDecay(0.028)
       .velocityDecay(0.36) as Simulation<SimNode, SimLink>
 
     const applyPositions = () => {
@@ -277,19 +292,46 @@ export default function GraphView({
         element.setAttribute('x2', String(target.x ?? 0))
         element.setAttribute('y2', String(target.y ?? 0))
       }
+      for (const [categoryId, members] of clusterMembers) {
+        const ellipse = clusterEllipses.current.get(categoryId)
+        const label = clusterLabels.current.get(categoryId)
+        if (!ellipse && !label) continue
+        let minX = Number.POSITIVE_INFINITY
+        let minY = Number.POSITIVE_INFINITY
+        let maxX = Number.NEGATIVE_INFINITY
+        let maxY = Number.NEGATIVE_INFINITY
+        for (const node of members) {
+          const x = node.x ?? 0
+          const y = node.y ?? 0
+          minX = Math.min(minX, x - node.radius)
+          maxX = Math.max(maxX, x + node.radius)
+          minY = Math.min(minY, y - node.radius)
+          maxY = Math.max(maxY, y + node.radius)
+        }
+        const left = minX - CLUSTER_PAD_X
+        const right = maxX + CLUSTER_PAD_X
+        const top = minY - CLUSTER_PAD_TOP
+        const bottom = maxY + CLUSTER_PAD_BOTTOM
+        const centerX = (left + right) / 2
+        const centerY = (top + bottom) / 2
+        ellipse?.setAttribute('cx', String(centerX))
+        ellipse?.setAttribute('cy', String(centerY))
+        ellipse?.setAttribute('rx', String((right - left) / 2))
+        ellipse?.setAttribute('ry', String((bottom - top) / 2))
+        label?.setAttribute('x', String(centerX))
+        label?.setAttribute('y', String(top + 22))
+      }
     }
 
     simulation.on('tick', applyPositions)
     simulation.on('end', () => {
-      const sides = computeLabelSides()
-      if (!viewInteracted.current) fitView(false, sides)
+      if (!viewInteracted.current) fitView(false)
     })
     simulationRef.current = simulation
     applyPositions()
 
     const timer = window.setTimeout(() => {
-      const sides = computeLabelSides()
-      if (!viewInteracted.current) fitView(false, sides)
+      if (!viewInteracted.current) fitView(false)
     }, 1300)
 
     return () => {
@@ -297,7 +339,7 @@ export default function GraphView({
       simulation.stop()
       if (simulationRef.current === simulation) simulationRef.current = null
     }
-  }, [simNodes, simLinks, fitView, computeLabelSides])
+  }, [simNodes, simLinks, clusters, clusterMembers, fitView])
 
   useEffect(() => {
     const element = containerRef.current
@@ -309,35 +351,14 @@ export default function GraphView({
       sizeRef.current = next
       setSize(next)
       if (changed && nodesData.current.length > 0) {
-        window.requestAnimationFrame(() => {
-          const sides = computeLabelSides()
-          fitView(false, sides)
-        })
+        window.requestAnimationFrame(() => fitView(false))
       }
     }
     update()
     const observer = new ResizeObserver(update)
     observer.observe(element)
     return () => observer.disconnect()
-  }, [computeLabelSides, fitView])
-
-  useEffect(() => {
-    computeLabelSides()
-  }, [size.w, size.h, computeLabelSides])
-
-  useLayoutEffect(() => {
-    for (const node of simNodes) {
-      const text = labelTextElements.current.get(node.id)
-      const hit = labelHitElements.current.get(node.id)
-      if (!text || !hit) continue
-      const box = text.getBBox()
-      if (box.width === 0 || box.height === 0) continue
-      hit.setAttribute('x', String(box.x - 3))
-      hit.setAttribute('y', String(box.y - 3))
-      hit.setAttribute('width', String(box.width + 6))
-      hit.setAttribute('height', String(box.height + 6))
-    }
-  }, [simNodes, labelSides, size.w])
+  }, [fitView])
 
   useEffect(() => {
     const svg = svgRef.current
@@ -405,10 +426,9 @@ export default function GraphView({
     viewInteracted.current = false
     simulationRef.current?.alpha(0.9).restart()
     window.setTimeout(() => {
-      const sides = computeLabelSides()
-      if (!viewInteracted.current) fitView(false, sides)
+      if (!viewInteracted.current) fitView(false)
     }, 1800)
-  }, [computeLabelSides, fitView])
+  }, [fitView])
 
   const centerOn = useCallback((node: SimNode) => {
     const { w, h } = sizeRef.current
@@ -534,10 +554,8 @@ export default function GraphView({
       }
       onSelect(node.id)
     }
-    computeLabelSides()
   }
 
-  const compact = isPhoneViewport()
   const tooltipNote = tooltip ? index.noteById.get(tooltip.id) : undefined
   const tooltipStyle: CSSProperties | undefined = tooltip
     ? {
@@ -551,12 +569,12 @@ export default function GraphView({
     : undefined
 
   return (
-    <div className={`graph${compact ? ' is-compact' : ''}`} ref={containerRef}>
+    <div className="graph" ref={containerRef}>
       <svg
         ref={svgRef}
         className={`graph-svg${panning ? ' is-panning' : ''}`}
         role="application"
-        aria-label="Réseau de la mémoire du projet"
+        aria-label="Réseau de la mémoire du projet, groupé par catégorie"
         onPointerMove={handleCanvasPointerMove}
         onPointerUp={handleCanvasPointerUp}
         onPointerCancel={handleCanvasPointerUp}
@@ -570,6 +588,25 @@ export default function GraphView({
           onPointerDown={handleBackgroundPointerDown}
         />
         <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
+          <g className="clusters" aria-hidden="true">
+            {[...clusterMembers.entries()].map(([categoryId, members]) => {
+              const cluster = clusters.get(categoryId)
+              if (!cluster) return null
+              const quiet = !members.some((node) => activeIds.has(node.id))
+              return (
+                <ellipse
+                  key={categoryId}
+                  ref={(element) => {
+                    if (element) clusterEllipses.current.set(categoryId, element)
+                    else clusterEllipses.current.delete(categoryId)
+                  }}
+                  className={`cluster-ellipse${quiet ? ' is-quiet' : ''}`}
+                  fill={cluster.color}
+                  stroke={cluster.color}
+                />
+              )
+            })}
+          </g>
           <g className="links">
             {simLinks.map((link) => {
               const sourceId = endpointId(link.source)
@@ -604,14 +641,7 @@ export default function GraphView({
               else if (focusSet) classNames.push('is-dimmed')
               if (!activeIds.has(node.id)) classNames.push('is-filtered')
               const color = colorFor(index, node, colorMode)
-              const maxChars = labelMaxChars(size.w)
-              const label =
-                node.title.length > maxChars
-                  ? `${node.title.slice(0, maxChars - 2)}…`
-                  : node.title
-              const labelSide = labelSides[node.id] ?? 'right'
-              const labelX = labelSide === 'left' ? -(node.radius + 6) : node.radius + 6
-              const labelWidth = label.length * LABEL_CHAR_WIDTH
+              const keyword = keywordOf(node)
               return (
                 <g
                   key={node.id}
@@ -622,7 +652,7 @@ export default function GraphView({
                   className={classNames.join(' ')}
                   tabIndex={0}
                   role="button"
-                  aria-label={`${node.title} — ${categoryLabel(index, node.category)}`}
+                  aria-label={`${keyword} · ${node.title} — ${categoryLabel(index, node.category)}`}
                   onPointerDown={(event) => handleNodePointerDown(event, node)}
                   onPointerMove={(event) => handleNodePointerMove(event, node)}
                   onPointerUp={(event) => handleNodePointerUp(event, node)}
@@ -641,30 +671,8 @@ export default function GraphView({
                 >
                   <circle className="node-halo" r={node.radius + 8} fill={color} />
                   <circle className="node-dot" r={node.radius} fill={color} />
-                  <rect
-                    ref={(element) => {
-                      if (element) labelHitElements.current.set(node.id, element)
-                      else labelHitElements.current.delete(node.id)
-                    }}
-                    className="node-label-hit"
-                    x={labelSide === 'left' ? labelX - labelWidth - 2 : labelX - 2}
-                    y={-6.5}
-                    width={labelWidth + 4}
-                    height={13}
-                    rx={3}
-                    aria-hidden="true"
-                  />
-                  <text
-                    ref={(element) => {
-                      if (element) labelTextElements.current.set(node.id, element)
-                      else labelTextElements.current.delete(node.id)
-                    }}
-                    className="node-label"
-                    x={labelX}
-                    y={1}
-                    textAnchor={labelSide === 'left' ? 'end' : 'start'}
-                  >
-                    {label}
+                  <text className="node-keyword" textAnchor="middle" y={2.7}>
+                    {keyword}
                   </text>
                 </g>
               )
@@ -694,6 +702,29 @@ export default function GraphView({
               />
             ))}
           </g>
+          <g className="cluster-labels" aria-hidden="true">
+            {[...clusterMembers.keys()].map((categoryId) => {
+              const cluster = clusters.get(categoryId)
+              const quiet = !(clusterMembers.get(categoryId) ?? []).some((node) =>
+                activeIds.has(node.id),
+              )
+              if (!cluster) return null
+              return (
+                <text
+                  key={categoryId}
+                  ref={(element) => {
+                    if (element) clusterLabels.current.set(categoryId, element)
+                    else clusterLabels.current.delete(categoryId)
+                  }}
+                  className={`cluster-label${quiet ? ' is-quiet' : ''}`}
+                  fill={cluster.color}
+                  textAnchor="middle"
+                >
+                  {cluster.label.toUpperCase()}
+                </text>
+              )
+            })}
+          </g>
         </g>
       </svg>
 
@@ -714,7 +745,7 @@ export default function GraphView({
         <span className="control-divider" />
         <button
           type="button"
-          onClick={() => fitView(true, computeLabelSides())}
+          onClick={() => fitView(true)}
           title="Ajuster la vue"
           aria-label="Ajuster la vue"
         >
@@ -779,23 +810,4 @@ function clamp(value: number, min: number, max: number): number {
 
 function endpointId(endpoint: SimNode | string | number): string {
   return typeof endpoint === 'object' ? endpoint.id : String(endpoint)
-}
-
-type LabelSides = Record<string, 'left' | 'right'>
-
-type Box = {
-  left: number
-  right: number
-  top: number
-  bottom: number
-}
-
-function overlapArea(box: Box, others: Box[]): number {
-  let total = 0
-  for (const other of others) {
-    const width = Math.min(box.right, other.right) - Math.max(box.left, other.left)
-    const height = Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top)
-    if (width > 0 && height > 0) total += width * height
-  }
-  return total
 }
