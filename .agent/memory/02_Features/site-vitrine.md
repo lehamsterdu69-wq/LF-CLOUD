@@ -59,11 +59,15 @@ identifiants : `1753998941587-5befe71f4572`, `1651094856217-6f30970b1521`,
 `1527689368864-3a821dbccc34`. Choisir des photos sans visage reconnaissable, pour qu'on ne les
 prenne pas pour l'équipe.
 
+Un clic n'importe où sur une tuile ouvre la page détaillée du service (demande d'Axel) :
+`/assistant-ia-entreprise/`, `/creation-site-internet-lyon/`, `/audit-ia-lyon/`. Le bouton
+« Voir le détail » est étendu à toute la carte : ne pas ajouter d'autre lien dans la tuile.
+
 ## Contenu à garder juste
 
 - Titre « Co-PDG » affiché sur les fiches : non officiel ([[cadre-juridique]]).
 - Pied de page : entreprise en cours de création, aucune affiliation avec Anthropic.
-- Prix des assistants et de la formation non fixés : « Nous consulter ».
+- Prix toujours présentés comme indicatifs, sans devis en ligne ([[offre-et-tarifs]]).
 - **Aucun numéro de téléphone** sur le site : retirés à la demande d'Axel le 2026-12-08. Le
   contact passe par l'e-mail et le formulaire (le champ « Téléphone » du visiteur reste).
 

@@ -48,7 +48,7 @@ author: claude
 ## Entreprise
 
 - [ ] Valider le montage avec parents et expert-comptable ([[cadre-juridique]]).
-- [ ] Fixer le prix de la maintenance et ce que couvrent les 400 à 600 € ([[offre-et-tarifs]]).
+- [ ] Fixer les prix du conseil seul, de la formation et de la maintenance ([[offre-et-tarifs]]).
 
 ## Fini quand
 

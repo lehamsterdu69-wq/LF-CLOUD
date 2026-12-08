@@ -57,7 +57,10 @@ nav{display:flex;align-items:center;gap:1.25rem}
 .figures span{line-height:1.4}
 
 .products{display:grid;gap:1.1rem;margin-top:2.75rem}
-.product{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden}
+.product{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;transition:box-shadow .2s}
+.product .btn::after{content:"";position:absolute;inset:0}
+.product:hover{box-shadow:0 22px 44px -30px rgb(3 27 78 / .55)}
+.product:hover .btn{background:var(--blue)}
 .visual{display:block;width:100%;height:210px;object-fit:cover;background:var(--navy)}
 .product-in{display:flex;flex-direction:column;flex:1;gap:.85rem;padding:1.5rem}
 .product p{color:var(--soft)}
@@ -147,7 +150,6 @@ footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.reveal{opacity:1;transform:none}}
 
-.liens{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem}
 .autre{margin-top:1.75rem;text-align:center;color:var(--soft)}
 .autre a{color:var(--blue)}
 @media (min-width:700px) and (max-width:979px){

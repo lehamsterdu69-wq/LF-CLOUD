@@ -9,8 +9,8 @@ from contenu import METIERS, PAGES, SERVICES
 
 SITE = Path(__file__).resolve().parent.parent
 BASE = "https://lfcloud.fr"
-DATE = "2026-12-07"  # à avancer quand le contenu change (sert au sitemap)
-CSS = "/style.css?v=4"
+DATE = "2026-12-08"  # à avancer quand le contenu change (sert au sitemap)
+CSS = "/style.css?v=5"
 JS = "/main.js?v=3"
 PAR_SLUG = {p["slug"]: p for p in PAGES}
 
@@ -57,11 +57,6 @@ def donnees_structurees(page, url):
             "provider": {"@type": "Organization", "@id": BASE + "/#organisation", "name": "LF Cloud", "url": BASE + "/"},
             "areaServed": {"@type": "City", "name": "Lyon"},
         }
-        if "min" in service:
-            prix = {"@type": "PriceSpecification", "priceCurrency": "EUR", "minPrice": service["min"]}
-            if "max" in service:
-                prix["maxPrice"] = service["max"]
-            bloc["offers"] = {"@type": "Offer", "priceSpecification": prix}
         graphe.append(bloc)
     if page["slug"] == "faq":
         graphe.append({"@type": "FAQPage", "mainEntity": [

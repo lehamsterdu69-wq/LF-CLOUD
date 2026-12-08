@@ -3,12 +3,12 @@
 # Règle : uniquement des faits vrais. Pas de client, d'avis, de chiffre ni de label inventé.
 
 SERVICES = [
-    ("audit-ia-lyon", "Audit IA"),
-    ("assistant-ia-entreprise", "Assistants IA"),
+    ("assistant-ia-entreprise", "IA sur mesure"),
+    ("creation-site-internet-lyon", "Site internet"),
+    ("audit-ia-lyon", "Conseil IA"),
     ("ia-locale-entreprise", "IA en local"),
     ("formation-ia-entreprise-lyon", "Formation IA"),
     ("ai-act-formation-ia-entreprise", "AI Act et formation"),
-    ("creation-site-internet-lyon", "Site internet"),
 ]
 METIERS = [
     ("automatisation-ia-pme", "TPE et PME"),
@@ -19,69 +19,66 @@ METIERS = [
 PAGES = [
 {
 "slug": "audit-ia-lyon",
-"court": "Audit IA",
-"titre": "Audit IA à Lyon : quoi automatiser ? | LF Cloud",
-"description": "Audit IA pour TPE et PME à Lyon : étude de vos tâches, outils recommandés, coûts et liste de ce qui peut être automatisé. De 400 à 600 €.",
-"kicker": "Audit et conseil IA",
-"h1": "Audit IA à Lyon : savoir quoi automatiser avant de dépenser",
-"intro": "Avant de prendre un abonnement ou d’acheter une machine, il faut savoir où l’IA vous fait vraiment gagner du temps. C’est le rôle de l’audit.",
-"service": {"nom": "Audit et conseil en intelligence artificielle", "min": 400, "max": 600},
-"prix": ("Étude détaillée", "400 à 600 €", "selon la quantité de travail"),
+"court": "Conseil IA",
+"titre": "Conseil et audit IA à Lyon pour les entreprises | LF Cloud",
+"description": "Conseil IA à Lyon : nous étudions le travail de vos équipes et vous remettons un bilan de ce que l’IA peut apporter. Sans rien installer.",
+"kicker": "Conseil et formation IA",
+"h1": "Conseil IA à Lyon : un bilan clair, sans installation",
+"intro": "Vous voulez savoir ce que l’IA changerait chez vous sans rien installer ? Nous étudions votre travail, nous vous conseillons, et vous décidez seul de la suite.",
+"service": {"nom": "Conseil et audit en intelligence artificielle"},
+"prix": ("Tarif", "Nous consulter", "selon la taille de l’entreprise"),
 "sections": [
-("Ce que contient l’étude", """<ul>
+("Comment ça se passe", """<p>Deux façons de nous montrer votre travail :</p>
+<ul>
+<li><strong>À distance :</strong> vos équipes nous transmettent des comptes rendus en vidéo ou des textes détaillés sur ce que fait chaque service ou chaque employé.</li>
+<li><strong>Sur place :</strong> nous venons quelques heures, nous regardons ce que chacun fait et nous prenons des notes.</li>
+</ul>"""),
+("Ce que contient le bilan", """<ul>
 <li>Les tâches répétitives de chaque poste concerné.</li>
-<li>Ce qui peut être automatisé, et ce qu’il vaut mieux laisser à un humain.</li>
+<li>Ce que l’IA peut prendre en charge, et ce qu’il vaut mieux laisser à un humain.</li>
 <li>Les outils recommandés, avec leur coût.</li>
 <li>Les quotas d’usage prévus par employé.</li>
-<li>Les nouvelles missions des personnes dont le travail change.</li>
-</ul>"""),
-("Comment ça se passe", """<p>Nous commençons par une première rencontre dans votre entreprise : vous nous montrez comment vous travaillez et nous vous présentons des pistes. Si elles vous intéressent, nous préparons l’étude détaillée.</p>
-<p>Vous décidez ensuite. Rien n’est installé tant que vous n’avez pas donné votre accord.</p>"""),
-("Préparer le premier rendez-vous", """<p>Quatre informations suffisent pour que la rencontre soit utile :</p>
-<ul>
-<li>les tâches qui vous prennent le plus de temps chaque semaine ;</li>
-<li>les logiciels que vous utilisez déjà ;</li>
-<li>le type de données que vous manipulez, surtout si elles sont confidentielles ;</li>
-<li>le nombre de personnes concernées.</li>
-</ul>"""),
+<li>Ce que votre entreprise y gagnerait.</li>
+</ul>
+<p>Nous n’installons rien et il n’y a pas de devis : vous gardez le bilan et vous en faites ce que vous voulez.</p>"""),
+("Former vos équipes", """<p>Nous pouvons aussi présenter l’IA à vos employés. <a href="/formation-ia-entreprise-lyon/">Voir la formation</a>.</p>"""),
+("Les prix", """<p>Les prix sont donnés à titre indicatif et peuvent beaucoup varier d’une entreprise à l’autre. Il n’y a pas de devis en ligne : il se fait uniquement après un échange avec nous.</p>"""),
 ],
 "faq": [
-("Faut-il déjà utiliser l’IA pour demander un audit ?", "Non. L’audit sert justement à savoir par où commencer."),
-("L’audit oblige-t-il à installer quelque chose ?", "Non. Vous recevez des propositions et vous choisissez librement la suite."),
+("Faut-il déjà utiliser l’IA pour demander un conseil ?", "Non. Le bilan sert justement à savoir par où commencer."),
+("Le conseil oblige-t-il à installer quelque chose ?", "Non. Vous recevez des recommandations et vous choisissez librement la suite."),
 ],
-"voir": ["automatisation-ia-pme", "assistant-ia-entreprise", "ia-locale-entreprise"],
+"voir": ["automatisation-ia-pme", "assistant-ia-entreprise", "formation-ia-entreprise-lyon"],
 },
 {
 "slug": "assistant-ia-entreprise",
-"court": "Assistants IA",
-"titre": "Assistant IA sur mesure pour entreprise à Lyon | LF Cloud",
-"description": "Un assistant IA réglé pour votre métier : choix de l’abonnement, configuration et adaptation à vos équipes. LF Cloud, à Lyon.",
-"kicker": "Assistants IA sur mesure",
-"h1": "Un assistant IA réglé pour le travail de vos équipes",
-"intro": "Un assistant comme Claude devient bien plus utile quand il connaît votre activité, vos documents types et votre façon d’écrire.",
-"service": {"nom": "Configuration d’assistants IA sur mesure"},
-"prix": ("Prix", "Nous consulter", "selon le nombre d’utilisateurs et les besoins"),
+"court": "IA sur mesure",
+"titre": "IA sur mesure pour votre entreprise à Lyon | LF Cloud",
+"description": "Bilan de vos activités, proposition chiffrée, puis installation de l’IA adaptée à votre entreprise. Environ 400\u00a0€, à titre indicatif.",
+"kicker": "Votre IA sur mesure",
+"h1": "Une IA installée selon le travail de votre entreprise",
+"intro": "Nous regardons d’abord ce que fait votre entreprise, nous vous disons ce que l’IA peut lui apporter, puis nous installons ce que vous avez validé. Il n’y a pas de formule toute faite.",
+"service": {"nom": "IA sur mesure pour entreprise : bilan et installation"},
+"prix": ("Environ", "400\u00a0€", "bilan, devis et installation, selon la taille de l’entreprise (indicatif)"),
 "sections": [
-("Ce qu’il peut faire au quotidien", """<ul>
-<li>Préparer une réponse à un client, que vous relisez avant envoi.</li>
-<li>Résumer un long document ou un échange de messages.</li>
-<li>Mettre au propre des notes de réunion.</li>
-<li>Rédiger une première version de devis ou de proposition à partir de vos notes.</li>
-<li>Répondre aux questions internes à partir de vos procédures.</li>
+("1. Le bilan préalable", """<p>Nous étudions vos activités et estimons ce que l’IA peut apporter à votre entreprise. Deux façons de nous montrer votre travail :</p>
+<ul>
+<li><strong>À distance :</strong> vos équipes nous transmettent des comptes rendus en vidéo ou des textes détaillés sur ce que fait chaque service ou chaque employé.</li>
+<li><strong>Sur place :</strong> nous venons quelques heures, nous regardons ce que chacun fait et nous prenons des notes.</li>
 </ul>"""),
-("Choisir le bon abonnement", """<p>Claude, ChatGPT, Mistral, Copilot : les offres se ressemblent en apparence. Nous les comparons sur ce qui compte pour vous : le coût par personne, le traitement de vos données et l’intégration avec vos logiciels.</p>
-<p>L’abonnement est souscrit à votre nom : vous restez propriétaire de votre compte.</p>"""),
-("Ce que nous faisons", """<ul>
-<li>Le choix de l’abonnement.</li>
-<li>La configuration de l’assistant.</li>
-<li>L’adaptation à vos métiers.</li>
-<li>La prise en main par vos équipes.</li>
+("2. Le bilan final et le devis", """<p>Nous vous présentons ce que nous proposons de remplacer, par quoi, et ce que votre entreprise y gagnerait. C’est ce bilan qui conduit au devis.</p>"""),
+("3. L’installation", """<p>Après votre accord, nous installons ce qui convient à votre entreprise. Par exemple :</p>
+<ul>
+<li>des comptes Claude pour la comptabilité ;</li>
+<li>une IA en local pour la gestion de vos clients.</li>
 </ul>
-<p>Un assistant IA peut se tromper. Nous organisons le travail pour qu’une personne relise tout ce qui sort de l’entreprise.</p>"""),
+<p>Tout dépend de vous. Nous présentons ensuite les outils à vos équipes et nous pouvons assurer la maintenance du système.</p>"""),
+("L’IA en local, en option", """<p>C’est possible, mais plus cher : il faut acheter du matériel, l’installation demande plus de main-d’œuvre et la maintenance coûte davantage. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Elle se justifie surtout quand vos données doivent rester chez vous. <a href="/ia-locale-entreprise/">En savoir plus sur l’IA en local</a>.</p>"""),
+("Les prix", """<p>Les prix sont donnés à titre indicatif et peuvent beaucoup varier d’une entreprise à l’autre. Il n’y a pas de devis en ligne : il se fait uniquement après un échange avec nous. Les abonnements aux outils d’IA, pris à votre nom, et le matériel éventuel s’ajoutent.</p>"""),
 ],
 "faq": [
 ("Mes données servent-elles à entraîner le modèle ?", "Cela dépend de l’éditeur et de l’offre choisie. C’est un des points que nous vérifions avant de vous recommander un abonnement."),
-("Et si je ne veux rien envoyer sur internet ?", "Dans ce cas, regardez notre offre d’IA en local : le modèle tourne sur vos propres machines."),
+("Une IA peut-elle se tromper ?", "Oui. Nous organisons le travail pour qu’une personne relise tout ce qui sort de l’entreprise."),
 ],
 "voir": ["ia-locale-entreprise", "formation-ia-entreprise-lyon", "audit-ia-lyon"],
 },
@@ -89,12 +86,12 @@ PAGES = [
 "slug": "ia-locale-entreprise",
 "court": "IA en local",
 "titre": "IA locale en entreprise à Lyon : vos données chez vous",
-"description": "Installation d’un modèle de langage sur vos propres machines : vos documents ne partent pas chez un éditeur. À partir de 1 000 € hors matériel.",
+"description": "Un modèle de langage sur vos propres machines : vos documents restent chez vous. Une option plus coûteuse qu’une IA en ligne.",
 "kicker": "IA en local",
 "h1": "L’IA en local : un modèle de langage sur vos propres machines",
 "intro": "Au lieu d’envoyer vos textes à un service en ligne, le modèle tourne chez vous. Vos documents ne quittent pas l’entreprise.",
-"service": {"nom": "Installation d’une IA en local (LLM sur site)", "min": 1000},
-"prix": ("À partir de", "1 000 €", "matériel non compris"),
+"service": {"nom": "Installation d’une IA en local (LLM sur site)"},
+"prix": ("Tarif", "Plus cher qu’une IA en ligne", "matériel à acheter, installation et maintenance plus coûteuses"),
 "sections": [
 ("Quand c’est le bon choix", """<ul>
 <li>Vous traitez des données confidentielles : dossiers clients, santé, finances, secret professionnel.</li>
@@ -102,7 +99,7 @@ PAGES = [
 <li>Vous préférez investir dans une machine plutôt que payer un abonnement par utilisateur.</li>
 <li>L’outil doit continuer à fonctionner sans connexion internet.</li>
 </ul>"""),
-("Quand ce n’est pas le bon choix", """<p>Un modèle installé sur une machine de bureau reste en général moins performant que les meilleurs services en ligne. Il faut aussi acheter le matériel et l’entretenir. Si vos données ne sont pas sensibles, un abonnement est souvent plus simple et moins cher. Nous vous le disons avant que vous dépensiez.</p>"""),
+("Quand ce n’est pas le bon choix", """<p>L’IA en local coûte plus cher : il faut acheter du matériel, l’installation demande plus de main-d’œuvre et la maintenance est plus lourde. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Si vos données ne sont pas sensibles, un abonnement est souvent plus simple et moins cher. Nous vous le disons avant que vous dépensiez.</p>"""),
 ("En local ou en ligne ?", """<div class="tableau"><table>
 <thead><tr><th></th><th>IA en local</th><th>IA en ligne</th></tr></thead>
 <tbody>
@@ -140,7 +137,7 @@ PAGES = [
 ("Ce qu’il faut savoir", """<p>Il s’agit d’une prise en main interne, pas d’une formation certifiante : elle n’est pas certifiée Qualiopi et n’ouvre pas droit à un financement par votre OPCO.</p>"""),
 ],
 "faq": [
-("La formation peut-elle se faire sans audit ?", "Écrivez-nous en précisant les outils déjà utilisés : nous vous dirons si nous pouvons aider."),
+("La formation peut-elle se faire sans bilan ?", "Écrivez-nous en précisant les outils déjà utilisés : nous vous dirons si nous pouvons aider."),
 ],
 "voir": ["ai-act-formation-ia-entreprise", "assistant-ia-entreprise", "audit-ia-lyon", "automatisation-ia-pme"],
 },
@@ -173,14 +170,15 @@ PAGES = [
 {
 "slug": "creation-site-internet-lyon",
 "court": "Site internet",
-"titre": "Création de site internet à Lyon dès 100 € | LF Cloud",
-"description": "Création ou refonte de site internet à Lyon pour commerçants, artisans et indépendants. De 100 à 200 €, maintenance en option.",
+"titre": "Création de site internet sur mesure à Lyon | LF Cloud",
+"description": "Création ou refonte de site internet à Lyon : vous dites ce que vous voulez, nous le réalisons. Environ 100 à 200\u00a0€, à titre indicatif.",
 "kicker": "Site internet",
 "h1": "Un site internet clair pour votre commerce, à Lyon",
 "intro": "Vos clients cherchent vos horaires, votre adresse et ce que vous faites. Un site simple et à jour répond à ces trois questions.",
-"service": {"nom": "Création et refonte de sites internet", "min": 100, "max": 200},
-"prix": ("Hors maintenance", "100 à 200 €", "maintenance en option"),
+"service": {"nom": "Création et refonte de sites internet"},
+"prix": ("Environ", "100 à 200\u00a0€", "selon ce que vous demandez, hors maintenance (indicatif)"),
 "sections": [
+("Comment ça se passe", """<p>Nous échangeons par téléphone ou par e-mail : vous nous dites ce que vous voulez sur votre site, et nous le réalisons.</p>"""),
 ("Nouveau site ou remise à neuf", """<p>Nous créons votre premier site ou nous reprenons celui que vous avez : présentation plus claire, lecture confortable sur téléphone, informations à jour.</p>"""),
 ("Pour qui", """<ul>
 <li>Fleuristes, boulangers, coiffeurs et autres commerces de quartier.</li>
@@ -194,6 +192,8 @@ PAGES = [
 <li>Un site que vous aimez bien, pour donner une direction.</li>
 </ul>
 <p>Le nom de domaine, l’hébergement et la maintenance se décident ensemble avant de commencer.</p>"""),
+("La maintenance", """<p>Une fois le site en ligne, nous pouvons l’entretenir et le tenir à jour. C’est une option, en plus du prix de création.</p>"""),
+("Les prix", """<p>Les prix sont donnés à titre indicatif et peuvent beaucoup varier d’une entreprise à l’autre. Il n’y a pas de devis en ligne : il se fait uniquement après un échange avec nous.</p>"""),
 ],
 "faq": [
 ("Pouvez-vous reprendre un site existant ?", "Oui, la refonte fait partie du service."),
@@ -226,7 +226,7 @@ PAGES = [
 <li>Une erreur se voit et se corrige facilement.</li>
 </ul>
 <p>Les décisions qui engagent un client, un salarié ou de l’argent restent prises par une personne.</p>"""),
-("Et ensuite", """<p>Nous étudions vos tâches pendant l’audit, puis nous mettons en place les outils retenus après votre accord et nous les présentons à vos équipes.</p>"""),
+("Et ensuite", """<p>Nous étudions vos tâches pendant le bilan, puis nous mettons en place les outils retenus après votre accord et nous les présentons à vos équipes.</p>"""),
 ],
 "faq": [
 ("L’automatisation remplace-t-elle des employés ?", "Notre étude indique pour chaque tâche automatisée les nouvelles missions des personnes concernées, pour que le temps gagné soit utilisé."),
@@ -278,7 +278,7 @@ PAGES = [
 <li>Transformer une liste en planning ou en rappel clair.</li>
 </ul>"""),
 ("Commencer petit", """<p>Pas besoin de tout changer. On choisit une seule tâche, on l’essaie sur de vrais exemples, et on garde l’outil seulement s’il fait gagner du temps.</p>"""),
-("Être trouvé par vos clients", """<p>Si vous n’avez pas encore de site, ou s’il date, nous pouvons aussi le créer ou le refaire pour 100 à 200 € hors maintenance.</p>"""),
+("Être trouvé par vos clients", """<p>Si vous n’avez pas encore de site, ou s’il date, nous pouvons aussi le créer ou le refaire pour environ 100 à 200 € hors maintenance.</p>"""),
 ],
 "faq": [
 ("Faut-il être à l’aise avec l’informatique ?", "Non. Si vous savez envoyer un message sur votre téléphone, vous pouvez apprendre à utiliser un assistant."),
@@ -295,13 +295,14 @@ PAGES = [
 "intro": "Si la vôtre n’y est pas, écrivez-nous.",
 "sections": [],
 "faq": [
-("Que fait LF Cloud ?", "Nous aidons les entreprises à utiliser l’IA : audit et conseil, assistants sur mesure, IA en local, formation des équipes. Nous créons aussi des sites internet."),
-("Où êtes-vous ?", "Nous sommes à Lyon. La première rencontre se fait dans votre entreprise ; pour une adresse éloignée, écrivez-nous d’abord."),
-("Combien coûte une prestation ?", "L’étude détaillée coûte de 400 à 600 €. L’installation d’une IA en local commence à 1 000 € hors matériel. Un site internet coûte de 100 à 200 € hors maintenance. Pour les assistants et la formation, consultez-nous."),
+("Que fait LF Cloud ?", "Trois offres sur mesure pour les entreprises : une IA adaptée à votre travail (bilan, installation, formation, maintenance), des sites internet, et du conseil et de la formation sur l’IA sans installation."),
+("Où êtes-vous ?", "À Lyon. Le bilan peut se faire à distance, avec des comptes rendus en vidéo ou par écrit, ou lors d’une visite de quelques heures. Pour une adresse éloignée, écrivez-nous d’abord."),
+("Combien coûte une prestation ?", "À titre indicatif : environ 400\u00a0€ pour le bilan, le devis et l’installation d’une IA, selon la taille de l’entreprise, et environ 100 à 200\u00a0€ pour un site internet, hors maintenance. Une IA en local coûte plus cher. Pour le conseil seul et la formation, écrivez-nous. Ces prix peuvent beaucoup varier."),
+("Peut-on obtenir un devis en ligne ?", "Non. Le devis se fait uniquement après un échange avec nous."),
 ("Installez-vous quelque chose sans mon accord ?", "Non. Nous présentons des pistes, puis une étude, et nous n’installons qu’après votre accord."),
 ("Qui paie l’abonnement à l’outil d’IA ?", "L’abonnement est souscrit à votre nom et réglé directement à son éditeur."),
 ("Mes données restent-elles confidentielles ?", "Cela dépend de la solution. En local, vos documents restent sur vos machines. En ligne, nous vérifions les conditions de l’éditeur avant de recommander une offre."),
-("Faut-il acheter du matériel ?", "Pas pour un service en ligne. Pour une IA en local, oui : le matériel s’ajoute au prix de l’installation."),
+("Faut-il acheter du matériel ?", "Pas pour un service en ligne. Pour une IA en local, oui, et l’installation comme la maintenance coûtent aussi plus cher."),
 ("La formation est-elle finançable par un OPCO ?", "Non. C’est une prise en main interne, sans certification Qualiopi."),
 ("Qui sera mon interlocuteur ?", "Les deux associés : Axel pour la relation client et l’organisation, Éloi pour la technique."),
 ("Êtes-vous liés à un éditeur d’IA ?", "Non. LF Cloud n’est affiliée ni à Anthropic, éditeur de Claude, ni aux éditeurs des autres outils cités."),
