@@ -51,8 +51,12 @@ sur OVH plutôt que de revenir temporairement sur GitHub Pages.
 réactivation Let's Encrypt demandée pour `lfcloud.fr` et `www.lfcloud.fr`. Résultat à
 vérifier par un test de `https://`, puis à signaler sur le ticket si c'est résolu.
 
-**Dans tous les cas** : n'ajouter la redirection vers HTTPS dans `.htaccess` qu'une fois le
-certificat installé, puis vérifier qu'il n'y a pas de boucle.
+**Résolu** : à 11:40 le 2026-12-08, `lfcloud.fr` et `www` présentent leur propre certificat
+(expiration le 2027-03-08), environ 3 h 45 après la réactivation, alors que l'espace client
+affichait « Actif » depuis 08:45. Remède retenu : désactiver puis réactiver SSL, et attendre.
+
+**Redirection** : en place dans `site/.htaccess` avec `%{SERVER_PORT} 80` (aucune boucle,
+un seul saut vers `https://lfcloud.fr`).
 
 ## Espace client illisible pour un outil
 
@@ -65,6 +69,7 @@ la zone DNS, retrouver la zone de saisie en parcourant les `shadowRoot`, écrire
 
 - Certificat : `#/web-hosting/lfclouz.cluster129.hosting.ovh.net/ssl`
 - Zone DNS : `#/web-domains/domain/lfcloud.fr/zone/modify-textual-record`
+- Boîtes e-mail : `#/zimbra` (le lien `#/web/zimbra` de la documentation renvoie à l'accueil)
 - Base : `https://manager.eu.ovhcloud.com/`
 
 ## Liens

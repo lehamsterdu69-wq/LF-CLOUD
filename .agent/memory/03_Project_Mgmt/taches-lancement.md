@@ -22,8 +22,11 @@ author: claude
 
 ## Site et domaine
 
-- [ ] Redirection HTTPS et `www` vers `lfcloud.fr`, une fois le certificat installé.
-- [ ] Envoyer `sitemap.xml` à Google et demander l'indexation ([[referencement-seo]]).
+- [x] HTTPS actif et redirection vers `https://lfcloud.fr` (2026-12-08) ; DNS mail inchangé.
+- [x] `sitemap.xml` envoyé à Google, indexation de l'accueil demandée (2026-12-08).
+- [ ] Demander l'indexation des autres pages et revérifier l'état du plan du site
+      ([[referencement-seo]]).
+- [ ] Fermer le ticket OVH CS17330806 (accord d'Axel avant tout message).
 - [ ] Confirmer la réception du message de test du formulaire.
 - [ ] Nommer un directeur de la publication adulte dans les mentions légales.
 - [x] Numéros de téléphone retirés du site et de la copie publique (2026-12-08). Ils restent

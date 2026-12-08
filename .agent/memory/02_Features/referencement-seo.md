@@ -64,6 +64,10 @@ promesse de conformité.
 Propriété de type « Domaine » `lfcloud.fr`, **validée** le 2026-12-07 par un enregistrement
 TXT ([[zone-dns-lfcloud]]), sur le compte Google d'Axel.
 
+Le 2026-12-08 : `sitemap.xml` envoyé (affiché « Impossible de récupérer le sitemap » juste
+après l'envoi alors qu'il répond 200 : à revérifier) et indexation de `/` demandée. Les
+autres pages restent à demander (quota d'une dizaine par jour).
+
 ## Plus tard
 
 - Fiche d'établissement Google : après immatriculation.
