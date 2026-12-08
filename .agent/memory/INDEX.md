@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 25 notes · 94 mentions · 65 référence(s) liée(s) · 99 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 26 notes · 97 mentions · 68 référence(s) liée(s) · 102 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -22,7 +22,7 @@ _Le système de mémoire lui-même : conventions, outillage, gouvernance._
 | [[memory-system-overview]] | Vue d'ensemble de la mémoire du projet | Meta | Stable | 2026-12-05 | 7 |
 | [[agent-workflow]] | Workflow des agents IA | Meta | Stable | 2026-12-05 | 6 |
 
-## 01_Architecture — Architecture (6)
+## 01_Architecture — Architecture (7)
 
 _Décisions techniques, vue d'ensemble, contrats entre composants._
 
@@ -30,9 +30,10 @@ _Décisions techniques, vue d'ensemble, contrats entre composants._
 | --- | --- | --- | --- | --- | --- |
 | [[adr-0001-shared-markdown-memory]] | ADR 0001 — Une mémoire Markdown partagée plutôt qu'un outil propriétaire | Décision | Stable | 2026-12-05 | 5 |
 | [[domaine-et-depots]] | Domaine et dépôts | Décision | Active | 2026-12-08 | 6 |
-| [[hebergement-ovh]] | Hébergement OVH et envoi automatique | Décision | Active | 2026-12-07 | 10 |
+| [[hebergement-ovh]] | Hébergement OVH et envoi automatique | Décision | Active | 2026-12-07 | 11 |
 | [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-08 | 5 |
 | [[memory-taxonomy]] | Taxonomie de la mémoire | Architecture | Stable | 2026-12-05 | 3 |
+| [[telephonie-voip-ovh]] | Téléphonie VoIP OVH | Décision | Brouillon | 2026-12-08 | 3 |
 | [[zone-dns-lfcloud]] | Zone DNS de lfcloud.fr | Architecture | Active | 2026-12-07 | 7 |
 
 ## 02_Features — Features (4)
@@ -57,8 +58,8 @@ _Périmètre, jalons, décisions d'organisation, priorités._
 | [[memory-lifecycle]] | Cycle de vie et triage de la mémoire | Tâche | Active | 2026-12-05 | 2 |
 | [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-08 | 4 |
 | [[journal-2026-12-07]] | Journal du 2026-12-07 : lancement de lfcloud.fr | Note | Active | 2026-12-08 | 7 |
-| [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 15 |
-| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-08 | 7 |
+| [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 16 |
+| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-08 | 8 |
 
 ## 04_Archive — Archive (0)
 
@@ -84,11 +85,11 @@ _Aucune note pour le moment._
 
 ## Notes les plus connectées
 
-- [[lfcloud-vue-ensemble]] — 15 connexion(s) · Point d'entrée : ce que fait LF Cloud, où trouver chaque sujet et l'état actuel.
-- [[hebergement-ovh]] — 10 connexion(s) · Le site est servi par l'hébergement OVH gratuit ; un push sur site/ dans le dépôt privé l'envoie en SFTP.
+- [[lfcloud-vue-ensemble]] — 16 connexion(s) · Point d'entrée : ce que fait LF Cloud, où trouver chaque sujet et l'état actuel.
+- [[hebergement-ovh]] — 11 connexion(s) · Le site est servi par l'hébergement OVH gratuit ; un push sur site/ dans le dépôt privé l'envoie en SFTP.
 - [[site-vitrine]] — 10 connexion(s) · Structure du site en ligne sur lfcloud.fr, identité visuelle et préférences de design d'Axel.
+- [[taches-lancement]] — 8 connexion(s) · Chantiers faits et ouverts avant le lancement.
 - [[memory-system-overview]] — 7 connexion(s) · Une mémoire unique, versionnée dans Git, que tous les agents IA lisent et alimentent.
-- [[zone-dns-lfcloud]] — 7 connexion(s) · Enregistrements en place chez OVH, ce qui a changé le 2026-12-07 et ce qu'il ne faut pas toucher.
 
 ## Santé de la mémoire
 

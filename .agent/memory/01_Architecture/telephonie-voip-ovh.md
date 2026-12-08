@@ -1,0 +1,47 @@
+---
+title: "Téléphonie VoIP OVH"
+type: decision
+status: draft
+tags: ["telephonie", "ovh", "voip"]
+created: 2026-12-08
+updated: 2026-12-08
+summary: "Un numéro en 04 qui doit sonner sur deux iPhones, via une ligne VoIP OVH Découverte et Softcall. Rien n'est encore commandé."
+related: ["hebergement-ovh", "taches-lancement", "lfcloud-vue-ensemble"]
+---
+
+# Téléphonie VoIP OVH
+
+## Contexte
+
+Les associés veulent un seul numéro en 04 qui fait sonner leurs deux iPhones en même temps,
+sans SIM et sans local, pour environ 2 à 3 € par mois. Les SMS ne sont pas prévus.
+
+## Décision
+
+Opérateur : OVHcloud. Première piste à essayer : **une seule ligne VoIP Découverte**
+(0,99 € HT, 1,19 € TTC par mois, sans engagement) avec un numéro géographique (Lyon) et
+l'application Softcall sur les deux iPhones. **Rien n'est encore commandé.**
+
+## Alternatives envisagées
+
+- **Deux lignes + un numéro alias en file d'appels** (sonnerie simultanée) : environ 3,58 € TTC
+  par mois, au-dessus du budget. À garder en secours.
+
+## À vérifier avant de publier le numéro
+
+- La sonnerie simultanée sur les deux téléphones : OVH annonce jusqu'à 3 appareils par ligne,
+  sans nommer l'offre Découverte.
+- La fiabilité de Softcall sur iPhone : avis publics faibles (appels qui ne sonnent pas quand
+  l'application est fermée). Tester application fermée, écran verrouillé, en Wi-Fi et en 4G.
+
+## Conséquences
+
+- Appels vers les fixes français inclus ; les mobiles sont facturés à la minute : fixer une
+  limite hors-forfait basse.
+- Une vérification d'identité du titulaire peut être demandée ; sans elle, la ligne est limitée
+  à la réception.
+- Refuser la publication dans les annuaires depuis l'espace client.
+
+## Liens
+
+Notes liées : [[hebergement-ovh]], [[taches-lancement]], [[lfcloud-vue-ensemble]].
