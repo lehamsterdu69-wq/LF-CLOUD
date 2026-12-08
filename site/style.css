@@ -327,3 +327,9 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
   @view-transition{navigation:auto}
   .top-in{view-transition-name:barre}
 }
+
+/* Accueil : chaque bandeau introduit sa page */
+.suite{margin-top:1.75rem;text-align:center}
+.why .suite{text-align:left}
+.appel .vers-faq{display:inline-flex;align-items:center;min-height:48px;margin-left:1.25rem;vertical-align:bottom;color:#d3def6}
+@media (max-width:760px){.appel .vers-faq{display:flex;margin:.75rem 0 0}}

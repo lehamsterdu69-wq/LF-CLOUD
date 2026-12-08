@@ -10,7 +10,7 @@ from contenu import METIERS, PAGES, SERVICES
 SITE = Path(__file__).resolve().parent.parent
 BASE = "https://lfcloud.fr"
 DATE = "2026-12-08"  # à avancer quand le contenu change (sert au sitemap)
-CSS = "/style.css?v=12"
+CSS = "/style.css?v=13"
 JS = "/main.js?v=7"
 PAR_SLUG = {p["slug"]: p for p in PAGES}
 BLOCS = Path(__file__).resolve().parent / "blocs"  # grands blocs partagés entre l’accueil et les pages
@@ -47,11 +47,22 @@ def barre(slug=""):
 </header>"""
 
 
-def appel_contact(revele=""):
+def offres_intro():
+    """Les offres en version courte pour l’accueil : le détail est sur /services/."""
+    texte, n = re.subn(r'\s*<ul class="points">.*?</ul>', "", bloc("offres"), flags=re.S)
+    assert n == 3, "listes des offres introuvables"
+    bouton = '<p class="suite"><a class="btn btn-main" href="/services/">Voir tous nos services <span aria-hidden="true">→</span></a></p>'
+    texte, n = re.subn(r'(<p class="autre">.*?</p>\n)', lambda m: m.group(1) + "    " + bouton + "\n", texte, flags=re.S)
+    assert n == 1, "fin des offres introuvable"
+    return texte
+
+
+def appel_contact(revele="", faq=False):
+    question = '\n  <a class="vers-faq" href="/faq/">Lire les questions fréquentes</a>' if faq else ""
     return f"""<section class="panel dark appel" aria-labelledby="t-appel">
   <div class="wrap article"{revele}><h2 id="t-appel">Parlons de votre entreprise</h2>
   <p>Décrivez-nous votre activité en quelques lignes, nous vous répondons.</p>
-  <a class="btn btn-light" href="/contact/">Nous écrire <span aria-hidden="true">→</span></a></div>
+  <a class="btn btn-light" href="/contact/">Nous écrire <span aria-hidden="true">→</span></a>{question}</div>
 </section>
 """
 
@@ -204,7 +215,7 @@ def main():
     assert n == 1, "pied de page de l’accueil introuvable"
     texte, n = re.subn(r"<header class=\"top\">.*?</header>", lambda _: barre(), texte, flags=re.S)
     assert n == 1, "barre de l’accueil introuvable"
-    corps = "\n".join(bloc(n) for n in ACCUEIL) + "\n" + appel_contact(" data-reveal")
+    corps = "\n".join(offres_intro() if n == "offres" else bloc(n) for n in ACCUEIL) + "\n" + appel_contact(" data-reveal", faq=True)
     texte, n = re.subn(r"<main id=\"contenu\">.*?</main>", lambda _: f'<main id="contenu">\n\n{corps}\n</main>', texte, flags=re.S)
     assert n == 1, "contenu de l’accueil introuvable"
     accueil.write_text(texte, encoding="utf-8")

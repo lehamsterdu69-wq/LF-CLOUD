@@ -17,7 +17,8 @@ author: claude
 Site statique en français, sans framework, dans `site/`. **Une page par entrée du menu**
 (demande d'Axel, 2026-12-08 : « pas tout à l'accueil ») :
 
-- accueil : bandeau photo, 3 offres, « Pourquoi nous choisir », fiches des associés, appel au contact ;
+- accueil : **chaque bandeau introduit sa page** par un bouton (offres courtes sans listes →
+  services, « Pourquoi » → méthode, fiches → à propos, appel → contact et FAQ) ;
 - `/services/` (offres, besoins, métiers), `/methode/` (4 étapes), `/a-propos/` (menu
   « L'équipe »), `/faq/`, `/contact/` (formulaire) ; puis services détaillés, métiers, mentions ;
 - tout est généré par `python3 site/generateur/pages.py` à partir de `contenu.py` et des grands
@@ -25,7 +26,6 @@ Site statique en français, sans framework, dans `site/`. **Une page par entrée
   généré**, y compris la barre, le contenu et le pied de `index.html` (seul son `<head>` est manuel) ;
 - le menu reste **visible sur téléphone** (2e ligne de la barre), page courante surlignée ;
 - `404.html` (retour après 6 s), `contact.php`, `.htaccess`, `robots.txt`, `sitemap.xml`.
-
 Quand `style.css` ou `main.js` change, augmenter le `?v=` (constantes en tête de `pages.py`
 et liens de `index.html`) : le serveur les garde un mois en cache.
 
