@@ -39,9 +39,16 @@ l'hébergement) ; le serveur présente un certificat d'un autre nom.
 Le statut peut passer à « Actif » dans l'espace client alors que le serveur présente encore
 son certificat générique `cluster129.hosting.ovh.net` : seul un test de `https://` fait foi.
 
-**Au 2026-12-08, 06:40** : toujours pas servi après une nuit. Le menu du certificat ne propose
-que « Désactiver SSL » (pas de régénération). Pistes : désactiver puis réactiver Let's Encrypt
-(accord d'Axel requis), ou ticket au support OVH.
+**Au 2026-12-08, 07:54** : toujours pas servi après une nuit. Le menu du certificat ne propose
+que « Désactiver SSL » (pas de régénération). La désactivation, demandée vers 07:41 avec
+l'accord d'Axel, est confirmée à l'écran mais pas encore exécutée à 07:51 (aucune tâche visible).
+
+**Ticket support** : CS17330806, ouvert le 2026-12-08 à 07:54 via `help.ovhcloud.com`
+(Incident > Hébergement Web > problème d'option ou de fonctionnalité). Axel a choisi de rester
+sur OVH plutôt que de revenir temporairement sur GitHub Pages.
+
+**Suite** : si les certificats disparaissent de l'onglet SSL, réactiver Let's Encrypt pour
+`lfcloud.fr` et `www.lfcloud.fr`, puis tester `https://`.
 
 **Solution connue** : attendre. N'ajouter la redirection vers HTTPS dans `.htaccess` qu'une fois le
 certificat installé, puis vérifier qu'il n'y a pas de boucle.
