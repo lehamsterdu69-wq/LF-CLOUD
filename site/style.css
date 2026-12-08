@@ -140,7 +140,6 @@ legend{margin-bottom:.6rem;padding:0}
 footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
 
 @media (max-width:760px){
-  .pill{display:none}
   .top .btn{min-height:44px;padding:.4rem 1rem;font-size:.92rem}
   .actions .btn,.form .btn{width:100%;align-self:stretch}
   /* Téléphone : la photo se lit sous les boutons, en fondu vers le bleu nuit */
@@ -243,7 +242,6 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
 .top.defile .top-in{background:rgb(255 255 255 / .68);box-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 16px 34px -18px rgb(3 27 78 / .55)}
 .pill{position:relative;gap:.25rem}
 .pill a{position:relative;z-index:1;padding:0 .8rem}
-.indic{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:99px;background:rgb(0 84 224 / .12);opacity:0;transition:opacity .2s}
 
 /* Offres : sur téléphone, un carrousel qu'on attrape et qu'on lance (§2, §5, §6, §9) */
 .points-nav{display:none}
@@ -301,3 +299,31 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
 .duo .role{font-size:.92rem}
 .duo .spec{font-size:clamp(.86rem,2vw,1rem);line-height:1.4}
 @media (max-width:760px){.duo{width:calc(100% - 1.5rem)}}
+
+/* Pages séparées : la barre montre où l’on est, et reste visible sur téléphone */
+.menu{margin-left:auto}
+.pill a{min-height:40px;border-radius:99px;transition:background-color .2s,color .2s,transform .35s cubic-bezier(.2,.9,.3,1)}
+.pill a:active{transform:scale(.96);transition-duration:.1s}
+.pill a[aria-current]{background:rgb(0 84 224 / .12);color:var(--blue);font-weight:600}
+.top .btn[aria-current]{background:var(--blue)}
+@media (max-width:760px){
+  html{scroll-padding-top:8rem}
+  .top-in{flex-wrap:wrap;gap:.25rem .75rem;padding:.45rem .5rem .35rem;border-radius:26px}
+  .brand{padding-left:.5rem}
+  .top .btn{margin-left:auto}
+  .menu{order:3;width:100%;margin:0;border-top:1px solid rgb(3 27 78 / .09);padding-top:.3rem}
+  .pill{width:100%;justify-content:space-between}
+  .pill a{padding:0 .9rem}
+}
+.contact{padding-block:clamp(2rem,5vw,4rem)}
+.contact h1{font-size:clamp(2rem,5vw,3rem)}
+.contact .lead{margin-top:.8rem}
+#ecrire.contact .form{margin-top:1.5rem}
+.duo .tags{gap:.3rem}
+.duo .tags li{font-size:.82rem;padding:.18rem .6rem}
+.duo .btn{margin-top:auto;min-height:44px;padding:.4rem .7rem;font-size:.92rem}
+.duo .tags+.btn{margin-top:auto}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .top-in{view-transition-name:barre}
+}

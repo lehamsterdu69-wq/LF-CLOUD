@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#031b4e">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=11">
+<link rel="stylesheet" href="/style.css?v=12">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://lfcloud.fr/"},{"@type":"ListItem","position":2,"name":"À propos","item":"https://lfcloud.fr/a-propos/"}]}]}</script>
-<script src="/main.js?v=6" defer></script>
+<script src="/main.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -27,10 +27,8 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/"><img src="/assets/logo.webp" width="240" height="197" alt=""><span>LF&nbsp;Cloud</span></a>
-    <nav aria-label="Navigation principale">
-      <div class="pill"><a href="/#services">Services</a><a href="/#methode">Méthode</a><a href="/faq/">FAQ</a></div>
-      <a class="btn btn-dark" href="/#ecrire">Nous contacter</a>
-    </nav>
+    <nav class="menu" aria-label="Navigation principale"><div class="pill"><a href="/services/">Services</a><a href="/methode/">Méthode</a><a href="/a-propos/" aria-current="page">L’équipe</a><a href="/faq/">FAQ</a></div></nav>
+    <a class="btn btn-dark" href="/contact/">Nous contacter</a>
   </div>
 </header>
 
@@ -45,18 +43,30 @@
 </section>
 
 <section class="panel white" aria-label="Les deux associés">
-  <div class="wrap duo"><article class="person"><div class="portrait"><img src="/assets/eloi.webp" width="720" height="720" alt="Portrait dessiné de Éloi Forgeot d’Arc"></div><h2>Éloi Forgeot d’Arc</h2><p class="role">Co-PDG</p><p class="spec">Direction technique et produit</p></article><article class="person"><div class="portrait"><img src="/assets/axel.webp" width="720" height="720" alt="Portrait dessiné de Axel Legroux"></div><h2>Axel Legroux</h2><p class="role">Co-PDG</p><p class="spec">Direction générale et administrative</p></article></div>
+  <div class="wrap duo"><article class="person"><div class="portrait"><img src="/assets/eloi.webp" width="720" height="720" alt="Portrait dessiné de Éloi Forgeot d’Arc"></div><h2>Éloi Forgeot d’Arc</h2><p class="role">Co-PDG</p><p class="spec">Direction technique et produit</p><ul class="tags"><li>Expert IA</li><li>Technique</li><li>Hardware</li><li>Produit</li></ul><a class="btn btn-dark" href="/contact/?pour=eloi">Écrire à Éloi</a></article><article class="person"><div class="portrait"><img src="/assets/axel.webp" width="720" height="720" alt="Portrait dessiné de Axel Legroux"></div><h2>Axel Legroux</h2><p class="role">Co-PDG</p><p class="spec">Direction générale et administrative</p><ul class="tags"><li>Gestion</li><li>Communication</li><li>Administratif</li><li>Produit</li></ul><a class="btn btn-dark" href="/contact/?pour=axel">Écrire à Axel</a></article></div>
+</section>
+<section class="panel tint" aria-labelledby="t-qui">
+  <div class="wrap" data-reveal>
+    <p class="kicker">Qui sommes-nous&nbsp;?</p>
+    <h2 id="t-qui">De l’idée à l’installation, avec les mêmes personnes</h2>
+    <p class="lead">Basés à Lyon, nous aidons les TPE, PME, cabinets et commerces à utiliser l’IA&nbsp;: conseil, assistants, IA en local, sites internet et formation.</p>
+    <ul class="figures">
+      <li><b>3</b><span>offres,<br>toutes sur mesure</span></li>
+      <li><b>2</b><span>associés,<br>vos interlocuteurs directs</span></li>
+      <li><b>4</b><span>étapes,<br>rien sans votre accord</span></li>
+    </ul>
+  </div>
 </section>
 <section class="panel dark appel" aria-labelledby="t-appel">
   <div class="wrap article"><h2 id="t-appel">Parlons de votre entreprise</h2>
   <p>Décrivez-nous votre activité en quelques lignes, nous vous répondons.</p>
-  <a class="btn btn-light" href="/#ecrire">Nous écrire <span aria-hidden="true">→</span></a></div>
+  <a class="btn btn-light" href="/contact/">Nous écrire <span aria-hidden="true">→</span></a></div>
 </section>
 </main>
 
 <footer class="panel dark">
   <div class="wrap">
-    <nav class="foot" aria-label="Plan du site"><div><p class="foot-titre">Services</p><ul><li><a href="/assistant-ia-entreprise/">IA sur mesure</a></li><li><a href="/creation-site-internet-lyon/">Site internet</a></li><li><a href="/audit-ia-lyon/">Conseil IA</a></li><li><a href="/ia-locale-entreprise/">IA en local</a></li><li><a href="/formation-ia-entreprise-lyon/">Formation IA</a></li><li><a href="/ai-act-formation-ia-entreprise/">AI Act et formation</a></li></ul></div><div><p class="foot-titre">Pour qui</p><ul><li><a href="/automatisation-ia-pme/">TPE et PME</a></li><li><a href="/ia-cabinets-avocats-experts-comptables/">Cabinets</a></li><li><a href="/ia-artisans-commercants/">Artisans et commerçants</a></li></ul></div><div><p class="foot-titre">LF Cloud</p><ul><li><a href="/">Accueil</a></li><li><a href="/a-propos/">À propos de nous</a></li><li><a href="/faq/">Questions fréquentes</a></li><li><a href="/#ecrire">Contact</a></li><li><a href="/mentions-legales/">Mentions légales</a></li></ul></div></nav>
+    <nav class="foot" aria-label="Plan du site"><div><p class="foot-titre">Services</p><ul><li><a href="/assistant-ia-entreprise/">IA sur mesure</a></li><li><a href="/creation-site-internet-lyon/">Site internet</a></li><li><a href="/audit-ia-lyon/">Conseil IA</a></li><li><a href="/ia-locale-entreprise/">IA en local</a></li><li><a href="/formation-ia-entreprise-lyon/">Formation IA</a></li><li><a href="/ai-act-formation-ia-entreprise/">AI Act et formation</a></li></ul></div><div><p class="foot-titre">Pour qui</p><ul><li><a href="/automatisation-ia-pme/">TPE et PME</a></li><li><a href="/ia-cabinets-avocats-experts-comptables/">Cabinets</a></li><li><a href="/ia-artisans-commercants/">Artisans et commerçants</a></li></ul></div><div><p class="foot-titre">LF Cloud</p><ul><li><a href="/">Accueil</a></li><li><a href="/services/">Nos services</a></li><li><a href="/methode/">Notre méthode</a></li><li><a href="/a-propos/">À propos de nous</a></li><li><a href="/faq/">Questions fréquentes</a></li><li><a href="/contact/">Contact</a></li><li><a href="/mentions-legales/">Mentions légales</a></li></ul></div></nav>
     <p>LF Cloud, prestataire IA à Lyon. Entreprise en cours de création.</p>
     <p>LF&nbsp;Cloud n’est affiliée ni à Anthropic, éditeur de Claude, ni aux éditeurs des autres outils cités.</p>
   </div>

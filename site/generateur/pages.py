@@ -1,4 +1,4 @@
-# Génère les pages secondaires, sitemap.xml et le pied de page commun de lfcloud.fr.
+# Génère les pages, sitemap.xml, et la barre, le contenu et le pied de page de l’accueil de lfcloud.fr.
 # Usage depuis la racine du dépôt : python3 site/generateur/pages.py
 import html
 import json
@@ -10,9 +10,13 @@ from contenu import METIERS, PAGES, SERVICES
 SITE = Path(__file__).resolve().parent.parent
 BASE = "https://lfcloud.fr"
 DATE = "2026-12-08"  # à avancer quand le contenu change (sert au sitemap)
-CSS = "/style.css?v=11"
-JS = "/main.js?v=6"
+CSS = "/style.css?v=12"
+JS = "/main.js?v=7"
 PAR_SLUG = {p["slug"]: p for p in PAGES}
+BLOCS = Path(__file__).resolve().parent / "blocs"  # grands blocs partagés entre l’accueil et les pages
+MENU = [("services", "Services"), ("methode", "Méthode"), ("a-propos", "L’équipe"), ("faq", "FAQ")]
+SOUS_SERVICES = {s for s, _ in SERVICES + METIERS}
+ACCUEIL = ["hero", "offres", "pourquoi", "equipe"]
 
 
 def e(texte):
@@ -23,6 +27,35 @@ def json_ld(donnees):
     return '<script type="application/ld+json">' + json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
 
+def bloc(nom):
+    return (BLOCS / f"{nom}.html").read_text(encoding="utf-8")
+
+
+def barre(slug=""):
+    def courant(cible):
+        if slug == cible:
+            return ' aria-current="page"'
+        return ' aria-current="true"' if cible == "services" and slug in SOUS_SERVICES else ""
+
+    liens = "".join(f'<a href="/{s}/"{courant(s)}>{e(t)}</a>' for s, t in MENU)
+    return f"""<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><img src="/assets/logo.webp" width="240" height="197" alt=""><span>LF&nbsp;Cloud</span></a>
+    <nav class="menu" aria-label="Navigation principale"><div class="pill">{liens}</div></nav>
+    <a class="btn btn-dark" href="/contact/"{courant("contact")}>Nous contacter</a>
+  </div>
+</header>"""
+
+
+def appel_contact(revele=""):
+    return f"""<section class="panel dark appel" aria-labelledby="t-appel">
+  <div class="wrap article"{revele}><h2 id="t-appel">Parlons de votre entreprise</h2>
+  <p>Décrivez-nous votre activité en quelques lignes, nous vous répondons.</p>
+  <a class="btn btn-light" href="/contact/">Nous écrire <span aria-hidden="true">→</span></a></div>
+</section>
+"""
+
+
 def pied():
     def liste(titre, liens):
         items = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in liens)
@@ -31,7 +64,7 @@ def pied():
     colonnes = (
         liste("Services", [(f"/{s}/", t) for s, t in SERVICES])
         + liste("Pour qui", [(f"/{s}/", t) for s, t in METIERS])
-        + liste("LF Cloud", [("/", "Accueil"), ("/a-propos/", "À propos de nous"), ("/faq/", "Questions fréquentes"), ("/#ecrire", "Contact"), ("/mentions-legales/", "Mentions légales")])
+        + liste("LF Cloud", [("/", "Accueil"), ("/services/", "Nos services"), ("/methode/", "Notre méthode"), ("/a-propos/", "À propos de nous"), ("/faq/", "Questions fréquentes"), ("/contact/", "Contact"), ("/mentions-legales/", "Mentions légales")])
     )
     return f"""<footer class="panel dark">
   <div class="wrap">
@@ -85,28 +118,36 @@ def rendre(page):
   <div class="wrap article"><h2 id="t-voir">À lire aussi</h2><ul class="needs voir">{cartes}</ul></div>
 </section>
 """
-    appel = ""
-    if page["slug"] != "mentions-legales":
-        appel = """<section class="panel dark appel" aria-labelledby="t-appel">
-  <div class="wrap article"><h2 id="t-appel">Parlons de votre entreprise</h2>
-  <p>Décrivez-nous votre activité en quelques lignes, nous vous répondons.</p>
-  <a class="btn btn-light" href="/#ecrire">Nous écrire <span aria-hidden="true">→</span></a></div>
-</section>
-"""
+    appel = "" if page["slug"] in ("mentions-legales", "contact") else appel_contact()
     principal = f"""<section class="panel white">
   <div class="wrap article prose">
 {chr(10).join(corps)}
   </div>
 </section>
 """
+    if not page["sections"] and not page["faq"]:
+        principal = ""
     if page.get("equipe"):
         tuiles = "".join(
             f'<article class="person"><div class="portrait"><img src="/assets/{image}.webp" width="720" height="720" alt="Portrait dessiné de {e(nom)}"></div>'
-            f'<h2>{e(nom)}</h2><p class="role">Co-PDG</p><p class="spec">{e(domaine)}</p></article>'
-            for image, nom, domaine in page["equipe"])
+            f'<h2>{e(nom)}</h2><p class="role">Co-PDG</p><p class="spec">{e(domaine)}</p>'
+            + '<ul class="tags">' + "".join(f"<li>{e(t)}</li>" for t in tags) + "</ul>"
+            + f'<a class="btn btn-dark" href="/contact/?pour={image}">Écrire à {e(nom.split()[0])}</a></article>'
+            for image, nom, domaine, tags in page["equipe"])
         principal = f"""<section class="panel white" aria-label="Les deux associés">
   <div class="wrap duo">{tuiles}</div>
 </section>
+""" + principal
+    principal = "".join(bloc(n) for n in page.get("avant", [])) + principal + "".join(bloc(n) for n in page.get("apres", []))
+    entete = "" if page.get("sans_entete") else f"""<section class="panel dark entete">
+  <div class="wrap article">
+    <p class="fil"><a href="/">Accueil</a> <span aria-hidden="true">/</span> {e(page['court'])}</p>
+    <p class="kicker">{e(page['kicker'])}</p>
+    <h1>{e(page['h1'])}</h1>
+    <p class="lead">{e(page['intro'])}</p>
+  </div>
+</section>
+
 """
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -134,27 +175,10 @@ def rendre(page):
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="/"><img src="/assets/logo.webp" width="240" height="197" alt=""><span>LF&nbsp;Cloud</span></a>
-    <nav aria-label="Navigation principale">
-      <div class="pill"><a href="/#services">Services</a><a href="/#methode">Méthode</a><a href="/faq/">FAQ</a></div>
-      <a class="btn btn-dark" href="/#ecrire">Nous contacter</a>
-    </nav>
-  </div>
-</header>
+{barre(page["slug"])}
 
 <main id="contenu">
-<section class="panel dark entete">
-  <div class="wrap article">
-    <p class="fil"><a href="/">Accueil</a> <span aria-hidden="true">/</span> {e(page['court'])}</p>
-    <p class="kicker">{e(page['kicker'])}</p>
-    <h1>{e(page['h1'])}</h1>
-    <p class="lead">{e(page['intro'])}</p>
-  </div>
-</section>
-
-{principal}{voir}{appel}</main>
+{entete}{principal}{voir}{appel}</main>
 
 {pied()}
 </body>
@@ -178,6 +202,11 @@ def main():
     texte = accueil.read_text(encoding="utf-8")
     texte, n = re.subn(r"<footer class=\"panel dark\">.*?</footer>", lambda _: pied(), texte, flags=re.S)
     assert n == 1, "pied de page de l’accueil introuvable"
+    texte, n = re.subn(r"<header class=\"top\">.*?</header>", lambda _: barre(), texte, flags=re.S)
+    assert n == 1, "barre de l’accueil introuvable"
+    corps = "\n".join(bloc(n) for n in ACCUEIL) + "\n" + appel_contact(" data-reveal")
+    texte, n = re.subn(r"<main id=\"contenu\">.*?</main>", lambda _: f'<main id="contenu">\n\n{corps}\n</main>', texte, flags=re.S)
+    assert n == 1, "contenu de l’accueil introuvable"
     accueil.write_text(texte, encoding="utf-8")
     print(len(PAGES), "pages,", len(urls), "adresses dans le sitemap")
 

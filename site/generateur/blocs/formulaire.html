@@ -1,0 +1,26 @@
+<section class="panel tint contact" id="ecrire" aria-labelledby="t-ecrire">
+  <div class="wrap narrow">
+    <p class="kicker">Contact</p>
+    <h1 id="t-ecrire">Écrivez-nous</h1>
+    <p class="lead">Décrivez-nous votre activité en quelques lignes, nous vous répondons.</p>
+    <form class="form" id="formulaire" action="/contact.php" method="post">
+      <fieldset>
+        <legend>Votre message est pour</legend>
+        <label class="check"><input type="checkbox" name="pour[]" value="axel" checked> Axel</label>
+        <label class="check"><input type="checkbox" name="pour[]" value="eloi" checked> Éloi</label>
+      </fieldset>
+      <div class="two">
+        <label>Votre nom<input name="nom" autocomplete="name" required maxlength="100"></label>
+        <label>Entreprise (facultatif)<input name="entreprise" autocomplete="organization" maxlength="100"></label>
+        <label>Votre e-mail<input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+        <label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel" maxlength="30"></label>
+      </div>
+      <label>Votre message<textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+      <label class="trap" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+      <p class="small">Ces informations servent uniquement à vous répondre.</p>
+      <button class="btn btn-main" type="submit">Envoyer</button>
+      <p id="retour" role="status"></p>
+    </form>
+    <p class="direct">Ou directement : <a class="link adresse" href="mailto:axel.legroux@lfcloud.fr" title="Cliquer pour copier">axel.legroux@lfcloud.fr</a> ou <a class="link adresse" href="mailto:eloi.forgeotdarc@lfcloud.fr" title="Cliquer pour copier">eloi.forgeotdarc@lfcloud.fr</a> <span id="copie-etat" role="status"></span></p>
+  </div>
+</section>

@@ -44,7 +44,6 @@
 
   /* Apparition bloc par bloc : le bloc entier, fond compris, monte et grandit sur un ressort */
   if (!calme && 'IntersectionObserver' in window) {
-    var arrivee = location.hash && document.getElementById(location.hash.slice(1));
     var vu = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) { vu.unobserve(e.target); e.target.apparaitre(); }
@@ -53,7 +52,6 @@
     }, { rootMargin: '0px 0px -10% 0px' });
     $$('[data-reveal]').forEach(function (interieur) {
       var el = interieur.closest('.panel');
-      if (el === arrivee) { return; }
       var r = ressort(0, function (p) {
         el.style.opacity = p >= 1 ? '' : Math.max(0, p * 1.5);
         el.style.transform = p === 1 ? '' : 'translateY(' + (1 - p) * 130 + 'px) scale(' + (0.9 + 0.1 * p) + ')';
@@ -66,39 +64,9 @@
     });
   }
 
-  /* Lien vers une section : elle doit être à sa place avant le saut */
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="#"]');
-    if (!a || !a.hash || a.pathname !== location.pathname) { return; }
-    var but = document.getElementById(a.hash.slice(1));
-    if (but && but.montrer) { but.montrer(); }
-  }, true);
-
-  /* Barre : matière plus épaisse quand le contenu passe dessous, repère de section */
-  var barre = $('.top'), pilule = $('.pill'), liens = $$('.pill a[href^="#"]'), indic = document.createElement('span');
-  indic.className = 'indic'; indic.setAttribute('aria-hidden', 'true'); pilule.appendChild(indic);
-  var ix = ressort(0, function (x) { indic.style.transform = 'translateX(' + x + 'px)'; }, 0.5);
-  var iw = ressort(0, function (w) { indic.style.width = w + 'px'; }, 0.5);
-  var actif = null, prevu = false;
-  function suivre() {
-    prevu = false;
-    barre.classList.toggle('defile', window.scrollY > 8);
-    var trouve = null;
-    liens.forEach(function (a) {
-      var s = $(a.getAttribute('href')); if (!s) { return; }
-      var r = s.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.45 && r.bottom > window.innerHeight * 0.45) { trouve = a; }
-    });
-    if (trouve === actif) { return; }
-    liens.forEach(function (a) { a.removeAttribute('aria-current'); });
-    if (trouve) {
-      trouve.setAttribute('aria-current', 'true');
-      if (!actif) { ix.poser(trouve.offsetLeft); iw.poser(trouve.offsetWidth); }
-      else { ix.vers(trouve.offsetLeft); iw.vers(trouve.offsetWidth); }
-    }
-    indic.style.opacity = trouve ? 1 : 0;
-    actif = trouve;
-  }
+  /* Barre : matière plus épaisse quand le contenu passe dessous */
+  var barre = $('.top'), prevu = false;
+  function suivre() { prevu = false; barre.classList.toggle('defile', window.scrollY > 8); }
   window.addEventListener('scroll', function () { if (!prevu) { prevu = true; requestAnimationFrame(suivre); } }, { passive: true });
   suivre();
 
@@ -164,15 +132,12 @@
 
   var form = $('#formulaire');
 
-  /* « Écrire à … » coche la bonne personne */
-  var cases = form ? $$('input[name="pour[]"]', form) : [];
-  function cocher(qui) { cases.forEach(function (c) { c.checked = qui === 'tous' || c.value === qui; }); }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-to]');
-    if (!a) { return; }
-    cocher(a.dataset.to);
-  });
   if (!form) { return; } // pages sans formulaire
+
+  /* « Écrire à … » (/contact/?pour=eloi) coche la bonne personne */
+  var cases = $$('input[name="pour[]"]', form);
+  var pour = (location.search.match(/[?&]pour=(axel|eloi)/) || [])[1];
+  if (pour) { cases.forEach(function (c) { c.checked = c.value === pour; }); }
 
   var retour = $('#retour'), envoyer = $('button[type="submit"]', form);
   var messages = { nom: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail valide.', message: 'Écrivez votre message.' };
