@@ -48,6 +48,16 @@ configuré. Réglages par défaut vérifiés : annuaire sur « Non », hors-forf
   à la réception.
 - Refuser la publication dans les annuaires depuis l'espace client.
 
+## Aucun hors-forfait (demandé le 2026-12-08)
+
+- Filtrage des appels sortants en **liste blanche** : préfixes +331 à +335, +339 et répondeur.
+  Les mobiles, l'international et les numéros spéciaux ne peuvent plus être appelés depuis la
+  ligne ; la réception n'est pas filtrée. Urgences : passer par un téléphone normal (non testé).
+- Pour annuler : ligne → Gestion des appels → Filtrage d'appels → appel sortant → « Aucune liste
+  active ».
+- Si les mobiles deviennent nécessaires : l'offre de la ligne propose des options (1 h, 3 h,
+  illimité) ; prix à confirmer à l'écran.
+
 ## Liens
 
 Notes liées : [[hebergement-ovh]], [[taches-lancement]], [[lfcloud-vue-ensemble]].
