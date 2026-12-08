@@ -70,6 +70,14 @@ notifications autorisés pour Softcall, test sans Wi-Fi, puis compte supprimé e
   (alias 1 € HT + 2 lignes Découverte).
 - Avis donné : pas utile à deux tant que la double sonnerie suffit.
 
+## Si Softcall est abandonné (piste du 2026-12-08, non décidée)
+
+- L'app Téléphone d'Apple ne gère pas les comptes SIP : il faut une application.
+- Candidate : Groundwire (environ 10 € une fois par iPhone), sonne application fermée mais garde
+  les identifiants SIP sur les serveurs de l'éditeur (Acrobits).
+- Hors Softcall, une ligne ne s'enregistre que sur un appareil : revenir aux deux lignes + alias.
+- Le mot de passe SIP est choisi et saisi par un associé, jamais par un agent ni dans le dépôt.
+
 ## Liens
 
 Notes liées : [[hebergement-ovh]], [[taches-lancement]], [[lfcloud-vue-ensemble]].
