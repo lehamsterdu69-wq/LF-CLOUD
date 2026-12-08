@@ -4,7 +4,7 @@ type: note
 status: active
 tags: [equipe, roles]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 summary: "Axel porte le commercial et le business, Éloi la technique."
 related: [lfcloud-vue-ensemble]
 author: claude
@@ -18,6 +18,14 @@ author: claude
 | --- | --- |
 | **Axel Legroux** | commercial, business, prestation IA, organisation cloud et quotas |
 | **Éloi Forgeot d'Arc** | technique, LLM locaux, GitHub, sites internet codés à la main |
+
+## Intitulés affichés sur le site (demande d'Axel, 2026-12-08)
+
+- Éloi : « Direction technique et produit » ; Expert IA, Technique, Hardware, Produit.
+- Axel : « Direction générale et administrative » ; Gestion, Communication, Administratif,
+  Produit.
+
+Les fiches sont dans cet ordre : Éloi à gauche, Axel à droite ([[site-vitrine]]).
 
 ## Disponibilité
 

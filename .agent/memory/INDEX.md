@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 25 notes · 92 mentions · 65 référence(s) liée(s) · 97 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 25 notes · 94 mentions · 65 référence(s) liée(s) · 99 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -44,7 +44,7 @@ _Une note par fonctionnalité : comportement attendu, règles, cas limites._
 | [[email-et-formulaire]] | E-mail professionnel et formulaire de contact | Feature | Active | 2026-12-07 | 5 |
 | [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-08 | 7 |
 | [[referencement-seo]] | Référencement Google (SEO) | Feature | Active | 2026-12-08 | 7 |
-| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-08 | 9 |
+| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-08 | 10 |
 
 ## 03_Project_Mgmt — Project Mgmt (7)
 
@@ -55,7 +55,7 @@ _Périmètre, jalons, décisions d'organisation, priorités._
 | [[cadre-juridique]] | Cadre juridique | Note | Brouillon | 2026-12-07 | 5 |
 | [[clients-cibles]] | Clients cibles | Note | Brouillon | 2026-12-07 | 4 |
 | [[memory-lifecycle]] | Cycle de vie et triage de la mémoire | Tâche | Active | 2026-12-05 | 2 |
-| [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-07 | 3 |
+| [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-08 | 4 |
 | [[journal-2026-12-07]] | Journal du 2026-12-07 : lancement de lfcloud.fr | Note | Active | 2026-12-08 | 7 |
 | [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 15 |
 | [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-08 | 7 |
@@ -86,7 +86,7 @@ _Aucune note pour le moment._
 
 - [[lfcloud-vue-ensemble]] — 15 connexion(s) · Point d'entrée : ce que fait LF Cloud, où trouver chaque sujet et l'état actuel.
 - [[hebergement-ovh]] — 10 connexion(s) · Le site est servi par l'hébergement OVH gratuit ; un push sur site/ dans le dépôt privé l'envoie en SFTP.
-- [[site-vitrine]] — 9 connexion(s) · Structure du site en ligne sur lfcloud.fr, identité visuelle et préférences de design d'Axel.
+- [[site-vitrine]] — 10 connexion(s) · Structure du site en ligne sur lfcloud.fr, identité visuelle et préférences de design d'Axel.
 - [[memory-system-overview]] — 7 connexion(s) · Une mémoire unique, versionnée dans Git, que tous les agents IA lisent et alimentent.
 - [[zone-dns-lfcloud]] — 7 connexion(s) · Enregistrements en place chez OVH, ce qui a changé le 2026-12-07 et ce qu'il ne faut pas toucher.
 

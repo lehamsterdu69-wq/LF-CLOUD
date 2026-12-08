@@ -18,7 +18,7 @@ Site statique en français, sans framework, dans `site/` :
 
 - accueil `index.html` : bandeau avec une photo de Lyon (et deux autres plus bas), 3 offres avec photo et tarifs, méthode en
   4 étapes, besoins et métiers, fiches des deux associés, formulaire ;
-- 11 pages (services, métiers, AI Act, FAQ, mentions légales) générées par
+- 12 pages (services, métiers, AI Act, FAQ, à propos, mentions légales) générées par
   `python3 site/generateur/pages.py` à partir de `site/generateur/contenu.py`
   ([[referencement-seo]]). **Modifier `contenu.py`, pas le HTML généré** ;
 - `404.html` (retour à l'accueil après 6 s), `contact.php`, `.htaccess`, `robots.txt`,
@@ -82,9 +82,8 @@ mentions légales. Écartée : une grande photo seule « Basés à Lyon » avant
 2. site internet sur mesure : création ou refonte et maintenance ;
 3. conseil et formation IA, sans mise en place.
 
-Pas d'icônes ni de dessins « IA » sur les tuiles : des **photos**. Photos Unsplash (licence
-Unsplash, usage commercial sans attribution), auto-hébergées dans `site/assets/offre-*.webp` ;
-identifiants : `1753998941587-5befe71f4572`, `1651094856217-6f30970b1521`,
+Pas d'icônes ni de dessins « IA » sur les tuiles : des **photos** (licence Unsplash), dans
+`site/assets/offre-*.webp` ; identifiants : `1753998941587-5befe71f4572`, `1651094856217-6f30970b1521`,
 `1527689368864-3a821dbccc34`. Choisir des photos sans visage reconnaissable, pour qu'on ne les
 prenne pas pour l'équipe.
 
@@ -92,9 +91,16 @@ Un clic n'importe où sur une tuile ouvre la page détaillée du service (demand
 `/assistant-ia-entreprise/`, `/creation-site-internet-lyon/`, `/audit-ia-lyon/`. Le bouton
 « Voir le détail » est étendu à toute la carte : ne pas ajouter d'autre lien dans la tuile.
 
+## Fiches associés et page « À propos » (2026-12-08)
+
+- Fiches de l'accueil : elles se soulèvent au survol et un clic ouvre `/a-propos/` (bouton et
+  e-mail gardent leur action) ; un lien « À propos de nous » sous les fiches pour le téléphone.
+- `/a-propos/` : texte de présentation fourni par Axel et les deux portraits en tuiles côte à
+  côte, même sur téléphone. Se modifie dans `contenu.py` (clé `equipe`).
+
 ## Contenu à garder juste
 
-- Titre « Co-PDG » affiché sur les fiches : non officiel ([[cadre-juridique]]).
+- « Co-PDG » sur les fiches : non officiel ([[cadre-juridique]]).
 - Pied de page : entreprise en cours de création, aucune affiliation avec Anthropic.
 - Prix toujours présentés comme indicatifs, sans devis en ligne ([[offre-et-tarifs]]).
 - **Aucun numéro de téléphone** sur le site : retirés à la demande d'Axel le 2026-12-08. Le
@@ -102,19 +108,15 @@ Un clic n'importe où sur une tuile ouvre la page détaillée du service (demand
 
 ## Photo du bandeau (choisie par Axel le 2026-12-08)
 
-Quais de Saône, église Saint-Georges et Fourvière, par Meg von Haartman (licence Unsplash,
-`unsplash.com/fr/photos/h-aFVa7lWMM`), créditée dans les mentions légales. Fichiers
-`site/assets/lyon-fourviere-{1280,2000}.webp`. Voile bleu nuit en CSS (`.hero-bg::after`) ;
-sous 760 px, la photo passe sous les boutons, en fondu.
-
-Elle remplace le fond AeroShards (`site/aero/`, `site/aero.js` : gardés, plus chargés).
+Saint-Georges et Fourvière vus de la Saône, Meg von Haartman (Unsplash `h-aFVa7lWMM`),
+`site/assets/lyon-fourviere-{1280,2000}.webp`. Voile bleu nuit en CSS (`.hero-bg::after`) ; sous
+760 px, la photo passe sous les boutons. Ancien fond `site/aero*` : gardé, plus chargé.
 
 ## Cartes de visite (reporté)
 
-Une par associé : portrait, nom, numéros. Un brouillon existe en maquette dans le compte
-Claude d'Axel (Design `928280cb-48be-49b3-9cda-b2f260d830b6`).
+Une par associé ; brouillon dans le compte Claude d'Axel (Design `928280cb-48be-49b3-9cda-b2f260d830b6`).
 
 ## Liens
 
 Prix : [[offre-et-tarifs]]. Mise en ligne : [[hebergement-ovh]]. Formulaire :
-[[email-et-formulaire]].
+[[email-et-formulaire]]. Intitulés des associés : [[equipe-et-roles]].
