@@ -107,8 +107,7 @@ Quais de Saône, église Saint-Georges et Fourvière, par Meg von Haartman (lice
 `site/assets/lyon-fourviere-{1280,2000}.webp`. Voile bleu nuit en CSS (`.hero-bg::after`) ;
 sous 760 px, la photo passe sous les boutons, en fondu.
 
-Elle remplace le fond animé AeroShards : `site/aero/` et `site/aero.js` restent dans le dépôt
-mais ne sont plus chargés. Autre photo proposée, non utilisée : `RpjOXvgB8TM` (matin à Fourvière).
+Elle remplace le fond AeroShards (`site/aero/`, `site/aero.js` : gardés, plus chargés).
 
 ## Cartes de visite (reporté)
 
