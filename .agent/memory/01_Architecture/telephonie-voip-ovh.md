@@ -26,8 +26,8 @@ unique. Un iPhone sur deux est
 configuré. Réglages par défaut vérifiés : annuaire sur « Non », hors-forfait plafonné à
 10 € HT (seule valeur proposée). **Testé le 2026-12-08** : le premier iPhone reçoit les appels même
 application complètement fermée. Reste : le second iPhone, la double sonnerie, la messagerie.
-**Problème le même soir, non résolu** : en 5G pas de sonnerie ; en Wi-Fi ça sonne mais l'appel coupe
-au décroché. L'iPhone reste enregistré côté OVH. À essayer : données cellulaires, micro et
+**Problème intermittent le même soir** : en 5G pas de sonnerie ; en Wi-Fi ça sonne mais l'appel coupe
+au décroché. Un appel a ensuite marché, sans cause identifiée : fiabilité à confirmer. L'iPhone reste enregistré côté OVH. À essayer : données cellulaires, micro et
 notifications autorisés pour Softcall, test sans Wi-Fi, puis compte supprimé et reconfiguré.
 
 ## Alternatives envisagées
