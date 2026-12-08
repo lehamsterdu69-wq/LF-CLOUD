@@ -28,8 +28,8 @@ Déroulé précisé par Axel le 2026-12-08 après-midi (il remplace l'ancien en 
 7. **Bilan final** avec le dirigeant : tout ce qui a été fait.
 8. **Formation** des employés, seulement si demandée.
 
-Le site affiche encore l'ancienne version en 4 étapes : mise à jour proposée, **en attente de
-son accord**.
+Sur le site depuis le 2026-12-08, validé par Axel : **6 étapes** (l'analyse est fondue dans le
+bilan préalable) et la formation en option. Bloc : `site/generateur/blocs/methode.html`.
 
 L'**IA en local** est une option plus chère : matériel à acheter, main-d'œuvre et maintenance
 plus coûteuses, et moins performante qu'une grande IA comme Claude. Le dire clairement.
@@ -40,7 +40,7 @@ Le client dit par téléphone ou e-mail ce qu'il veut ; on le réalise.
 
 ## Conseil seul
 
-Mêmes bilans que la prestation IA, **sans installation et sans devis**.
+Même entretien, même observation et même bilan préalable, **sans installation et sans devis**.
 
 ## Prix indicatifs
 
@@ -64,5 +64,5 @@ le matériel s'ajoutent. Pas de prix dans les données structurées.
 Les abonnements à des outils d'IA sont à souscrire au nom des clients ou d'un adulte
 responsable, selon les conditions de chaque éditeur. Voir [[cadre-juridique]].
 
-Changer un prix = mettre à jour `site/index.html` et `site/generateur/contenu.py`
+Changer un prix = mettre à jour `site/generateur/blocs/offres.html` et `contenu.py`, puis générer
 ([[referencement-seo]]).

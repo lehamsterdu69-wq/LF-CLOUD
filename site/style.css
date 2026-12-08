@@ -156,7 +156,7 @@ footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
 @media (min-width:980px){
   .why{grid-template-columns:1.15fr 1fr;gap:4rem}
   .products{grid-template-columns:repeat(3,1fr)}
-  .steps{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
 }
 
 @media (prefers-reduced-motion:no-preference){

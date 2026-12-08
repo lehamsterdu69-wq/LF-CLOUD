@@ -19,7 +19,7 @@ Site statique en français, sans framework, dans `site/`. **Une page par entrée
 
 - accueil : **chaque bandeau introduit sa page** par un bouton (offres courtes sans listes →
   services, « Pourquoi » → méthode, fiches → à propos, appel → contact et FAQ) ;
-- `/services/` (offres, besoins, métiers), `/methode/` (4 étapes), `/a-propos/` (menu
+- `/services/` (offres, besoins, métiers), `/methode/` (6 étapes), `/a-propos/` (menu
   « L'équipe »), `/faq/`, `/contact/` (formulaire) ; puis services détaillés, métiers, mentions ;
 - tout est généré par `python3 site/generateur/pages.py` à partir de `contenu.py` et des grands
   blocs `generateur/blocs/*.html` (partagés entre accueil et pages). **Ne pas modifier le HTML

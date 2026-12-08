@@ -28,7 +28,7 @@ PAGES = [
 "service": {"nom": "Conseil et audit en intelligence artificielle"},
 "prix": ("Tarif", "Nous consulter", "selon la taille de l’entreprise"),
 "sections": [
-("Comment ça se passe", """<p>Deux façons de nous montrer votre travail :</p>
+("Comment ça se passe", """<p>Après un premier entretien, vous nous montrez votre travail de deux façons :</p>
 <ul>
 <li><strong>À distance :</strong> vos équipes nous transmettent des comptes rendus en vidéo ou des textes détaillés sur ce que fait chaque service ou chaque employé.</li>
 <li><strong>Sur place :</strong> nous venons quelques heures, nous regardons ce que chacun fait et nous prenons des notes.</li>
@@ -61,18 +61,20 @@ PAGES = [
 "service": {"nom": "IA sur mesure pour entreprise : bilan et installation"},
 "prix": ("Environ", "400\u00a0€", "bilan, devis et installation, selon la taille de l’entreprise (indicatif)"),
 "sections": [
-("1. Le bilan préalable", """<p>Nous étudions vos activités et estimons ce que l’IA peut apporter à votre entreprise. Deux façons de nous montrer votre travail :</p>
+("1. L’entretien et l’observation", """<p>Après un premier entretien, vous nous montrez votre travail de deux façons :</p>
 <ul>
 <li><strong>À distance :</strong> vos équipes nous transmettent des comptes rendus en vidéo ou des textes détaillés sur ce que fait chaque service ou chaque employé.</li>
 <li><strong>Sur place :</strong> nous venons quelques heures, nous regardons ce que chacun fait et nous prenons des notes.</li>
 </ul>"""),
-("2. Le bilan final et le devis", """<p>Nous vous présentons ce que nous proposons de remplacer, par quoi, et ce que votre entreprise y gagnerait. C’est ce bilan qui conduit au devis.</p>"""),
-("3. L’installation", """<p>Après votre accord, nous installons ce qui convient à votre entreprise. Par exemple :</p>
+("2. Le bilan préalable", """<p>Après analyse, nous vous présentons ce que vous pourriez améliorer : ce que l’IA peut prendre en charge, et ce que votre entreprise y gagnerait.</p>"""),
+("3. Le devis", """<p>Chaque amélioration proposée est reprise avec son prix. Vous décidez ensuite.</p>"""),
+("4. L’installation", """<p>Après votre accord, nous installons ce qui convient à votre entreprise. Par exemple :</p>
 <ul>
 <li>des comptes Claude pour la comptabilité ;</li>
 <li>une IA en local pour la gestion de vos clients.</li>
 </ul>
-<p>Tout dépend de vous. Nous présentons ensuite les outils à vos équipes et nous pouvons assurer la maintenance du système.</p>"""),
+<p>Tout dépend de vous. Nous pouvons aussi assurer la maintenance du système.</p>"""),
+("5. Le bilan final", """<p>Avec le dirigeant, nous passons en revue tout ce qui a été fait. La formation de vos employés vient ensuite, si vous la demandez.</p>"""),
 ("L’IA en local, en option", """<p>C’est possible, mais plus cher : il faut acheter du matériel, l’installation demande plus de main-d’œuvre et la maintenance coûte davantage. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Elle se justifie surtout quand vos données doivent rester chez vous. <a href="/ia-locale-entreprise/">En savoir plus sur l’IA en local</a>.</p>"""),
 ("Les prix", """<p>Les prix sont donnés à titre indicatif et peuvent beaucoup varier d’une entreprise à l’autre. Il n’y a pas de devis en ligne : il se fait uniquement après un échange avec nous. Les abonnements aux outils d’IA, pris à votre nom, et le matériel éventuel s’ajoutent.</p>"""),
 ],
@@ -299,7 +301,7 @@ PAGES = [
 ("Où êtes-vous ?", "À Lyon. Le bilan peut se faire à distance, avec des comptes rendus en vidéo ou par écrit, ou lors d’une visite de quelques heures. Pour une adresse éloignée, écrivez-nous d’abord."),
 ("Combien coûte une prestation ?", "À titre indicatif : environ 400\u00a0€ pour le bilan, le devis et l’installation d’une IA, selon la taille de l’entreprise, et environ 100 à 200\u00a0€ pour un site internet, hors maintenance. Une IA en local coûte plus cher. Pour le conseil seul et la formation, écrivez-nous. Ces prix peuvent beaucoup varier."),
 ("Peut-on obtenir un devis en ligne ?", "Non. Le devis se fait uniquement après un échange avec nous."),
-("Installez-vous quelque chose sans mon accord ?", "Non. Nous présentons des pistes, puis une étude, et nous n’installons qu’après votre accord."),
+("Installez-vous quelque chose sans mon accord ?", "Non. Nous vous remettons un bilan préalable puis un devis, et nous n’installons qu’après votre accord."),
 ("Qui paie l’abonnement à l’outil d’IA ?", "L’abonnement est souscrit à votre nom et réglé directement à son éditeur."),
 ("Mes données restent-elles confidentielles ?", "Cela dépend de la solution. En local, vos documents restent sur vos machines. En ligne, nous vérifions les conditions de l’éditeur avant de recommander une offre."),
 ("Faut-il acheter du matériel ?", "Pas pour un service en ligne. Pour une IA en local, oui, et l’installation comme la maintenance coûtent aussi plus cher."),
@@ -343,17 +345,17 @@ PAGES = [
 "slug": "methode",
 "court": "Méthode",
 "titre": "Notre méthode pour installer l’IA en entreprise | LF Cloud",
-"description": "Bilan préalable, devis, installation après votre accord, formation : comment LF Cloud met l’IA en place dans une entreprise à Lyon.",
+"description": "Entretien, bilan préalable, devis, installation, bilan final : comment LF Cloud met l’IA en place dans une entreprise à Lyon.",
 "kicker": "Notre méthode",
 "h1": "Comment nous travaillons avec vous",
 "intro": "Nous regardons d’abord comment vous travaillez. Rien n’est installé avant votre accord.",
 "avant": ["methode"],
 "sections": [
-("Le bilan, à distance ou sur place", """<ul>
+("L’observation, à distance ou sur place", """<ul>
 <li><strong>À distance :</strong> vos équipes nous transmettent des comptes rendus en vidéo ou des textes détaillés sur ce que fait chaque service ou chaque employé.</li>
 <li><strong>Sur place :</strong> nous venons quelques heures, nous regardons ce que chacun fait et nous prenons des notes.</li>
 </ul>"""),
-("Ce que vous validez avant l’installation", """<p>Le bilan final dit ce que l’IA peut prendre en charge, ce que cela vous apporterait et combien cela coûte. Vous décidez ensuite, sans obligation d’installer.</p>
+("Ce que vous validez avant l’installation", """<p>Le bilan préalable dit ce que vous pourriez améliorer, le devis combien cela coûte. Vous décidez ensuite, sans obligation d’installer.</p>
 <p>Vous voulez seulement le bilan, sans installation ? C’est notre <a href="/audit-ia-lyon/">offre de conseil</a>.</p>"""),
 ],
 "faq": [],
