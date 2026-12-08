@@ -58,3 +58,6 @@ est validé.
 ## Bandeau d'accueil
 
 - [x] Photo de Lyon à la place des cristaux, choisie par Axel le 2026-12-08 ([[site-vitrine]]).
+- [ ] Essai « apple-design » (skill `emilkowalski/skills`) : aperçu privé chez Axel avec ressorts,
+      carrousel des offres à glisser sur téléphone, feuille de contact et barre en verre. Pas en
+      ligne : attendre son avis avant de le porter dans `site/`.
