@@ -24,8 +24,8 @@ author: claude
 
 - [x] HTTPS actif et redirection vers `https://lfcloud.fr` (2026-12-08) ; DNS mail inchangé.
 - [x] `sitemap.xml` envoyé à Google, indexation de l'accueil demandée (2026-12-08).
-- [ ] Demander l'indexation des autres pages et revérifier l'état du plan du site
-      ([[referencement-seo]]).
+- [x] Plan du site lu par Google (12 pages), indexation des 3 pages d'offres demandée.
+- [ ] Vérifier dans quelques jours que les pages sont indexées ([[referencement-seo]]).
 - [ ] Fermer le ticket OVH CS17330806 (accord d'Axel avant tout message).
 - [ ] Confirmer la réception du message de test du formulaire.
 - [ ] Nommer un directeur de la publication adulte dans les mentions légales.
