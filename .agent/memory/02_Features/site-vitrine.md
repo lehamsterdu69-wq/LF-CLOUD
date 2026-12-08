@@ -21,17 +21,15 @@ Site statique en français, sans framework, dans `site/` :
 - 12 pages (services, métiers, AI Act, FAQ, à propos, mentions légales) générées par
   `python3 site/generateur/pages.py` à partir de `site/generateur/contenu.py`
   ([[referencement-seo]]). **Modifier `contenu.py`, pas le HTML généré** ;
-- `404.html` (retour à l'accueil après 6 s), `contact.php`, `.htaccess`, `robots.txt`,
-  `sitemap.xml`.
+- `404.html` (retour après 6 s), `contact.php`, `.htaccess`, `robots.txt`, `sitemap.xml`.
 
 Quand `style.css` ou `main.js` change, augmenter le `?v=` (constantes en tête de `pages.py`
 et liens de `index.html`) : le serveur les garde un mois en cache.
 
 ## Identité
 
-- Logo : lettres « LF » bleu nuit entourées d'orbites bleues.
+- Logo : « LF » bleu nuit et orbites bleues ; sur fond sombre `assets/logo-sombre.webp`, sans cadre.
 - Couleurs : texte `#031b4e`, accent `#0054e0`, bleu du cercle `#0066f0`, fond blanc.
-- Sur fond sombre : `assets/logo-sombre.webp` (lettres blanches), sans cercle ni cadre blanc.
 - Police **de l'appareil** (pile système, depuis la version apple-design) : aucune requête
   externe, aucun cookie. Les fichiers Open Sans restent dans `assets/`, non chargés.
 - Chaque associé a un portrait dessiné, toujours sur **fond blanc** (pas de teinte bleue).
