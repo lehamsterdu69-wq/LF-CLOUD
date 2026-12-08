@@ -16,7 +16,7 @@ author: claude
 
 Site statique en français, sans framework, dans `site/` :
 
-- accueil `index.html` : bandeau avec une photo de Lyon, 3 offres avec photo et tarifs, méthode en
+- accueil `index.html` : bandeau avec une photo de Lyon (et deux autres plus bas), 3 offres avec photo et tarifs, méthode en
   4 étapes, besoins et métiers, fiches des deux associés, formulaire ;
 - 11 pages (services, métiers, AI Act, FAQ, mentions légales) générées par
   `python3 site/generateur/pages.py` à partir de `site/generateur/contenu.py`
@@ -62,12 +62,17 @@ du site. Tout est dans `main.js` et à la fin de `style.css` :
 Pièges : un lien d'ancre doit tomber juste malgré les blocs décalés (le script remet la section
 en place avant le saut) ; remettre `main` à l'échelle avant de sauter depuis le panneau.
 
-## Lyon plus bas dans la page (proposé le 2026-12-08, choix en attente)
+## Lyon plus bas dans la page (choisi par Axel et en ligne le 2026-12-08)
 
-Axel veut remettre du Lyon, le reste de la page n'étant que des aplats de couleur ; les portraits
-dessinés plaisent. Trois emplacements montrés, rien en ligne : (1) bas du bloc « Pourquoi nous
-choisir » à la place du grand logo, photo `lACDVl97BMQ` ; (2) au-dessus des deux fiches associés,
-`VC6G1P8_6vA` ; (3) grande photo « Basés à Lyon » avant la méthode, `RpjOXvgB8TM`.
+Pour casser les aplats de couleur sans toucher aux portraits dessinés :
+
+- bloc « Pourquoi nous choisir » : vue sur la Part-Dieu à la place du grand logo (`.lyon-nuit`,
+  Valentina Paurevic, `lACDVl97BMQ`) ; en bas sur téléphone, à droite sur ordinateur ;
+- au-dessus des deux fiches associés, qui mordent sur la photo : la Saône et une passerelle
+  (`.vue`, Thomas K, `VC6G1P8_6vA`).
+
+Fichiers `site/assets/lyon-{part-dieu,saone}-{1000,1800}.webp`, auteurs crédités dans les
+mentions légales. Écartée : une grande photo seule « Basés à Lyon » avant la méthode.
 
 ## Offres de l'accueil (demande d'Axel, 2026-12-08)
 
@@ -103,8 +108,7 @@ Quais de Saône, église Saint-Georges et Fourvière, par Meg von Haartman (lice
 sous 760 px, la photo passe sous les boutons, en fondu.
 
 Elle remplace le fond animé AeroShards : `site/aero/` et `site/aero.js` restent dans le dépôt
-mais ne sont plus chargés. Autres photos proposées, si Axel veut changer : `VC6G1P8_6vA`
-(Saône et passerelle), `lACDVl97BMQ` (vue vers la Part-Dieu), `RpjOXvgB8TM` (matin à Fourvière).
+mais ne sont plus chargés. Autre photo proposée, non utilisée : `RpjOXvgB8TM` (matin à Fourvière).
 
 ## Cartes de visite (reporté)
 

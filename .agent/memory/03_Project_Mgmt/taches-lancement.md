@@ -59,4 +59,4 @@ est validé.
 
 - [x] Photo de Lyon à la place des cristaux, choisie par Axel le 2026-12-08 ([[site-vitrine]]).
 - [x] Version apple-design en ligne et animations par bloc renforcées (2026-12-08).
-- [ ] Choisir où remettre des photos de Lyon plus bas dans la page (3 propositions, [[site-vitrine]]).
+- [x] Deux photos de Lyon plus bas dans la page, choisies par Axel (2026-12-08, [[site-vitrine]]).
