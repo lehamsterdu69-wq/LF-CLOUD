@@ -32,7 +32,8 @@ et liens de `index.html`) : le serveur les garde un mois en cache.
 - Logo : lettres « LF » bleu nuit entourées d'orbites bleues.
 - Couleurs : texte `#031b4e`, accent `#0054e0`, bleu du cercle `#0066f0`, fond blanc.
 - Sur fond sombre : `assets/logo-sombre.webp` (lettres blanches), sans cercle ni cadre blanc.
-- Police Open Sans hébergée dans `assets/` : aucune requête externe, aucun cookie.
+- Police **de l'appareil** (pile système, depuis la version apple-design) : aucune requête
+  externe, aucun cookie. Les fichiers Open Sans restent dans `assets/`, non chargés.
 - Chaque associé a un portrait dessiné, toujours sur **fond blanc** (pas de teinte bleue).
 
 ## Préférences de design d'Axel
@@ -41,10 +42,32 @@ et liens de `index.html`) : le serveur les garde un mois en cache.
   avec visuel et caractéristiques, fiches associés avec portrait, liste des besoins.
 - **Aucun mot en couleur dans les gros titres** : « ça fait IA ».
 - De **vraies photos de Lyon** plutôt que des modèles 3D ou des dessins IA : « plus vivant ».
-- Animations au défilement **par bloc**, pas élément par élément ; peu de gras.
+- Animations au défilement **par bloc entier** (fond compris), pas élément par élément, et
+  bien visibles ; peu de gras.
 - Écartés : le premier bandeau d'accueil, un bandeau contact trop gras, un bouton « copier
   l'adresse » jugé inutile.
 - Contact par les adresses **personnelles** `@lfcloud.fr`, jamais `contact@`.
+
+## Version apple-design (validée par Axel et en ligne le 2026-12-08)
+
+Application du skill `emilkowalski/skills` (apple-design) avec les photos, couleurs et boutons
+du site. Tout est dans `main.js` et à la fin de `style.css` :
+
+- barre en verre avec repère de section ; boutons qui réagissent à l'appui ;
+- sur téléphone, les 3 offres sont un carrousel qu'on fait glisser ;
+- « Nous contacter » (haut de page) ouvre un panneau : Axel, Éloi ou les deux. Depuis une page
+  secondaire, il renvoie vers `/?pour=axel#ecrire` (case cochée à l'arrivée) ;
+- chaque grand bloc avec `data-reveal` arrive en montant sur un ressort.
+
+Pièges : un lien d'ancre doit tomber juste malgré les blocs décalés (le script remet la section
+en place avant le saut) ; remettre `main` à l'échelle avant de sauter depuis le panneau.
+
+## Lyon plus bas dans la page (proposé le 2026-12-08, choix en attente)
+
+Axel veut remettre du Lyon, le reste de la page n'étant que des aplats de couleur ; les portraits
+dessinés plaisent. Trois emplacements montrés, rien en ligne : (1) bas du bloc « Pourquoi nous
+choisir » à la place du grand logo, photo `lACDVl97BMQ` ; (2) au-dessus des deux fiches associés,
+`VC6G1P8_6vA` ; (3) grande photo « Basés à Lyon » avant la méthode, `RpjOXvgB8TM`.
 
 ## Offres de l'accueil (demande d'Axel, 2026-12-08)
 
