@@ -4,9 +4,9 @@ type: decision
 status: active
 tags: [domaine, github, depots]
 created: 2026-12-07
-updated: 2026-12-07
-summary: "Le dépôt privé LF-CLOUD est la source de tout (site et mémoire) ; le dépôt public est une copie de secours figée."
-related: [adr-0001-shared-markdown-memory, hebergement-ovh, zone-dns-lfcloud]
+updated: 2026-12-08
+summary: "LF-CLOUD est passé public le 2026-12-08 : il reste la source de tout et peut désormais publier la mémoire sur GitHub Pages gratuitement ; le dépôt public d'Axel reste une copie de secours figée."
+related: [adr-0001-shared-markdown-memory, hebergement-ovh, zone-dns-lfcloud, publication-github-pages]
 author: claude
 ---
 
@@ -17,13 +17,16 @@ author: claude
 `lfcloud.fr`, acheté chez **OVH** le 2026-12-07 (choisi face à Hostinger : moins cher).
 Renouvellement : décembre 2027. DNS : [[zone-dns-lfcloud]].
 
-## Dépôt privé : la source
+## Dépôt LF-CLOUD : la source
 
-`lehamsterdu69-wq/LF-CLOUD` (compte d'Éloi), **privé**. Il contient :
+`lehamsterdu69-wq/LF-CLOUD` (compte d'Éloi), **public depuis le 2026-12-08**. C'est ce passage
+en public qui rend GitHub Pages gratuit sur ce dépôt et permet d'y publier la visualisation de
+la mémoire ([[publication-github-pages]]). Il contient :
 
 - `site/` : les fichiers source du site en ligne ;
 - `.agent/memory/` : la mémoire des agents ([[adr-0001-shared-markdown-memory]]) ;
-- `.github/workflows/ovh.yml` : l'envoi automatique vers OVH ([[hebergement-ovh]]).
+- `.github/workflows/ovh.yml` : l'envoi automatique vers OVH ([[hebergement-ovh]]) ;
+- `.github/workflows/pages.yml` : la publication de la mémoire sur GitHub Pages.
 
 GitHub signale « repository moved » au push : sans effet, le push passe.
 
@@ -47,4 +50,4 @@ S'il existe une branche temporaire, la supprimer. La branche distante
 
 ## Liens
 
-Site : [[site-vitrine]]. Ancienne publication de la mémoire : [[publication-github-pages]].
+Site : [[site-vitrine]]. Publication de la mémoire : [[publication-github-pages]].

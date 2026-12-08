@@ -4,7 +4,7 @@ type: decision
 status: active
 tags: [publication, github-pages, interface]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 summary: Un workflow GitHub Actions construit l'interface et la publie sur GitHub Pages à chaque push sur main.
 related: [graph-interface, memory-tooling]
 ---
@@ -32,10 +32,18 @@ Un workflow GitHub Actions (`.github/workflows/pages.yml`) construit le site à 
 
 ## Prérequis
 
-GitHub Pages doit être activé une fois : **Settings → Pages → Source : GitHub Actions**.
-Le `GITHUB_TOKEN` d'Actions ne peut pas créer l'environnement lui-même. Le dépôt `LF-CLOUD`
-reste privé (voir [[domaine-et-depots]]) : Pages sur un dépôt privé nécessite un compte GitHub
-Pro ou supérieur.
+Le dépôt `LF-CLOUD` est public depuis le 2026-12-08, donc Pages est gratuit (voir
+[[domaine-et-depots]]). Il reste à activer Pages **une fois** :
+**Settings → Pages → Source : GitHub Actions**.
+
+Aucun workflow ne peut faire cette activation : créer un site Pages est une opération
+d'administration, et le `GITHUB_TOKEN` d'Actions ne peut jamais recevoir `administration:write`.
+`enablement: true` sur `actions/configure-pages` échoue donc avec
+`Resource not accessible by integration`. Tant que le site n'existe pas, le run s'arrête à
+l'étape « Configurer Pages » avec `Get Pages site failed … Not Found`.
+
+Une fois Pages actif, relancer le workflow : *Re-run all jobs* sur le dernier run, ou
+Actions → « Publier la mémoire » → *Run workflow*. Le `GITHUB_TOKEN` suffit alors pour déployer.
 
 ## Conséquences
 

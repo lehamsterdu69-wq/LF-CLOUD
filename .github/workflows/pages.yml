@@ -36,6 +36,9 @@ jobs:
       - name: Construire le site
         run: npm --prefix .agent run build
 
+      # Pages doit exister avant tout déploiement : Settings → Pages → Source : GitHub Actions.
+      # Pas d'`enablement: true` ici : le GITHUB_TOKEN d'Actions ne peut pas créer le site
+      # (administration:write est hors de portée), il échouerait en « Resource not accessible ».
       - name: Configurer Pages
         uses: actions/configure-pages@v5
 

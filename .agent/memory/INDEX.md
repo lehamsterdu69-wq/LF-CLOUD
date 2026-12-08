@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 25 notes · 89 mentions · 64 référence(s) liée(s) · 98 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 25 notes · 90 mentions · 65 référence(s) liée(s) · 98 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -29,9 +29,9 @@ _Décisions techniques, vue d'ensemble, contrats entre composants._
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
 | [[adr-0001-shared-markdown-memory]] | ADR 0001 — Une mémoire Markdown partagée plutôt qu'un outil propriétaire | Décision | Stable | 2026-12-05 | 5 |
-| [[domaine-et-depots]] | Domaine et dépôts | Décision | Active | 2026-12-07 | 6 |
+| [[domaine-et-depots]] | Domaine et dépôts | Décision | Active | 2026-12-08 | 6 |
 | [[hebergement-ovh]] | Hébergement OVH et envoi automatique | Décision | Active | 2026-12-07 | 10 |
-| [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-07 | 5 |
+| [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-08 | 5 |
 | [[memory-taxonomy]] | Taxonomie de la mémoire | Architecture | Stable | 2026-12-05 | 3 |
 | [[zone-dns-lfcloud]] | Zone DNS de lfcloud.fr | Architecture | Active | 2026-12-07 | 7 |
 

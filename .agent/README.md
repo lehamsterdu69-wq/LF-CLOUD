@@ -120,8 +120,9 @@ chaque push sur `main` et le publie sur GitHub Pages :
 
 Le build utilise une base relative (`base: './'` dans `vite.config.ts`), donc le site fonctionne
 aussi bien à la racine que sous `/LF-CLOUD/`. Le graphe est régénéré par le `prebuild` : il n'est
-pas versionné. GitHub Pages doit être activé une fois dans **Settings → Pages → Source : GitHub
-Actions** ; sur un dépôt privé, cela nécessite un compte GitHub Pro ou supérieur.
+pas versionné. Le dépôt étant public, Pages est gratuit : il suffit de l'activer une fois dans
+**Settings → Pages → Source : GitHub Actions**. Un workflow ne peut pas le faire, le
+`GITHUB_TOKEN` d'Actions ne pouvant pas créer un site Pages.
 
 ## L'interface
 
