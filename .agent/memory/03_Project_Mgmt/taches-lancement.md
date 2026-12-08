@@ -61,9 +61,7 @@ est validé.
 - [x] Version apple-design en ligne et animations par bloc renforcées (2026-12-08).
 - [x] Deux photos de Lyon plus bas dans la page, choisies par Axel (2026-12-08, [[site-vitrine]]).
 
-## Panel admin et messagerie (idée d'Axel, 2026-12-08)
+## Contact : e-mail seulement (décision d'Axel, 2026-12-08)
 
-- [ ] Panel pour les deux associés : visites, messages du formulaire, réponse depuis lfcloud.fr
-      ou par e-mail, statut des conversations. Proposé, **rien construit : attendre son accord**.
-      L'hébergement actuel n'a pas de base de données ([[hebergement-ovh]]).
-
+- Pas de panel admin ni de messagerie sur le site : le formulaire envoie un e-mail et les
+  réponses partent des boîtes lfcloud.fr. Ne pas reproposer sans demande.

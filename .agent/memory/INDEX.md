@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 25 notes · 95 mentions · 65 référence(s) liée(s) · 99 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 25 notes · 94 mentions · 65 référence(s) liée(s) · 99 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
