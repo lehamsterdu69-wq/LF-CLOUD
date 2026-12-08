@@ -58,17 +58,13 @@ nav{display:flex;align-items:center;gap:1.25rem}
 
 .products{display:grid;gap:1.1rem;margin-top:2.75rem}
 .product{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden}
-.visual{background:radial-gradient(20rem 10rem at 80% 0%,rgb(0 120 248 / .6),transparent 75%),var(--navy)}
-.art{display:block;width:100%;height:150px}
+.visual{display:block;width:100%;height:210px;object-fit:cover;background:var(--navy)}
 .product-in{display:flex;flex-direction:column;flex:1;gap:.85rem;padding:1.5rem}
 .product p{color:var(--soft)}
 .points li{padding:.45rem 0 .45rem 1.6rem;border-top:1px solid var(--line);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%230054e0' stroke-width='2.2'%3E%3Cpath d='m2 7 3.500 3.500L12 3.500'/%3E%3C/svg%3E") 0 .95rem no-repeat;font-size:.95rem}
 .product .price{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line)}
 .price span{display:block;font-size:.85rem}
 .price b{color:var(--navy);font-size:1.5rem;font-weight:700}
-.product.more{justify-content:center;background:var(--navy);color:#fff}
-.product.more .product-in{flex:0}
-.product.more p{color:#d3def6}
 
 .why{display:grid;gap:2.5rem;align-items:center}
 .reasons{margin-top:2.25rem}
@@ -133,7 +129,7 @@ footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
   .hero{min-height:0}
 }
 @media (min-width:700px){
-  .two,.figures,.needs,.people,.products,.steps{grid-template-columns:1fr 1fr}
+  .two,.figures,.needs,.people,.steps{grid-template-columns:1fr 1fr}
   .figures{grid-template-columns:repeat(3,1fr)}
 }
 @media (min-width:980px){
@@ -151,6 +147,13 @@ footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.reveal{opacity:1;transform:none}}
 
+.liens{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem}
+.autre{margin-top:1.75rem;text-align:center;color:var(--soft)}
+.autre a{color:var(--blue)}
+@media (min-width:700px) and (max-width:979px){
+  .product{flex-direction:row}
+  .product .visual{width:38%;height:auto;min-height:100%}
+}
 .savoir{align-self:center;display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:.95rem}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .metiers{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;margin-top:2.25rem}

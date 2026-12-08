@@ -4,7 +4,7 @@ type: feature
 status: draft
 tags: [offre, prix, services]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 summary: "Parcours client et prix envisagés pour la prestation IA, l'IA locale et les sites."
 related: [lfcloud-vue-ensemble, clients-cibles, referencement-seo]
 author: claude
@@ -37,6 +37,13 @@ author: claude
 
 Les abonnements à des outils d'IA sont à souscrire au nom des clients ou d'un adulte
 responsable, selon les conditions de chaque éditeur. Voir [[cadre-juridique]].
+
+## Présentation en 3 offres (2026-12-08)
+
+L'accueil regroupe les prestations en 3 offres (voir [[site-vitrine]]). L'offre « IA sur
+mesure » (conception, formation, maintenance) est affichée **« Sur devis »**, avec l'IA en
+local à partir de 1 000 € hors matériel. Axel a écrit « Devis IA » pour cette offre : lu comme
+« dév IA » (développement), à confirmer.
 
 ## Publié sur le site (2026-12-07)
 

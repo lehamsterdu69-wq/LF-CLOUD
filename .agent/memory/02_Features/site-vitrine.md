@@ -16,7 +16,7 @@ author: claude
 
 Site statique en français, sans framework, dans `site/` :
 
-- accueil `index.html` : bandeau sombre animé, cartes produits avec tarifs, méthode en
+- accueil `index.html` : bandeau sombre animé, 3 offres avec photo et tarifs, méthode en
   4 étapes, besoins et métiers, fiches des deux associés, formulaire ;
 - 11 pages (services, métiers, AI Act, FAQ, mentions légales) générées par
   `python3 site/generateur/pages.py` à partir de `site/generateur/contenu.py`
@@ -44,6 +44,20 @@ et liens de `index.html`) : le serveur les garde un mois en cache.
 - Écartés : le premier bandeau d'accueil, un bandeau contact trop gras, un bouton « copier
   l'adresse » jugé inutile.
 - Contact par les adresses **personnelles** `@lfcloud.fr`, jamais `contact@`.
+
+## Offres de l'accueil (demande d'Axel, 2026-12-08)
+
+**3 tuiles seulement**, toutes « pour les entreprises », le sur-mesure mis en avant :
+
+1. IA sur mesure : conception (assistants, automatisations, IA en local), formation, maintenance ;
+2. site internet sur mesure : création ou refonte et maintenance ;
+3. conseil et formation IA, sans mise en place.
+
+Pas d'icônes ni de dessins « IA » sur les tuiles : des **photos**. Photos Unsplash (licence
+Unsplash, usage commercial sans attribution), auto-hébergées dans `site/assets/offre-*.webp` ;
+identifiants : `1753998941587-5befe71f4572`, `1651094856217-6f30970b1521`,
+`1527689368864-3a821dbccc34`. Choisir des photos sans visage reconnaissable, pour qu'on ne les
+prenne pas pour l'équipe.
 
 ## Contenu à garder juste
 
