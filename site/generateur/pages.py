@@ -10,7 +10,7 @@ from contenu import METIERS, PAGES, SERVICES
 SITE = Path(__file__).resolve().parent.parent
 BASE = "https://lfcloud.fr"
 DATE = "2026-12-08"  # à avancer quand le contenu change (sert au sitemap)
-CSS = "/style.css?v=14"
+CSS = "/style.css?v=15"
 JS = "/main.js?v=7"
 PAR_SLUG = {p["slug"]: p for p in PAGES}
 BLOCS = Path(__file__).resolve().parent / "blocs"  # grands blocs partagés entre l’accueil et les pages
@@ -80,7 +80,7 @@ def pied():
     return f"""<footer class="panel dark">
   <div class="wrap">
     <nav class="foot" aria-label="Plan du site">{colonnes}</nav>
-    <p>LF Cloud, prestataire IA à Lyon. Entreprise en cours de création.</p>
+    <p>LF Cloud, prestataire IA à Lyon. Téléphone : <a href="tel:+33482534425">04&nbsp;82&nbsp;53&nbsp;44&nbsp;25</a>. Entreprise en cours de création.</p>
     <p>LF&nbsp;Cloud n’est affiliée ni à Anthropic, éditeur de Claude, ni aux éditeurs des autres outils cités.</p>
   </div>
 </footer>"""

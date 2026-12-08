@@ -365,7 +365,7 @@ PAGES = [
 "slug": "contact",
 "court": "Contact",
 "titre": "Contacter LF Cloud, prestataire IA à Lyon",
-"description": "Écrivez à Axel et Éloi, de LF Cloud, à Lyon : formulaire de contact et adresses e-mail.",
+"description": "Écrivez à Axel et Éloi, de LF Cloud, à Lyon : téléphone, formulaire de contact et adresses e-mail.",
 "kicker": "Contact",
 "h1": "Écrivez-nous",
 "intro": "",
@@ -385,7 +385,8 @@ PAGES = [
 "intro": "Qui édite ce site, où il est hébergé et ce que deviennent vos informations.",
 "sections": [
 ("Éditeur", """<p>Site édité par Axel Legroux et Éloi Forgeot d’Arc, porteurs du projet LF Cloud, à Lyon. L’entreprise est en cours de création et n’est pas encore immatriculée.</p>
-<p>Contact : <a href="mailto:axel.legroux@lfcloud.fr">axel.legroux@lfcloud.fr</a> et <a href="mailto:eloi.forgeotdarc@lfcloud.fr">eloi.forgeotdarc@lfcloud.fr</a>.</p>"""),
+<p>Contact : <a href="mailto:axel.legroux@lfcloud.fr">axel.legroux@lfcloud.fr</a> et <a href="mailto:eloi.forgeotdarc@lfcloud.fr">eloi.forgeotdarc@lfcloud.fr</a>.</p>
+<p>Téléphone : <a href="tel:+33482534425">04&nbsp;82&nbsp;53&nbsp;44&nbsp;25</a>.</p>"""),
 ("Hébergeur", """<p>OVH SAS, société au capital de 50&nbsp;000&nbsp;000&nbsp;€, RCS Lille Métropole 424 761 419 00045.<br>2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007.</p>"""),
 ("Données personnelles", """<p>Le formulaire de contact recueille votre nom, votre e-mail, votre message et, si vous les donnez, le nom de votre entreprise et votre téléphone. Ces informations sont envoyées par e-mail aux personnes cochées et servent uniquement à vous répondre. Elles ne sont ni vendues ni transmises à des tiers à des fins commerciales.</p>
 <p>Elles sont conservées le temps de traiter votre demande, et au plus trois ans après le dernier échange. Comme tout hébergeur, OVH tient des journaux techniques (dont l’adresse IP) pour la sécurité du service.</p>

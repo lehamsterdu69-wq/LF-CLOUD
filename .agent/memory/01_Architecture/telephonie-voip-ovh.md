@@ -5,7 +5,7 @@ status: active
 tags: ["telephonie", "ovh", "voip"]
 created: 2026-12-08
 updated: 2026-12-08
-summary: "Un numéro en 04 qui doit sonner sur deux iPhones, via une ligne VoIP OVH Découverte et Softcall. Ligne active depuis le 2026-12-08, configuration des iPhones en cours."
+summary: "Un numéro en 04 qui doit sonner sur deux iPhones, via une ligne VoIP OVH Découverte et Softcall. Ligne active et numéro publié sur le site le 2026-12-08 ; second iPhone à configurer."
 related: ["hebergement-ovh", "taches-lancement", "lfcloud-vue-ensemble"]
 ---
 
@@ -24,20 +24,21 @@ l'application Softcall sur les deux iPhones. **Ligne commandée et active depuis
 Softphone de la ligne annonce jusqu'à 3 appareils, configurés un par un avec un code à usage
 unique. Un iPhone sur deux est
 configuré. Réglages par défaut vérifiés : annuaire sur « Non », hors-forfait plafonné à
-10 € HT (seule valeur proposée). Reste : le second iPhone, la messagerie, les tests d'appel.
+10 € HT (seule valeur proposée). **Testé le 2026-12-08** : le premier iPhone reçoit les appels même
+application complètement fermée. Reste : le second iPhone, la double sonnerie, la messagerie.
 
 ## Alternatives envisagées
 
 - **Deux lignes + un numéro alias en file d'appels** (sonnerie simultanée) : environ 3,58 € TTC
   par mois, au-dessus du budget. À garder en secours.
 
-## À vérifier avant de publier le numéro
+## Reste à vérifier (numéro déjà publié, à la demande d'Axel)
 
 - La sonnerie simultanée sur les deux téléphones : OVH annonce jusqu'à 3 appareils par ligne,
   sans nommer l'offre Découverte. D'autres sources (FAQ OVH, comparatif tiers) disent qu'une
   ligne ne s'enregistre que sur un appareil à la fois : à tester dès l'activation.
-- La fiabilité de Softcall sur iPhone : avis publics faibles (appels qui ne sonnent pas quand
-  l'application est fermée). Tester application fermée, écran verrouillé, en Wi-Fi et en 4G.
+- La fiabilité de Softcall dans la durée : avis publics faibles. Application fermée : OK au premier
+  essai ; revérifier après plusieurs heures, en Wi-Fi et en 4G.
 
 ## Conséquences
 

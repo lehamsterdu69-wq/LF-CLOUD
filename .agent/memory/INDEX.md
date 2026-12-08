@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 26 notes · 97 mentions · 68 référence(s) liée(s) · 102 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 26 notes · 98 mentions · 68 référence(s) liée(s) · 103 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -33,7 +33,7 @@ _Décisions techniques, vue d'ensemble, contrats entre composants._
 | [[hebergement-ovh]] | Hébergement OVH et envoi automatique | Décision | Active | 2026-12-07 | 11 |
 | [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-08 | 5 |
 | [[memory-taxonomy]] | Taxonomie de la mémoire | Architecture | Stable | 2026-12-05 | 3 |
-| [[telephonie-voip-ovh]] | Téléphonie VoIP OVH | Décision | Active | 2026-12-08 | 3 |
+| [[telephonie-voip-ovh]] | Téléphonie VoIP OVH | Décision | Active | 2026-12-08 | 4 |
 | [[zone-dns-lfcloud]] | Zone DNS de lfcloud.fr | Architecture | Active | 2026-12-07 | 7 |
 
 ## 02_Features — Features (4)
@@ -45,7 +45,7 @@ _Une note par fonctionnalité : comportement attendu, règles, cas limites._
 | [[email-et-formulaire]] | E-mail professionnel et formulaire de contact | Feature | Active | 2026-12-07 | 5 |
 | [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-08 | 7 |
 | [[referencement-seo]] | Référencement Google (SEO) | Feature | Active | 2026-12-08 | 7 |
-| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-08 | 10 |
+| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-08 | 11 |
 
 ## 03_Project_Mgmt — Project Mgmt (7)
 
@@ -87,7 +87,7 @@ _Aucune note pour le moment._
 
 - [[lfcloud-vue-ensemble]] — 16 connexion(s) · Point d'entrée : ce que fait LF Cloud, où trouver chaque sujet et l'état actuel.
 - [[hebergement-ovh]] — 11 connexion(s) · Le site est servi par l'hébergement OVH gratuit ; un push sur site/ dans le dépôt privé l'envoie en SFTP.
-- [[site-vitrine]] — 10 connexion(s) · Structure du site en ligne sur lfcloud.fr, identité visuelle et préférences de design d'Axel.
+- [[site-vitrine]] — 11 connexion(s) · Structure du site en ligne sur lfcloud.fr, identité visuelle et préférences de design d'Axel.
 - [[taches-lancement]] — 8 connexion(s) · Chantiers faits et ouverts avant le lancement.
 - [[memory-system-overview]] — 7 connexion(s) · Une mémoire unique, versionnée dans Git, que tous les agents IA lisent et alimentent.
 

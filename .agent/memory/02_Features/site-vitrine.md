@@ -101,8 +101,8 @@ Un clic n'importe où sur une tuile ouvre la page détaillée du service (demand
 - « Co-PDG » sur les fiches : non officiel ([[cadre-juridique]]).
 - Pied de page : entreprise en cours de création, aucune affiliation avec Anthropic.
 - Prix toujours présentés comme indicatifs, sans devis en ligne ([[offre-et-tarifs]]).
-- **Aucun numéro de téléphone** sur le site : retirés à la demande d'Axel le 2026-12-08. Le
-  contact passe par l'e-mail et le formulaire (le champ « Téléphone » du visiteur reste).
+- **Seul numéro affiché : le 04 de l'entreprise** (contact, pied de page, mentions légales, JSON-LD
+  de l'accueil), ajouté le 2026-12-08. Pas de numéro personnel ([[telephonie-voip-ovh]]).
 
 ## Photo du bandeau (choisie par Axel le 2026-12-08)
 
