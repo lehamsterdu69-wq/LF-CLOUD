@@ -325,7 +325,7 @@ PAGES = [
 <p>Elles sont conservées le temps de traiter votre demande, et au plus trois ans après le dernier échange. Comme tout hébergeur, OVH tient des journaux techniques (dont l’adresse IP) pour la sécurité du service.</p>
 <p>Vous pouvez demander l’accès, la correction ou la suppression de vos données, ou vous opposer à leur utilisation, en écrivant aux adresses ci-dessus. Vous pouvez aussi saisir la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.</p>"""),
 ("Cookies", """<p>Ce site ne dépose aucun cookie publicitaire ni outil de mesure d’audience.</p>"""),
-("Crédits", """<p>Police Open Sans (<a href="/assets/open-sans-LICENSE.txt">licence</a>). Photo d’accueil : <a href="https://unsplash.com/fr/photos/h-aFVa7lWMM">Meg von Haartman sur Unsplash</a>.</p>"""),
+("Crédits", """<p>Photo d’accueil : <a href="https://unsplash.com/fr/photos/h-aFVa7lWMM">Meg von Haartman sur Unsplash</a>.</p>"""),
 ],
 "faq": [],
 "voir": [],

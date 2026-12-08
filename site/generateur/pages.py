@@ -10,8 +10,8 @@ from contenu import METIERS, PAGES, SERVICES
 SITE = Path(__file__).resolve().parent.parent
 BASE = "https://lfcloud.fr"
 DATE = "2026-12-08"  # à avancer quand le contenu change (sert au sitemap)
-CSS = "/style.css?v=7"
-JS = "/main.js?v=4"
+CSS = "/style.css?v=8"
+JS = "/main.js?v=5"
 PAR_SLUG = {p["slug"]: p for p in PAGES}
 
 
@@ -112,7 +112,6 @@ def rendre(page):
 <meta name="theme-color" content="#031b4e">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/open-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{CSS}">
 {donnees_structurees(page, url)}
 <script src="{JS}" defer></script>

@@ -1,8 +1,7 @@
-@font-face{font-family:"Open Sans";src:url(assets/open-sans.woff2) format("woff2");font-weight:300 800;font-display:swap}
-:root{--navy:#031b4e;--night:#020f2e;--blue:#0054e0;--bright:#0066f0;--sky:#4db2ff;--page:#e9effb;--mist:#f3f7fe;--soft:#465a86;--line:#dde6f7;--ease:cubic-bezier(.16,1,.3,1);--gap:clamp(.4rem,1vw,.75rem);--r:clamp(16px,2vw,26px)}
+:root{--systeme:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;--navy:#031b4e;--night:#020f2e;--blue:#0054e0;--bright:#0066f0;--sky:#4db2ff;--page:#e9effb;--mist:#f3f7fe;--soft:#465a86;--line:#dde6f7;--ease:cubic-bezier(.16,1,.3,1);--gap:clamp(.4rem,1vw,.75rem);--r:clamp(16px,2vw,26px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--navy);font:400 1.0625rem/1.65 "Open Sans",system-ui,sans-serif}
+body{margin:0;background:var(--page);color:var(--navy);font:400 1.0625rem/1.65 var(--systeme)}
 h1,h2,h3,p{margin:0;text-wrap:pretty}
 h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(2.3rem,6vw,4.2rem);max-width:18ch}
@@ -29,7 +28,7 @@ nav{display:flex;align-items:center;gap:1.25rem}
 .pill a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.98rem}
 .pill a:hover{color:var(--blue)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.6rem 1.4rem;border:1px solid transparent;border-radius:99px;font:600 1rem/1.3 "Open Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.6rem 1.4rem;border:1px solid transparent;border-radius:99px;font:600 1rem/1.3 var(--systeme);text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
 .btn-main{background:var(--bright);color:#fff}
 .btn-main:hover{background:#1a7cff}
 .btn-dark{background:var(--navy);color:#fff}
@@ -146,15 +145,12 @@ footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
   .steps{grid-template-columns:repeat(4,1fr)}
 }
 
-.reveal{opacity:0;transform:translateY(130px) scale(.9);transform-origin:50% 0;transition:opacity .7s ease-out,transform 1.15s cubic-bezier(.2,1.1,.3,1)}
-.reveal.in{opacity:1;transform:none}
-.reveal.now{transition:none}
 @media (prefers-reduced-motion:no-preference){
   .hero-in{animation:rise 1s var(--ease) both}
   @keyframes rise{from{opacity:0;transform:translateY(32px)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{.reveal{opacity:1;transform:none}}
+@media print{.panel{opacity:1!important;transform:none!important}}
 
 .autre{margin-top:1.75rem;text-align:center;color:var(--soft)}
 .autre a{color:var(--blue)}
@@ -199,3 +195,78 @@ th{font-weight:600}
 .foot-titre{margin-bottom:.4rem;color:#fff;font-weight:600}
 .foot a{display:inline-flex;align-items:center;min-height:34px;text-decoration:none}
 .foot a:hover{color:#fff;text-decoration:underline}
+
+/* Couche apple-design (emilkowalski/skills) par-dessus le style du site : mêmes couleurs, photos et boutons */
+html{scroll-padding-top:5.5rem}
+
+/* §15 Typo : approche et interligne selon la taille */
+h1{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.04;letter-spacing:-.026em}
+h2{line-height:1.08;letter-spacing:-.021em}
+h3{letter-spacing:-.012em}
+.price b,.figures b{letter-spacing:-.022em}
+.small,.price span,.tags li{letter-spacing:.008em}
+h1,h2,h3{font-optical-sizing:auto}
+
+/* §1 Réponse au doigt : le retour part à l'appui, pas au relâchement */
+a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,.metiers a,.check,.point,.needs a{transition:transform .35s cubic-bezier(.2,.9,.3,1),background-color .2s,color .2s,border-color .2s}
+.btn:active,.metiers a:active,.check:active{transform:scale(.97);transition-duration:.1s}
+.product{transition:transform .45s cubic-bezier(.2,.9,.3,1),box-shadow .35s}
+.product:active{transform:scale(.985);transition-duration:.1s}
+.product .btn:active{transform:none}
+@media (hover:hover){.product:hover{transform:translateY(-4px)}}
+.needs a{margin-inline:-.9rem;padding-inline:.9rem;border-radius:14px}
+.needs a:active{background:var(--mist);transform:scale(.99);transition-duration:.1s}
+/* §8 La flèche indique où l'on va */
+.needs a span:last-child{transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.needs a:hover span:last-child,.needs a:active span:last-child{transform:translateX(6px)}
+
+/* §12 Matériaux : barre en verre, le contenu défile dessous, fondu au bord plutôt qu'un trait */
+.top::before{content:"";position:absolute;inset:0 0 -18px;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent);opacity:0;transition:opacity .25s}
+.top.defile::before{opacity:1}
+.top-in{position:relative;background:rgb(255 255 255 / .74);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-color:rgb(255 255 255 / .65);box-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 8px 24px -20px rgb(3 27 78 / .45);transition:box-shadow .25s,background-color .25s}
+.top.defile .top-in{background:rgb(255 255 255 / .68);box-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 16px 34px -18px rgb(3 27 78 / .55)}
+.pill{position:relative;gap:.25rem}
+.pill a{position:relative;z-index:1;padding:0 .8rem}
+.indic{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:99px;background:rgb(0 84 224 / .12);opacity:0;transition:opacity .2s}
+
+/* Offres : sur téléphone, un carrousel qu'on attrape et qu'on lance (§2, §5, §6, §9) */
+.points-nav{display:none}
+@media (max-width:759px){
+  .products{display:flex;gap:.75rem;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;will-change:transform}
+  .products:active{cursor:grabbing}
+  .product{flex:0 0 86%}
+  .products a,.products img{-webkit-user-drag:none}
+  .points-nav{display:flex;justify-content:center;margin-top:.5rem}
+  .point{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+  .point::before{content:"";width:8px;height:8px;border-radius:99px;background:rgb(3 27 78 / .28);transition:width .35s cubic-bezier(.2,.9,.3,1),background-color .2s}
+  .point[aria-current="true"]::before{width:22px;background:var(--navy)}
+}
+
+/* Feuille de contact (§7, §9, §12) */
+.voile{position:fixed;inset:0;z-index:30;background:var(--night);opacity:0}
+.feuille{position:fixed;z-index:31;display:flex;flex-direction:column;gap:.65rem;padding:1.1rem;color:var(--navy);background:rgb(255 255 255 / .8);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgb(255 255 255 / .7);box-shadow:0 30px 70px -20px rgb(2 15 46 / .55);border-radius:26px;width:min(320px,calc(100vw - 1.5rem))}
+.feuille-titre{font-weight:700;font-size:1.15rem;text-align:center;letter-spacing:-.012em}
+.feuille .btn{width:100%}
+.poignee{display:none}
+@media (max-width:759px){
+  .feuille{left:.5rem;right:.5rem;bottom:.5rem;width:auto;touch-action:none;padding-bottom:max(1.1rem,env(safe-area-inset-bottom))}
+  .poignee{display:block;width:38px;height:5px;margin:-.4rem auto .2rem;border-radius:99px;background:rgb(3 27 78 / .25)}
+}
+
+/* Formulaire : on valide au fur et à mesure (§16) */
+.erreur{color:#b3261e;font-size:.85rem}
+.form [aria-invalid="true"]{border-color:#b3261e}
+
+/* §14 Accessibilité */
+@media (prefers-reduced-motion:reduce){
+  .btn,.product,.needs a,.metiers a,.check,.point{transform:none!important}
+  .feuille,.voile{transition:opacity .2s ease!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .top-in,.top.defile .top-in,.feuille{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .top::before{display:none}
+}
+@media (prefers-contrast:more){
+  .top-in,.top.defile .top-in,.feuille{background:#fff;border:1px solid var(--navy)}
+}
