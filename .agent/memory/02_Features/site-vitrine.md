@@ -53,12 +53,12 @@ du site. Tout est dans `main.js` et à la fin de `style.css` :
 
 - barre en verre avec repère de section ; boutons qui réagissent à l'appui ;
 - sur téléphone, les 3 offres sont un carrousel qu'on fait glisser ;
-- « Nous contacter » (haut de page) ouvre un panneau : Axel, Éloi ou les deux. Depuis une page
-  secondaire, il renvoie vers `/?pour=axel#ecrire` (case cochée à l'arrivée) ;
+- « Nous contacter » mène **directement au formulaire** (le panneau de choix a été retiré à la
+  demande d'Axel le 2026-12-08) ;
 - chaque grand bloc avec `data-reveal` arrive en montant sur un ressort.
 
-Pièges : un lien d'ancre doit tomber juste malgré les blocs décalés (le script remet la section
-en place avant le saut) ; remettre `main` à l'échelle avant de sauter depuis le panneau.
+Piège : un lien d'ancre doit tomber juste malgré les blocs décalés (le script remet la section
+en place avant le saut).
 
 ## Lyon plus bas dans la page (choisi par Axel et en ligne le 2026-12-08)
 
