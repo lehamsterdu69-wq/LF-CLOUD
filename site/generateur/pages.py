@@ -10,7 +10,7 @@ from contenu import METIERS, PAGES, SERVICES
 SITE = Path(__file__).resolve().parent.parent
 BASE = "https://lfcloud.fr"
 DATE = "2026-12-08"  # à avancer quand le contenu change (sert au sitemap)
-CSS = "/style.css?v=9"
+CSS = "/style.css?v=10"
 JS = "/main.js?v=5"
 PAR_SLUG = {p["slug"]: p for p in PAGES}
 
@@ -31,7 +31,7 @@ def pied():
     colonnes = (
         liste("Services", [(f"/{s}/", t) for s, t in SERVICES])
         + liste("Pour qui", [(f"/{s}/", t) for s, t in METIERS])
-        + liste("LF Cloud", [("/", "Accueil"), ("/faq/", "Questions fréquentes"), ("/#ecrire", "Contact"), ("/mentions-legales/", "Mentions légales")])
+        + liste("LF Cloud", [("/", "Accueil"), ("/a-propos/", "À propos de nous"), ("/faq/", "Questions fréquentes"), ("/#ecrire", "Contact"), ("/mentions-legales/", "Mentions légales")])
     )
     return f"""<footer class="panel dark">
   <div class="wrap">
@@ -93,6 +93,21 @@ def rendre(page):
   <a class="btn btn-light" href="/#ecrire">Nous écrire <span aria-hidden="true">→</span></a></div>
 </section>
 """
+    principal = f"""<section class="panel white">
+  <div class="wrap article prose">
+{chr(10).join(corps)}
+  </div>
+</section>
+"""
+    if page.get("equipe"):
+        tuiles = "".join(
+            f'<article class="person"><div class="portrait"><img src="/assets/{image}.webp" width="720" height="720" alt="Portrait dessiné de {e(nom)}"></div>'
+            f'<h2>{e(nom)}</h2><p class="role">Co-PDG</p><p class="spec">{e(domaine)}</p></article>'
+            for image, nom, domaine in page["equipe"])
+        principal = f"""<section class="panel white" aria-label="Les deux associés">
+  <div class="wrap duo">{tuiles}</div>
+</section>
+"""
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -139,12 +154,7 @@ def rendre(page):
   </div>
 </section>
 
-<section class="panel white">
-  <div class="wrap article prose">
-{chr(10).join(corps)}
-  </div>
-</section>
-{voir}{appel}</main>
+{principal}{voir}{appel}</main>
 
 {pied()}
 </body>
