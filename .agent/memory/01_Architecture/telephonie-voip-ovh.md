@@ -30,12 +30,14 @@ l'application Softcall sur les deux iPhones. **Rien n'est encore commandé.**
 ## À vérifier avant de publier le numéro
 
 - La sonnerie simultanée sur les deux téléphones : OVH annonce jusqu'à 3 appareils par ligne,
-  sans nommer l'offre Découverte.
+  sans nommer l'offre Découverte. D'autres sources (FAQ OVH, comparatif tiers) disent qu'une
+  ligne ne s'enregistre que sur un appareil à la fois : à tester dès l'activation.
 - La fiabilité de Softcall sur iPhone : avis publics faibles (appels qui ne sonnent pas quand
   l'application est fermée). Tester application fermée, écran verrouillé, en Wi-Fi et en 4G.
 
 ## Conséquences
 
+- Facturation mensuelle uniquement, renouvellement automatique : pas de paiement à l'année.
 - Appels vers les fixes français inclus ; les mobiles sont facturés à la minute : fixer une
   limite hors-forfait basse.
 - Une vérification d'identité du titulaire peut être demandée ; sans elle, la ligne est limitée
