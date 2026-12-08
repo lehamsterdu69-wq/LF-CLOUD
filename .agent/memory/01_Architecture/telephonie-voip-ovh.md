@@ -59,6 +59,14 @@ application complètement fermée. Reste : le second iPhone, la double sonnerie,
 - Si les mobiles deviennent nécessaires : l'offre de la ligne propose des options (1 h, 3 h,
   illimité) ; prix à confirmer à l'écran.
 
+## Menu « tapez 1, tapez 2 » (question du 2026-12-08, non décidé)
+
+- Impossible sur la ligne seule : le SVI se configure sur un **numéro alias**.
+- Pour garder le numéro publié : convertir la ligne en numéro alias, puis une ligne par associé
+  (la ligne convertie ne fonctionne plus comme ligne). Environ 3,60 € TTC par mois au total
+  (alias 1 € HT + 2 lignes Découverte).
+- Avis donné : pas utile à deux tant que la double sonnerie suffit.
+
 ## Liens
 
 Notes liées : [[hebergement-ovh]], [[taches-lancement]], [[lfcloud-vue-ensemble]].
