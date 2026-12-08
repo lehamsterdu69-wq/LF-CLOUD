@@ -5,7 +5,7 @@ status: draft
 tags: [offre, prix, services]
 created: 2026-12-07
 updated: 2026-12-08
-summary: "Déroulé des 3 offres et prix indicatifs fixés par Axel le 2026-12-08."
+summary: "Déroulé des 3 offres et prix indicatifs : bilan 100 €, conseil + formation 200 €, installation variable."
 related: [lfcloud-vue-ensemble, clients-cibles, referencement-seo]
 author: claude
 ---
@@ -44,12 +44,19 @@ Même entretien, même observation et même bilan préalable, **sans installatio
 
 ## Prix indicatifs
 
-| Offre | Prix affiché |
+Fixés par Axel le 2026-12-08 après-midi (ils remplacent les « environ 400 € ») :
+
+| Prestation | Prix affiché |
 | --- | --- |
-| IA sur mesure (devis et installation) | environ 400 €, selon la taille de l'entreprise |
+| Entretien préalable | gratuit |
+| Bilan préalable (avec installation ensuite) | environ 100 €, accepté avant l'observation, compris dans le total |
+| Installation | variable selon la taille de l'entreprise |
+| Conseil + formation, sans installation | environ 200 €, quelle que soit la taille |
 | Site internet | environ 100 à 200 €, selon la demande |
-| Conseil seul, formation | « Nous consulter » : **montant non donné par Axel** |
 | IA en local | aucun montant, « plus cher » |
+
+Logique : bilan, conseil et site demandent à peu près le même travail quelle que soit
+l'entreprise ; seule l'installation dépend de sa taille.
 
 Règles : tous les prix sont « à titre indicatif » et peuvent beaucoup varier ; **aucun devis
 sur le site**, seulement après contact. Le site précise que les abonnements aux outils d'IA et
@@ -57,9 +64,7 @@ le matériel s'ajoutent. Pas de prix dans les données structurées.
 
 ## Points ouverts
 
-- Prix du conseil seul, de la formation et de la maintenance.
-- La première rencontre est-elle toujours gratuite ?
-- Si le client s'arrête après le bilan préalable ou le devis, le bilan est-il payant ?
+- Prix de la formation après une installation, et de la maintenance.
 
 Les abonnements à des outils d'IA sont à souscrire au nom des clients ou d'un adulte
 responsable, selon les conditions de chaque éditeur. Voir [[cadre-juridique]].
