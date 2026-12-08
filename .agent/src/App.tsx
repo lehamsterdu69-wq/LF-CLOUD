@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import DetailsPanel from './components/DetailsPanel'
 import GraphView from './components/GraphView'
+import SkyView from './components/SkyView'
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
 import { Icons } from './components/Icons'
@@ -19,6 +20,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [focusRequest, setFocusRequest] = useState<{ id: string; nonce: number } | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [viewMode, setViewMode] = useState<'map' | 'sky'>('sky')
   const searchRef = useRef<HTMLInputElement | null>(null)
 
   const load = useCallback(async (silent = false) => {
@@ -178,14 +180,44 @@ export default function App() {
         />
 
         <div className="graph-wrap">
-          <GraphView
-            index={index}
-            colorMode={colorMode}
-            activeIds={activeIds}
-            selectedId={selectedId ?? null}
-            focusRequest={focusRequest}
-            onSelect={handleGraphSelect}
-          />
+          {viewMode === 'sky' ? (
+            <SkyView
+              index={index}
+              colorMode={colorMode}
+              activeIds={activeIds}
+              selectedId={selectedId ?? null}
+              focusRequest={focusRequest}
+              onSelect={handleGraphSelect}
+            />
+          ) : (
+            <GraphView
+              index={index}
+              colorMode={colorMode}
+              activeIds={activeIds}
+              selectedId={selectedId ?? null}
+              focusRequest={focusRequest}
+              onSelect={handleGraphSelect}
+            />
+          )}
+
+          <div className="segmented view-switch" role="group" aria-label="Mode de visualisation">
+            <button
+              type="button"
+              aria-pressed={viewMode === 'map'}
+              onClick={() => setViewMode('map')}
+              title="Vue carte : îles par catégorie"
+            >
+              Carte
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === 'sky'}
+              onClick={() => setViewMode('sky')}
+              title="Vue ciel : galaxies et étoiles"
+            >
+              Ciel
+            </button>
+          </div>
 
           {filtersActive ? (
             <div className="stage-filters">

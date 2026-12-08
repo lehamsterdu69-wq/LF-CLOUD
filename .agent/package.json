@@ -18,9 +18,11 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@types/three": "^0.187.0",
     "d3-force": "^3.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/d3-force": "^3.0.10",

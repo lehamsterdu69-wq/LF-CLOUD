@@ -49,12 +49,20 @@ type PanState = {
   moved: boolean
 }
 
+type ClusterBounds = {
+  cx: number
+  cy: number
+  rx: number
+  ry: number
+}
+
 type DragState = {
   id: string
   moved: boolean
   wasPinned: boolean
   dx: number
   dy: number
+  bounds: ClusterBounds | null
 }
 
 type TouchPointer = {
@@ -156,6 +164,8 @@ export default function GraphView({
   const [panning, setPanning] = useState(false)
   const panRef = useRef<PanState | null>(null)
   const dragRef = useRef<DragState | null>(null)
+  const clusterBounds = useRef(new Map<string, ClusterBounds>())
+  const nodeReturn = useRef<{ id: string; frame: number } | null>(null)
   const viewInteracted = useRef(false)
   const touchPointers = useRef(new Map<number, TouchPointer>())
   const pinchRef = useRef<PinchState | null>(null)
@@ -192,6 +202,88 @@ export default function GraphView({
         id: `${link.source}->${link.target}`,
       })),
     [index],
+  )
+
+  const linksByNode = useMemo(() => {
+    const map = new Map<string, SimLink[]>()
+    for (const link of simLinks) {
+      const source = typeof link.source === 'object' ? link.source.id : String(link.source)
+      const target = typeof link.target === 'object' ? link.target.id : String(link.target)
+      for (const id of new Set([source, target])) {
+        const list = map.get(id) ?? []
+        list.push(link)
+        map.set(id, list)
+      }
+    }
+    return map
+  }, [simLinks])
+
+  const paintNode = useCallback((node: SimNode) => {
+    const transform = `translate(${node.x ?? 0} ${node.y ?? 0})`
+    nodeElements.current.get(node.id)?.setAttribute('transform', transform)
+    dotHitElements.current.get(node.id)?.setAttribute('transform', transform)
+  }, [])
+
+  const paintLink = useCallback((link: SimLink) => {
+    const source = link.source
+    const target = link.target
+    if (typeof source === 'string' || typeof source === 'number') return
+    if (typeof target === 'string' || typeof target === 'number') return
+    const element = linkElements.current.get(link.id)
+    if (!element) return
+    element.setAttribute('x1', String(source.x ?? 0))
+    element.setAttribute('y1', String(source.y ?? 0))
+    element.setAttribute('x2', String(target.x ?? 0))
+    element.setAttribute('y2', String(target.y ?? 0))
+  }, [])
+
+  const paintCluster = useCallback(
+    (categoryId: string) => {
+      const members = clusterMembers.get(categoryId)
+      if (!members || members.length === 0) return
+      const ellipse = clusterEllipses.current.get(categoryId)
+      const label = clusterLabels.current.get(categoryId)
+      if (!ellipse && !label) return
+      let minX = Number.POSITIVE_INFINITY
+      let minY = Number.POSITIVE_INFINITY
+      let maxX = Number.NEGATIVE_INFINITY
+      let maxY = Number.NEGATIVE_INFINITY
+      for (const node of members) {
+        const x = node.x ?? 0
+        const y = node.y ?? 0
+        minX = Math.min(minX, x - node.radius)
+        maxX = Math.max(maxX, x + node.radius)
+        minY = Math.min(minY, y - node.radius)
+        maxY = Math.max(maxY, y + node.radius)
+      }
+      const left = minX - CLUSTER_PAD_X
+      const right = maxX + CLUSTER_PAD_X
+      const top = minY - CLUSTER_PAD_TOP
+      const bottom = maxY + CLUSTER_PAD_BOTTOM
+      const centerX = (left + right) / 2
+      const centerY = (top + bottom) / 2
+      const rx = (right - left) / 2
+      const ry = (bottom - top) / 2
+      clusterBounds.current.set(categoryId, { cx: centerX, cy: centerY, rx, ry })
+      ellipse?.setAttribute('cx', String(centerX))
+      ellipse?.setAttribute('cy', String(centerY))
+      ellipse?.setAttribute('rx', String(rx))
+      ellipse?.setAttribute('ry', String(ry))
+      label?.setAttribute('x', String(centerX))
+      label?.setAttribute('y', String(top + 22))
+    },
+    [clusterMembers],
+  )
+
+  // Pendant un glisser, la simulation reste au repos : on ne repeint que le nœud
+  // saisi, ses liens et l'ellipse de sa catégorie.
+  const paintNodeArea = useCallback(
+    (node: SimNode) => {
+      paintNode(node)
+      for (const link of linksByNode.get(node.id) ?? []) paintLink(link)
+      paintCluster(node.category)
+    },
+    [linksByNode, paintCluster, paintLink, paintNode],
   )
 
   const hoveredNote = hoverId ? index.noteById.get(hoverId) : undefined
@@ -291,53 +383,9 @@ export default function GraphView({
       .velocityDecay(0.36) as Simulation<SimNode, SimLink>
 
     const applyPositions = () => {
-      for (const node of nodes) {
-        const element = nodeElements.current.get(node.id)
-        if (element) element.setAttribute('transform', `translate(${node.x ?? 0} ${node.y ?? 0})`)
-        const hit = dotHitElements.current.get(node.id)
-        if (hit) hit.setAttribute('transform', `translate(${node.x ?? 0} ${node.y ?? 0})`)
-      }
-      for (const link of links) {
-        const element = linkElements.current.get(link.id)
-        if (!element) continue
-        const source = link.source
-        const target = link.target
-        if (typeof source === 'string' || typeof source === 'number') continue
-        if (typeof target === 'string' || typeof target === 'number') continue
-        element.setAttribute('x1', String(source.x ?? 0))
-        element.setAttribute('y1', String(source.y ?? 0))
-        element.setAttribute('x2', String(target.x ?? 0))
-        element.setAttribute('y2', String(target.y ?? 0))
-      }
-      for (const [categoryId, members] of clusterMembers) {
-        const ellipse = clusterEllipses.current.get(categoryId)
-        const label = clusterLabels.current.get(categoryId)
-        if (!ellipse && !label) continue
-        let minX = Number.POSITIVE_INFINITY
-        let minY = Number.POSITIVE_INFINITY
-        let maxX = Number.NEGATIVE_INFINITY
-        let maxY = Number.NEGATIVE_INFINITY
-        for (const node of members) {
-          const x = node.x ?? 0
-          const y = node.y ?? 0
-          minX = Math.min(minX, x - node.radius)
-          maxX = Math.max(maxX, x + node.radius)
-          minY = Math.min(minY, y - node.radius)
-          maxY = Math.max(maxY, y + node.radius)
-        }
-        const left = minX - CLUSTER_PAD_X
-        const right = maxX + CLUSTER_PAD_X
-        const top = minY - CLUSTER_PAD_TOP
-        const bottom = maxY + CLUSTER_PAD_BOTTOM
-        const centerX = (left + right) / 2
-        const centerY = (top + bottom) / 2
-        ellipse?.setAttribute('cx', String(centerX))
-        ellipse?.setAttribute('cy', String(centerY))
-        ellipse?.setAttribute('rx', String((right - left) / 2))
-        ellipse?.setAttribute('ry', String((bottom - top) / 2))
-        label?.setAttribute('x', String(centerX))
-        label?.setAttribute('y', String(top + 22))
-      }
+      for (const node of nodes) paintNode(node)
+      for (const link of links) paintLink(link)
+      for (const categoryId of clusterMembers.keys()) paintCluster(categoryId)
     }
 
     simulation.on('tick', applyPositions)
@@ -356,7 +404,7 @@ export default function GraphView({
       simulation.stop()
       if (simulationRef.current === simulation) simulationRef.current = null
     }
-  }, [simNodes, simLinks, clusters, clusterMembers, fitView])
+  }, [simNodes, simLinks, clusters, clusterMembers, fitView, paintNode, paintLink, paintCluster])
 
   useEffect(() => {
     const element = containerRef.current
@@ -381,6 +429,10 @@ export default function GraphView({
     const svg = svgRef.current
     if (!svg) return
     const handleWheel = (event: WheelEvent) => {
+      // Le zoom n'obéit qu'à un geste à deux doigts : le pincement tactile
+      // (deux pointeurs, plus bas) ou le pincement d'un pavé tactile, que le
+      // navigateur signale par un wheel avec ctrlKey. Une molette seule ne zoome pas.
+      if (!event.ctrlKey) return
       event.preventDefault()
       viewInteracted.current = true
       const rect = svg.getBoundingClientRect()
@@ -536,6 +588,10 @@ export default function GraphView({
   }, [focusRequest])
 
   useEffect(() => {
+    if (nodeReturn.current) {
+      cancelAnimationFrame(nodeReturn.current.frame)
+      nodeReturn.current = null
+    }
     setHoverId(null)
     setTooltip(null)
   }, [index])
@@ -555,7 +611,59 @@ export default function GraphView({
     setView(next)
   }, [])
 
+  const cancelReturn = useCallback(() => {
+    if (!nodeReturn.current) return
+    cancelAnimationFrame(nodeReturn.current.frame)
+    nodeReturn.current = null
+  }, [])
+
+  // Une bulle lâchée hors de son île y revient d'elle-même : on la ramène en douceur
+  // à l'intérieur de l'ellipse, puis on relâche l'épingle pour que la simulation la stabilise.
+  const returnInsideCluster = useCallback(
+    (node: SimNode, bounds: ClusterBounds) => {
+      const startX = node.x ?? bounds.cx
+      const startY = node.y ?? bounds.cy
+      const dx = startX - bounds.cx
+      const dy = startY - bounds.cy
+      const rx = Math.max(1, bounds.rx)
+      const ry = Math.max(1, bounds.ry)
+      const distance = Math.sqrt((dx / rx) ** 2 + (dy / ry) ** 2)
+      const scale = distance > 0 ? 0.85 / distance : 0
+      const targetX = bounds.cx + dx * scale
+      const targetY = bounds.cy + dy * scale
+      const duration = 420
+      const start = performance.now()
+
+      const move = (x: number, y: number) => {
+        node.fx = x
+        node.fy = y
+        node.x = x
+        node.y = y
+        paintNodeArea(node)
+      }
+
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration)
+        const eased = 1 - (1 - progress) ** 3
+        move(startX + (targetX - startX) * eased, startY + (targetY - startY) * eased)
+        if (progress < 1) {
+          nodeReturn.current = { id: node.id, frame: requestAnimationFrame(step) }
+          return
+        }
+        nodeReturn.current = null
+        node.fx = null
+        node.fy = null
+        simulationRef.current?.alpha(0.2).restart()
+      }
+
+      cancelReturn()
+      nodeReturn.current = { id: node.id, frame: requestAnimationFrame(step) }
+    },
+    [cancelReturn, paintNodeArea],
+  )
+
   const reorganize = useCallback(() => {
+    cancelReturn()
     for (const node of nodesData.current) {
       node.fx = null
       node.fy = null
@@ -567,7 +675,7 @@ export default function GraphView({
     window.setTimeout(() => {
       if (!viewInteracted.current) fitView(false)
     }, 1800)
-  }, [fitView])
+  }, [cancelReturn, fitView])
 
   const centerOn = useCallback((node: SimNode) => {
     const { w, h } = sizeRef.current
@@ -645,19 +753,25 @@ export default function GraphView({
     if (event.button !== 0 || touchPointers.current.size >= 2) return
     event.stopPropagation()
     setTooltip(null)
+    const wasReturning = nodeReturn.current?.id === node.id
+    cancelReturn()
     const point = toGraphPoint(event.clientX, event.clientY)
+    const bounds = clusterBounds.current.get(node.category)
     dragRef.current = {
       id: node.id,
       moved: false,
-      wasPinned: node.fx != null || node.fy != null,
+      wasPinned: !wasReturning && (node.fx != null || node.fy != null),
       dx: (node.x ?? 0) - point.x,
       dy: (node.y ?? 0) - point.y,
+      bounds: bounds ? { ...bounds } : null,
     }
     event.currentTarget.setPointerCapture(event.pointerId)
     node.fx = node.x
     node.fy = node.y
     viewInteracted.current = true
-    simulationRef.current?.alphaTarget(0.12).restart()
+    // Pas de redémarrage de la simulation : peindre tout le graphe à chaque frame
+    // provoquait un à-coup à la prise du nœud. Seule sa zone est repeinte au glisser.
+    simulationRef.current?.alphaTarget(0)
   }
 
   function handleNodePointerMove(event: ReactPointerEvent<SVGElement>, node: SimNode) {
@@ -673,9 +787,7 @@ export default function GraphView({
     node.fy = y
     node.x = x
     node.y = y
-    const element = nodeElements.current.get(node.id)
-    element?.setAttribute('transform', `translate(${x} ${y})`)
-    dotHitElements.current.get(node.id)?.setAttribute('transform', `translate(${x} ${y})`)
+    paintNodeArea(node)
   }
 
   function handleNodePointerUp(event: ReactPointerEvent<SVGElement>, node: SimNode) {
@@ -692,6 +804,14 @@ export default function GraphView({
         node.fy = null
       }
       onSelect(node.id)
+      return
+    }
+    if (drag.bounds) {
+      const x = node.x ?? 0
+      const y = node.y ?? 0
+      const { cx, cy, rx, ry } = drag.bounds
+      const outside = ((x - cx) / Math.max(1, rx)) ** 2 + ((y - cy) / Math.max(1, ry)) ** 2 > 1
+      if (outside) returnInsideCluster(node, drag.bounds)
     }
   }
 
@@ -902,7 +1022,7 @@ export default function GraphView({
 
       <div className="graph-hint" aria-hidden="true">
         <span>
-          <b>Molette</b> zoomer
+          <b>Pincer</b> zoomer
         </span>
         <span>
           <b>Glisser</b> déplacer
