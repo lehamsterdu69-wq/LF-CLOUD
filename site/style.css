@@ -258,17 +258,6 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
   .point[aria-current="true"]::before{width:22px;background:var(--navy)}
 }
 
-/* Feuille de contact (§7, §9, §12) */
-.voile{position:fixed;inset:0;z-index:30;background:var(--night);opacity:0}
-.feuille{position:fixed;z-index:31;display:flex;flex-direction:column;gap:.65rem;padding:1.1rem;color:var(--navy);background:rgb(255 255 255 / .8);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgb(255 255 255 / .7);box-shadow:0 30px 70px -20px rgb(2 15 46 / .55);border-radius:26px;width:min(320px,calc(100vw - 1.5rem))}
-.feuille-titre{font-weight:700;font-size:1.15rem;text-align:center;letter-spacing:-.012em}
-.feuille .btn{width:100%}
-.poignee{display:none}
-@media (max-width:759px){
-  .feuille{left:.5rem;right:.5rem;bottom:.5rem;width:auto;touch-action:none;padding-bottom:max(1.1rem,env(safe-area-inset-bottom))}
-  .poignee{display:block;width:38px;height:5px;margin:-.4rem auto .2rem;border-radius:99px;background:rgb(3 27 78 / .25)}
-}
-
 /* Formulaire : on valide au fur et à mesure (§16) */
 .erreur{color:#b3261e;font-size:.85rem}
 .form [aria-invalid="true"]{border-color:#b3261e}
@@ -276,14 +265,13 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
 /* §14 Accessibilité */
 @media (prefers-reduced-motion:reduce){
   .btn,.product,.needs a,.metiers a,.check,.point{transform:none!important}
-  .feuille,.voile{transition:opacity .2s ease!important}
 }
 @media (prefers-reduced-transparency:reduce){
-  .top-in,.top.defile .top-in,.feuille{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .top-in,.top.defile .top-in{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
   .top::before{display:none}
 }
 @media (prefers-contrast:more){
-  .top-in,.top.defile .top-in,.feuille{background:#fff;border:1px solid var(--navy)}
+  .top-in,.top.defile .top-in{background:#fff;border:1px solid var(--navy)}
 }
 
 /* Fiches associés : elles se soulèvent au survol et ouvrent « À propos de nous » */

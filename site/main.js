@@ -69,7 +69,7 @@
   /* Lien vers une section : elle doit être à sa place avant le saut */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="#"]');
-    if (!a || a.matches('.top .btn') || !a.hash || a.pathname !== location.pathname) { return; }
+    if (!a || !a.hash || a.pathname !== location.pathname) { return; }
     var but = document.getElementById(a.hash.slice(1));
     if (but && but.montrer) { but.montrer(); }
   }, true);
@@ -162,90 +162,7 @@
   }
   if ($('.products')) { carrousel($('.products')); }
 
-  /* Feuille « Nous contacter » : sort du bouton sur ordinateur, monte du bas sur téléphone */
-  var bouton = $('.top .btn'), contenu = $('main'), form = $('#formulaire'), fige = false;
-  function vers(qui) { return form ? '#ecrire' : '/' + (qui === 'tous' ? '' : '?pour=' + qui) + '#ecrire'; }
-  var voile = document.createElement('div'); voile.className = 'voile'; voile.hidden = true;
-  var feuille = document.createElement('div'); feuille.className = 'feuille'; feuille.hidden = true;
-  feuille.setAttribute('role', 'dialog'); feuille.setAttribute('aria-modal', 'true'); feuille.setAttribute('aria-label', 'Nous contacter');
-  feuille.innerHTML = '<div class="poignee" aria-hidden="true"></div><p class="feuille-titre">Nous contacter</p>' +
-    '<a class="btn btn-dark" href="' + vers('axel') + '" data-to="axel">Écrire à Axel</a>' +
-    '<a class="btn btn-dark" href="' + vers('eloi') + '" data-to="eloi">Écrire à Éloi</a>' +
-    '<a class="btn btn-main" href="' + vers('tous') + '" data-to="tous">Écrire aux deux</a>' +
-    '<button class="btn btn-light fermer" type="button">Fermer</button>';
-  document.body.append(voile, feuille);
-  var ouverte = false;
-  var rf = ressort(0, function (p) {
-    if (telephone.matches) {
-      var h = feuille.offsetHeight + 24;
-      feuille.style.transform = calme ? '' : 'translateY(' + (1 - p) * h + 'px)';
-      feuille.style.opacity = calme ? p : 1; feuille.style.filter = '';
-      voile.style.opacity = Math.max(0, Math.min(1, p)) * 0.45;
-      if (!calme && !fige) { contenu.style.transformOrigin = '50% ' + (window.scrollY + window.innerHeight / 2) + 'px'; contenu.style.transform = p <= 0 ? '' : 'scale(' + (1 - 0.045 * Math.min(1, p)) + ')'; }
-    } else {
-      var q = Math.max(0, Math.min(1, p));
-      feuille.style.transform = calme ? '' : 'scale(' + (0.86 + 0.14 * p) + ')';
-      feuille.style.opacity = q; feuille.style.filter = q >= 1 || calme ? '' : 'blur(' + (1 - q) * 8 + 'px)';
-      voile.style.opacity = 0;
-    }
-  }, 0.001);
-  function placer() {
-    feuille.style.top = feuille.style.right = '';
-    if (telephone.matches) { feuille.style.transformOrigin = '50% 100%'; return; }
-    var r = bouton.getBoundingClientRect();
-    feuille.style.top = (r.bottom + 14) + 'px';
-    feuille.style.right = Math.max(12, document.documentElement.clientWidth - r.right) + 'px';
-    feuille.style.transformOrigin = 'calc(100% - ' + r.width / 2 + 'px) -14px';
-  }
-  function ouvrir(o) {
-    ouverte = true; fige = false; voile.hidden = feuille.hidden = false; placer();
-    bouton.setAttribute('aria-expanded', 'true');
-    rf.vers(1, o || { amorti: 0.85, reponse: 0.32 });
-    $('.btn', feuille).focus({ preventScroll: true });
-  }
-  function fermer(o) {
-    ouverte = false; bouton.setAttribute('aria-expanded', 'false');
-    o = o || {}; o.reponse = o.reponse || 0.3;
-    o.fin = function () { if (!ouverte) { voile.hidden = feuille.hidden = true; contenu.style.transform = ''; } };
-    voile.style.pointerEvents = 'none'; rf.vers(0, o); bouton.focus({ preventScroll: true });
-  }
-  bouton.setAttribute('aria-haspopup', 'dialog'); bouton.setAttribute('aria-expanded', 'false');
-  bouton.addEventListener('click', function (e) { e.preventDefault(); voile.style.pointerEvents = ''; if (ouverte) { fermer(); } else { ouvrir(); } });
-  voile.addEventListener('click', function () { fermer(); });
-  $('.fermer', feuille).addEventListener('click', function () { fermer(); });
-  document.addEventListener('keydown', function (e) {
-    if (!ouverte) { return; }
-    if (e.key === 'Escape') { fermer(); return; }
-    if (e.key === 'Tab') {
-      var f = $$('a,button', feuille), a = f[0], z = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
-      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
-    }
-  });
-  var tir = null, tire = false;
-  feuille.addEventListener('pointerdown', function (e) {
-    if (!telephone.matches) { return; }
-    rf.arreter(); tire = false;
-    tir = { y: e.clientY, depart: (1 - rf.valeur) * (feuille.offsetHeight + 24), trace: [], id: e.pointerId };
-  });
-  feuille.addEventListener('pointermove', function (e) {
-    if (!tir || e.pointerId !== tir.id) { return; }
-    var dy = e.clientY - tir.y;
-    if (!tire) { if (Math.abs(dy) < 8) { return; } tire = true; tir.y = e.clientY; dy = 0; feuille.setPointerCapture(e.pointerId); }
-    var h = feuille.offsetHeight + 24, y = tir.depart + dy;
-    if (y < 0) { y = elastique(y, h); }
-    rf.poser(1 - y / h); tir.trace.push({ p: y, t: e.timeStamp });
-  });
-  function poserFeuille(e) {
-    if (!tir || e.pointerId !== tir.id) { return; }
-    if (!tire) { tir = null; if (ouverte) { rf.vers(1); } return; }
-    var h = feuille.offsetHeight + 24, y = (1 - rf.valeur) * h, v = vitesse(tir.trace), but = y + projeter(v, 0.998);
-    tir = null;
-    if (but > h / 2) { fermer({ vitesse: -v / h }); } else { rf.vers(1, { vitesse: -v / h, amorti: 0.8, reponse: 0.3 }); }
-  }
-  feuille.addEventListener('pointerup', poserFeuille);
-  feuille.addEventListener('pointercancel', poserFeuille);
-  feuille.addEventListener('click', function (e) { if (tire) { e.preventDefault(); e.stopPropagation(); tire = false; } }, true);
+  var form = $('#formulaire');
 
   /* « Écrire à … » coche la bonne personne */
   var cases = form ? $$('input[name="pour[]"]', form) : [];
@@ -254,13 +171,8 @@
     var a = e.target.closest && e.target.closest('[data-to]');
     if (!a) { return; }
     cocher(a.dataset.to);
-    // on remet la page à sa taille avant le saut, sinon il tombe à côté
-    if (feuille.contains(a)) { fige = true; contenu.style.transform = ''; fermer(); }
   });
   if (!form) { return; } // pages sans formulaire
-
-  var pour = /[?&]pour=(axel|eloi)\b/.exec(location.search);
-  if (pour) { cocher(pour[1]); }
 
   var retour = $('#retour'), envoyer = $('button[type="submit"]', form);
   var messages = { nom: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail valide.', message: 'Écrivez votre message.' };
