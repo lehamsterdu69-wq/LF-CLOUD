@@ -1,21 +1,35 @@
 (function () {
   var MAILS = { axel: 'axel.legroux@lfcloud.fr', eloi: 'eloi.forgeotdarc@lfcloud.fr' };
 
-  // Apparition au défilement, bloc par bloc
+  // Apparition au défilement : chaque grand bloc arrive d’un seul tenant, fond compris
   var motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (motionOk && 'IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('in');
-          observer.unobserve(entry.target);
+        } else if (entry.boundingClientRect.bottom < 0) {
+          entry.target.classList.add('in', 'now'); // déjà dépassé : sans effet
+        } else {
+          return;
         }
+        observer.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -12% 0px' });
-    document.querySelectorAll('[data-reveal]').forEach(function (block) {
+    }, { rootMargin: '0px 0px -10% 0px' });
+    var arrival = location.hash && document.getElementById(location.hash.slice(1));
+    document.querySelectorAll('[data-reveal]').forEach(function (content) {
+      var block = content.closest('.panel');
+      if (block === arrival) { return; }
       block.classList.add('reveal');
       observer.observe(block);
     });
+    // Lien vers une section : elle doit être à sa place avant le saut
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href*="#"]');
+      if (!link || !link.hash || link.pathname !== location.pathname) { return; }
+      var goal = document.getElementById(link.hash.slice(1));
+      if (goal && goal.classList.contains('reveal')) { goal.classList.add('in', 'now'); }
+    }, true);
   }
 
   var form = document.getElementById('formulaire');
