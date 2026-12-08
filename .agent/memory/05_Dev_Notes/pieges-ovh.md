@@ -47,10 +47,11 @@ l'accord d'Axel, est confirmée à l'écran mais pas encore exécutée à 07:51 
 (Incident > Hébergement Web > problème d'option ou de fonctionnalité). Axel a choisi de rester
 sur OVH plutôt que de revenir temporairement sur GitHub Pages.
 
-**Suite** : si les certificats disparaissent de l'onglet SSL, réactiver Let's Encrypt pour
-`lfcloud.fr` et `www.lfcloud.fr`, puis tester `https://`.
+**07:55** : la désactivation a fini par s'exécuter (environ 12 minutes après la demande) ;
+réactivation Let's Encrypt demandée pour `lfcloud.fr` et `www.lfcloud.fr`. Résultat à
+vérifier par un test de `https://`, puis à signaler sur le ticket si c'est résolu.
 
-**Solution connue** : attendre. N'ajouter la redirection vers HTTPS dans `.htaccess` qu'une fois le
+**Dans tous les cas** : n'ajouter la redirection vers HTTPS dans `.htaccess` qu'une fois le
 certificat installé, puis vérifier qu'il n'y a pas de boucle.
 
 ## Espace client illisible pour un outil
