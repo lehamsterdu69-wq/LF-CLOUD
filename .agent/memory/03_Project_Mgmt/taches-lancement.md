@@ -61,6 +61,8 @@ est validé.
 - [x] Version apple-design en ligne et animations par bloc renforcées (2026-12-08).
 - [x] Deux photos de Lyon plus bas dans la page, choisies par Axel (2026-12-08, [[site-vitrine]]).
 
+- [x] Une page par entrée du menu, accueil allégé (2026-12-08, [[site-vitrine]]).
+
 ## Contact : e-mail seulement (décision d'Axel, 2026-12-08)
 
 - Pas de panel admin ni de messagerie sur le site : le formulaire envoie un e-mail et les

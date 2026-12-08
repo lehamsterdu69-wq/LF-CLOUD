@@ -14,13 +14,16 @@ author: claude
 
 ## Structure
 
-Site statique en français, sans framework, dans `site/` :
+Site statique en français, sans framework, dans `site/`. **Une page par entrée du menu**
+(demande d'Axel, 2026-12-08 : « pas tout à l'accueil ») :
 
-- accueil `index.html` : bandeau avec une photo de Lyon (et deux autres plus bas), 3 offres avec photo et tarifs, méthode en
-  4 étapes, besoins et métiers, fiches des deux associés, formulaire ;
-- 12 pages (services, métiers, AI Act, FAQ, à propos, mentions légales) générées par
-  `python3 site/generateur/pages.py` à partir de `site/generateur/contenu.py`
-  ([[referencement-seo]]). **Modifier `contenu.py`, pas le HTML généré** ;
+- accueil : bandeau photo, 3 offres, « Pourquoi nous choisir », fiches des associés, appel au contact ;
+- `/services/` (offres, besoins, métiers), `/methode/` (4 étapes), `/a-propos/` (menu
+  « L'équipe »), `/faq/`, `/contact/` (formulaire) ; puis services détaillés, métiers, mentions ;
+- tout est généré par `python3 site/generateur/pages.py` à partir de `contenu.py` et des grands
+  blocs `generateur/blocs/*.html` (partagés entre accueil et pages). **Ne pas modifier le HTML
+  généré**, y compris la barre, le contenu et le pied de `index.html` (seul son `<head>` est manuel) ;
+- le menu reste **visible sur téléphone** (2e ligne de la barre), page courante surlignée ;
 - `404.html` (retour après 6 s), `contact.php`, `.htaccess`, `robots.txt`, `sitemap.xml`.
 
 Quand `style.css` ou `main.js` change, augmenter le `?v=` (constantes en tête de `pages.py`
@@ -51,14 +54,11 @@ et liens de `index.html`) : le serveur les garde un mois en cache.
 Application du skill `emilkowalski/skills` (apple-design) avec les photos, couleurs et boutons
 du site. Tout est dans `main.js` et à la fin de `style.css` :
 
-- barre en verre avec repère de section ; boutons qui réagissent à l'appui ;
+- barre en verre ; boutons qui réagissent à l'appui ; fondu entre les pages ;
 - sur téléphone, les 3 offres sont un carrousel qu'on fait glisser ;
-- « Nous contacter » mène **directement au formulaire** (le panneau de choix a été retiré à la
-  demande d'Axel le 2026-12-08) ;
+- « Nous contacter » mène **directement au formulaire** (`/contact/`, `?pour=axel|eloi` coche
+  la personne) ;
 - chaque grand bloc avec `data-reveal` arrive en montant sur un ressort.
-
-Piège : un lien d'ancre doit tomber juste malgré les blocs décalés (le script remet la section
-en place avant le saut).
 
 ## Lyon plus bas dans la page (choisi par Axel et en ligne le 2026-12-08)
 
@@ -93,8 +93,8 @@ Un clic n'importe où sur une tuile ouvre la page détaillée du service (demand
 
 - Fiches de l'accueil : elles se soulèvent au survol et un clic ouvre `/a-propos/` (bouton et
   e-mail gardent leur action) ; un lien « À propos de nous » sous les fiches pour le téléphone.
-- `/a-propos/` : texte de présentation fourni par Axel et les deux portraits en tuiles côte à
-  côte, même sur téléphone. Se modifie dans `contenu.py` (clé `equipe`).
+- `/a-propos/` : texte fourni par Axel, portraits en tuiles côte à côte (même sur téléphone)
+  avec tags et bouton « Écrire à » ; se modifie dans `contenu.py` (clé `equipe`).
 
 ## Contenu à garder juste
 
