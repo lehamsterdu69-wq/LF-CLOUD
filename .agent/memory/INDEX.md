@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 25 notes · 88 mentions · 64 référence(s) liée(s) · 98 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 25 notes · 89 mentions · 64 référence(s) liée(s) · 98 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -56,7 +56,7 @@ _Périmètre, jalons, décisions d'organisation, priorités._
 | [[clients-cibles]] | Clients cibles | Note | Brouillon | 2026-12-07 | 4 |
 | [[memory-lifecycle]] | Cycle de vie et triage de la mémoire | Tâche | Active | 2026-12-05 | 2 |
 | [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-07 | 3 |
-| [[journal-2026-12-07]] | Journal du 2026-12-07 : lancement de lfcloud.fr | Note | Active | 2026-12-07 | 7 |
+| [[journal-2026-12-07]] | Journal du 2026-12-07 : lancement de lfcloud.fr | Note | Active | 2026-12-08 | 7 |
 | [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 15 |
 | [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-07 | 7 |
 
@@ -74,7 +74,7 @@ _Apprentissages terrain : pièges, commandes, procédures de debug._
 | --- | --- | --- | --- | --- | --- |
 | [[agents-navigateur-et-permissions]] | Agents : navigateur, secrets et permissions | Dev note | Active | 2026-12-07 | 3 |
 | [[pieges-site-statique]] | Pièges du site (cache, fond animé, dossiers, tests) | Dev note | Active | 2026-12-07 | 4 |
-| [[pieges-ovh]] | Pièges OVH (commande, FTP, certificat, espace client) | Dev note | Active | 2026-12-07 | 5 |
+| [[pieges-ovh]] | Pièges OVH (commande, FTP, certificat, espace client) | Dev note | Active | 2026-12-08 | 5 |
 
 ## 99_Inbox — Inbox (0)
 

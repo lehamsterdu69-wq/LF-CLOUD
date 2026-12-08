@@ -4,7 +4,7 @@ type: dev-note
 status: active
 tags: [ovh, hebergement, debug]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 summary: "Ce qui a bloqué chez OVH le 2026-12-07 : bouton payer grisé, FTPS refusé, certificat lent, espace client difficile à lire."
 related: [hebergement-ovh, zone-dns-lfcloud, agents-navigateur-et-permissions]
 author: claude
@@ -39,7 +39,11 @@ l'hébergement) ; le serveur présente un certificat d'un autre nom.
 Le statut peut passer à « Actif » dans l'espace client alors que le serveur présente encore
 son certificat générique `cluster129.hosting.ovh.net` : seul un test de `https://` fait foi.
 
-**Solution** : attendre. N'ajouter la redirection vers HTTPS dans `.htaccess` qu'une fois le
+**Au 2026-12-08, 06:40** : toujours pas servi après une nuit. Le menu du certificat ne propose
+que « Désactiver SSL » (pas de régénération). Pistes : désactiver puis réactiver Let's Encrypt
+(accord d'Axel requis), ou ticket au support OVH.
+
+**Solution connue** : attendre. N'ajouter la redirection vers HTTPS dans `.htaccess` qu'une fois le
 certificat installé, puis vérifier qu'il n'y a pas de boucle.
 
 ## Espace client illisible pour un outil
