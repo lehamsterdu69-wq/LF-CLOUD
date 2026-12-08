@@ -17,13 +17,19 @@ Version donnée par Axel le **2026-12-08**. Elle remplace les montants du 2026-1
 
 ## Prestation IA (cœur de l'activité)
 
-1. **Bilan préalable** : ce que l'IA peut apporter à l'entreprise. Soit à distance (comptes
-   rendus vidéo ou longs textes sur ce que fait chaque service ou employé), soit une visite
-   de quelques heures pour observer et noter.
-2. **Bilan final** qui conduit au **devis** : ce qu'on propose de remplacer, par quoi, et ce
-   que ça apporte.
-3. **Installation** selon l'entreprise, rien de fixe (ex. comptes Claude pour la comptabilité,
-   IA en local pour la gestion des clients).
+Déroulé précisé par Axel le 2026-12-08 après-midi (il remplace l'ancien en 3 étapes) :
+
+1. **Entretien préalable** quand le client nous contacte.
+2. **Observation** : vidéos des équipes ou visite sur place.
+3. **Analyse** entre associés (notes, discussion).
+4. **Bilan préalable** : comment l'entreprise peut améliorer son activité.
+5. **Devis** : les améliorations concrétisées, avec leur prix.
+6. **Installation** (selon l'entreprise : comptes Claude, IA en local…).
+7. **Bilan final** avec le dirigeant : tout ce qui a été fait.
+8. **Formation** des employés, seulement si demandée.
+
+Le site affiche encore l'ancienne version en 4 étapes : mise à jour proposée, **en attente de
+son accord**.
 
 L'**IA en local** est une option plus chère : matériel à acheter, main-d'œuvre et maintenance
 plus coûteuses, et moins performante qu'une grande IA comme Claude. Le dire clairement.
@@ -53,6 +59,7 @@ le matériel s'ajoutent. Pas de prix dans les données structurées.
 
 - Prix du conseil seul, de la formation et de la maintenance.
 - La première rencontre est-elle toujours gratuite ?
+- Si le client s'arrête après le bilan préalable ou le devis, le bilan est-il payant ?
 
 Les abonnements à des outils d'IA sont à souscrire au nom des clients ou d'un adulte
 responsable, selon les conditions de chaque éditeur. Voir [[cadre-juridique]].
