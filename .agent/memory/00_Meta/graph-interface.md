@@ -39,7 +39,9 @@ frontmatter : changer un mot-clé se fait en changeant les tags ou l'ordre des n
 | Action | Effet |
 | --- | --- |
 | Molette | Zoom centré sur le curseur |
+| Pincer avec deux doigts | Zoomer autour du milieu des doigts (mobile) |
 | Glisser le fond | Déplacer la vue |
+| Glisser à un doigt | Déplacer la vue (mobile) |
 | Glisser un nœud | Épingler le nœud à cet endroit |
 | Double-clic | Centrer sur le nœud |
 | `/` | Aller à la recherche |

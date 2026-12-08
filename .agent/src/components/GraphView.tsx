@@ -57,6 +57,19 @@ type DragState = {
   dy: number
 }
 
+type TouchPointer = {
+  x: number
+  y: number
+  moved: boolean
+}
+
+type PinchState = {
+  distance: number
+  midX: number
+  midY: number
+  view: { x: number; y: number; k: number }
+}
+
 const MIN_ZOOM = 0.2
 const MAX_ZOOM = 3.2
 const KEYWORD_CHAR_WIDTH = 4.9
@@ -144,6 +157,10 @@ export default function GraphView({
   const panRef = useRef<PanState | null>(null)
   const dragRef = useRef<DragState | null>(null)
   const viewInteracted = useRef(false)
+  const touchPointers = useRef(new Map<number, TouchPointer>())
+  const pinchRef = useRef<PinchState | null>(null)
+  const touchTapRef = useRef<{ id: number; background: boolean } | null>(null)
+  const pinchedRef = useRef(false)
 
   const clusters = useMemo(
     () => buildClusters(index, sizeRef.current.w, sizeRef.current.h),
@@ -384,6 +401,128 @@ export default function GraphView({
     return () => svg.removeEventListener('wheel', handleWheel)
   }, [])
 
+  // Pincement tactile : deux doigts zooment autour de leur milieu, un doigt déplace la vue.
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+
+    const startPinch = () => {
+      const points = [...touchPointers.current.values()].slice(0, 2)
+      if (points.length < 2) return
+      const rect = svg.getBoundingClientRect()
+      const [a, b] = points
+      pinchRef.current = {
+        distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        midX: (a.x + b.x) / 2 - rect.left,
+        midY: (a.y + b.y) / 2 - rect.top,
+        view: { ...viewRef.current },
+      }
+      pinchedRef.current = true
+      touchTapRef.current = null
+      panRef.current = null
+      setPanning(false)
+      const drag = dragRef.current
+      if (drag) {
+        const node = nodesData.current.find((entry) => entry.id === drag.id)
+        if (node) {
+          node.fx = null
+          node.fy = null
+        }
+        dragRef.current = null
+      }
+      viewInteracted.current = true
+    }
+
+    const applyPinch = () => {
+      const pinch = pinchRef.current
+      const points = [...touchPointers.current.values()].slice(0, 2)
+      if (!pinch || points.length < 2) return
+      const rect = svg.getBoundingClientRect()
+      const [a, b] = points
+      const distance = Math.hypot(a.x - b.x, a.y - b.y)
+      const midX = (a.x + b.x) / 2 - rect.left
+      const midY = (a.y + b.y) / 2 - rect.top
+      const k = clamp(pinch.view.k * (distance / pinch.distance), MIN_ZOOM, MAX_ZOOM)
+      const anchorX = (pinch.midX - pinch.view.x) / pinch.view.k
+      const anchorY = (pinch.midY - pinch.view.y) / pinch.view.k
+      const next = { k, x: midX - anchorX * k, y: midY - anchorY * k }
+      viewRef.current = next
+      setView(next)
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse' || event.button > 0) return
+      touchPointers.current.set(event.pointerId, {
+        x: event.clientX,
+        y: event.clientY,
+        moved: false,
+      })
+      const target = event.target instanceof Element ? event.target : null
+      touchTapRef.current = {
+        id: event.pointerId,
+        background: !target?.closest('.node'),
+      }
+      if (touchPointers.current.size >= 2) startPinch()
+    }
+
+    const handlePointerMove = (event: PointerEvent) => {
+      const pointer = touchPointers.current.get(event.pointerId)
+      if (!pointer) return
+      const dx = event.clientX - pointer.x
+      const dy = event.clientY - pointer.y
+      if (Math.abs(dx) + Math.abs(dy) > 3) pointer.moved = true
+      pointer.x = event.clientX
+      pointer.y = event.clientY
+
+      if (pinchRef.current && touchPointers.current.size >= 2) {
+        applyPinch()
+        return
+      }
+      if (touchPointers.current.size !== 1 || dragRef.current) return
+      if (dx === 0 && dy === 0) return
+      viewInteracted.current = true
+      const current = viewRef.current
+      const next = { ...current, x: current.x + dx, y: current.y + dy }
+      viewRef.current = next
+      setView(next)
+    }
+
+    const handlePointerUp = (event: PointerEvent) => {
+      const pointer = touchPointers.current.get(event.pointerId)
+      if (!pointer) return
+      touchPointers.current.delete(event.pointerId)
+      const wasPinching = pinchRef.current != null
+      if (touchPointers.current.size < 2) pinchRef.current = null
+
+      if (touchPointers.current.size === 0) {
+        const tap = touchTapRef.current
+        if (
+          tap &&
+          tap.id === event.pointerId &&
+          tap.background &&
+          !pointer.moved &&
+          !wasPinching &&
+          !pinchedRef.current
+        ) {
+          onSelect(null)
+        }
+        pinchedRef.current = false
+        touchTapRef.current = null
+      }
+    }
+
+    svg.addEventListener('pointerdown', handlePointerDown, true)
+    svg.addEventListener('pointermove', handlePointerMove, true)
+    window.addEventListener('pointerup', handlePointerUp, true)
+    window.addEventListener('pointercancel', handlePointerUp, true)
+    return () => {
+      svg.removeEventListener('pointerdown', handlePointerDown, true)
+      svg.removeEventListener('pointermove', handlePointerMove, true)
+      window.removeEventListener('pointerup', handlePointerUp, true)
+      window.removeEventListener('pointercancel', handlePointerUp, true)
+    }
+  }, [onSelect])
+
   useEffect(() => {
     if (!focusRequest) return
     const node = nodesData.current.find((entry) => entry.id === focusRequest.id)
@@ -448,7 +587,7 @@ export default function GraphView({
   }, [])
 
   function handleBackgroundPointerDown(event: ReactPointerEvent<SVGRectElement>) {
-    if (event.button !== 0) return
+    if (event.button !== 0 || event.pointerType !== 'mouse') return
     viewInteracted.current = true
     const current = viewRef.current
     panRef.current = {
@@ -503,7 +642,7 @@ export default function GraphView({
   }
 
   function handleNodePointerDown(event: ReactPointerEvent<SVGElement>, node: SimNode) {
-    if (event.button !== 0) return
+    if (event.button !== 0 || touchPointers.current.size >= 2) return
     event.stopPropagation()
     setTooltip(null)
     const point = toGraphPoint(event.clientX, event.clientY)
