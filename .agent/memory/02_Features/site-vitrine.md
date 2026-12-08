@@ -4,7 +4,7 @@ type: feature
 status: active
 tags: [site, logo, marque, design]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 summary: "Structure du site en ligne sur lfcloud.fr, identité visuelle et préférences de design d'Axel."
 related: [offre-et-tarifs, referencement-seo, hebergement-ovh, email-et-formulaire]
 author: claude
@@ -50,7 +50,8 @@ et liens de `index.html`) : le serveur les garde un mois en cache.
 - Titre « Co-PDG » affiché sur les fiches : non officiel ([[cadre-juridique]]).
 - Pied de page : entreprise en cours de création, aucune affiliation avec Anthropic.
 - Prix des assistants et de la formation non fixés : « Nous consulter ».
-- Les fiches affichent aussi un téléphone par associé (non noté ici).
+- **Aucun numéro de téléphone** sur le site : retirés à la demande d'Axel le 2026-12-08. Le
+  contact passe par l'e-mail et le formulaire (le champ « Téléphone » du visiteur reste).
 
 ## Fond animé
 

@@ -4,7 +4,7 @@ type: feature
 status: active
 tags: [seo, google, search-console, lyon]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 summary: "Positionnement visé, pages et mots-clés, balisage technique et suivi dans Google Search Console."
 related: [site-vitrine, clients-cibles, offre-et-tarifs, zone-dns-lfcloud]
 author: claude
@@ -57,7 +57,7 @@ promesse de conformité.
 - Uniquement des faits vrais : pas de clients, d'avis, de labels ou de chiffres inventés
   (pas de Qualiopi, pas de financement OPCO).
 - Pas de pages quasi identiques par ville ou par métier : Google les traite comme du spam.
-- Pas de numéro de téléphone dans les données structurées ni sur les nouvelles pages.
+- Pas de numéro de téléphone sur le site ni dans les données structurées.
 
 ## Google Search Console
 

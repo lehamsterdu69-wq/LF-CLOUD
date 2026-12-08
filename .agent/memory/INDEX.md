@@ -43,8 +43,8 @@ _Une note par fonctionnalité : comportement attendu, règles, cas limites._
 | --- | --- | --- | --- | --- | --- |
 | [[email-et-formulaire]] | E-mail professionnel et formulaire de contact | Feature | Active | 2026-12-07 | 5 |
 | [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-07 | 7 |
-| [[referencement-seo]] | Référencement Google (SEO) | Feature | Active | 2026-12-07 | 7 |
-| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-07 | 9 |
+| [[referencement-seo]] | Référencement Google (SEO) | Feature | Active | 2026-12-08 | 7 |
+| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-08 | 9 |
 
 ## 03_Project_Mgmt — Project Mgmt (7)
 
@@ -58,7 +58,7 @@ _Périmètre, jalons, décisions d'organisation, priorités._
 | [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-07 | 3 |
 | [[journal-2026-12-07]] | Journal du 2026-12-07 : lancement de lfcloud.fr | Note | Active | 2026-12-08 | 7 |
 | [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 15 |
-| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-07 | 7 |
+| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-08 | 7 |
 
 ## 04_Archive — Archive (0)
 

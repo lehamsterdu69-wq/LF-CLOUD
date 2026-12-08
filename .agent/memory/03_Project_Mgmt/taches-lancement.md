@@ -4,7 +4,7 @@ type: task
 status: active
 tags: [todo, lancement]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 summary: "Chantiers faits et ouverts avant le lancement."
 related: [lfcloud-vue-ensemble, site-vitrine, cadre-juridique, referencement-seo]
 author: claude
@@ -26,8 +26,8 @@ author: claude
 - [ ] Envoyer `sitemap.xml` à Google et demander l'indexation ([[referencement-seo]]).
 - [ ] Confirmer la réception du message de test du formulaire.
 - [ ] Nommer un directeur de la publication adulte dans les mentions légales.
-- [ ] Décider si les téléphones restent affichés sur l'accueil (visibles via Google) ;
-      accord de chacun des deux associés.
+- [x] Numéros de téléphone retirés du site et de la copie publique (2026-12-08). Ils restent
+      dans l'historique Git des deux dépôts.
 - [ ] Garder ou supprimer la redirection `contact@` ; si gardée, la tester.
 - [ ] Donner à Éloi un accès OVH (contact technique du domaine).
 - [ ] Éloi change le mot de passe de sa boîte.
