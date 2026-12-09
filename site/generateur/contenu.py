@@ -75,7 +75,7 @@ PAGES = [
 </ul>
 <p>Tout dépend de vous. Nous pouvons aussi assurer la maintenance du système.</p>"""),
 ("5. Le bilan final", """<p>Avec le dirigeant, nous passons en revue tout ce qui a été fait. La formation de vos employés vient ensuite, si vous la demandez.</p>"""),
-("L’IA en local, en option", """<p>C’est possible, mais plus cher : il faut acheter du matériel, l’installation demande plus de main-d’œuvre et la maintenance coûte davantage. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Elle se justifie surtout quand vos données doivent rester chez vous. <a href="/ia-locale-entreprise/">En savoir plus sur l’IA en local</a>.</p>"""),
+("L’IA en local, en option", """<p>C’est possible, pour environ 800 € d’installation : il faut en plus acheter du matériel, l’installation demande plus de main-d’œuvre et la maintenance coûte davantage. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Elle se justifie surtout quand vos données doivent rester chez vous. <a href="/ia-locale-entreprise/">En savoir plus sur l’IA en local</a>.</p>"""),
 ("Les prix", """<p>L’entretien préalable est gratuit. Une installation revient à environ 400 € au total, bilan compris. Le bilan (environ 100 €) est validé avec vous avant l’observation. Le devis, lui, varie selon la taille de l’entreprise et ce que vous faites installer. La formation, si vous la demandez ensuite, coûte environ 50 € la séance. Les abonnements aux outils d’IA, pris à votre nom, et le matériel éventuel s’ajoutent. Il n’y a pas de devis en ligne.</p>"""),
 ],
 "faq": [
@@ -93,7 +93,7 @@ PAGES = [
 "h1": "L’IA en local : un modèle de langage sur vos propres machines",
 "intro": "Au lieu d’envoyer vos textes à un service en ligne, le modèle tourne chez vous. Vos documents ne quittent pas l’entreprise.",
 "service": {"nom": "Installation d’une IA en local (LLM sur site)"},
-"prix": ("Tarif", "Plus cher qu’une IA en ligne", "matériel à acheter, installation et maintenance plus coûteuses"),
+"prix": ("Installation, environ", "800\u00a0€", "matériel à acheter en plus ; maintenance plus coûteuse qu’en ligne (indicatif)"),
 "sections": [
 ("Quand c’est le bon choix", """<ul>
 <li>Vous traitez des données confidentielles : dossiers clients, santé, finances, secret professionnel.</li>
@@ -101,7 +101,7 @@ PAGES = [
 <li>Vous préférez investir dans une machine plutôt que payer un abonnement par utilisateur.</li>
 <li>L’outil doit continuer à fonctionner sans connexion internet.</li>
 </ul>"""),
-("Quand ce n’est pas le bon choix", """<p>L’IA en local coûte plus cher : il faut acheter du matériel, l’installation demande plus de main-d’œuvre et la maintenance est plus lourde. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Si vos données ne sont pas sensibles, un abonnement est souvent plus simple et moins cher. Nous vous le disons avant que vous dépensiez.</p>"""),
+("Quand ce n’est pas le bon choix", """<p>L’IA en local coûte plus cher : environ 800 € d’installation, avec du matériel à acheter en plus, plus de main-d’œuvre à l’installation et une maintenance plus lourde. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Si vos données ne sont pas sensibles, un abonnement est souvent plus simple et moins cher. Nous vous le disons avant que vous dépensiez.</p>"""),
 ("En local ou en ligne ?", """<div class="tableau"><table>
 <thead><tr><th></th><th>IA en local</th><th>IA en ligne</th></tr></thead>
 <tbody>
@@ -299,12 +299,12 @@ PAGES = [
 "faq": [
 ("Que fait LF Cloud ?", "Trois offres sur mesure pour les entreprises : une IA adaptée à votre travail (bilan, installation, formation, maintenance), des sites internet, et du conseil et de la formation sur l’IA sans installation."),
 ("Où êtes-vous ?", "À Lyon. Le bilan peut se faire à distance, avec des comptes rendus en vidéo ou par écrit, ou lors d’une visite de quelques heures. Pour une adresse éloignée, écrivez-nous d’abord."),
-("Combien coûte une prestation ?", "À titre indicatif : l’entretien préalable est gratuit. Une installation d’IA coûte environ 400\u00a0€ au total, bilan de 100\u00a0€ compris, et le devis varie selon la taille de l’entreprise ; une IA en local coûte plus cher. La formation après installation coûte environ 50\u00a0€ la séance. Le conseil commence à 150\u00a0€ (analyse 50\u00a0€ et bilan 100\u00a0€), et 200\u00a0€ avec la formation des équipes. Un site internet coûte environ 100\u00a0€, plus la maintenance."),
+("Combien coûte une prestation ?", "À titre indicatif : l’entretien préalable est gratuit. Une installation d’IA coûte environ 400\u00a0€ au total, bilan de 100\u00a0€ compris, et le devis varie selon la taille de l’entreprise ; une IA en local coûte environ 800\u00a0€ d’installation, matériel en plus. La formation après installation coûte environ 50\u00a0€ la séance. Le conseil commence à 150\u00a0€ (analyse 50\u00a0€ et bilan 100\u00a0€), et 200\u00a0€ avec la formation des équipes. Un site internet coûte environ 100\u00a0€, plus la maintenance."),
 ("Peut-on obtenir un devis en ligne ?", "Non. Le devis se fait uniquement après un échange avec nous."),
 ("Installez-vous quelque chose sans mon accord ?", "Non. Nous vous remettons un bilan préalable puis un devis, et nous n’installons qu’après votre accord."),
 ("Qui paie l’abonnement à l’outil d’IA ?", "L’abonnement est souscrit à votre nom et réglé directement à son éditeur."),
 ("Mes données restent-elles confidentielles ?", "Cela dépend de la solution. En local, vos documents restent sur vos machines. En ligne, nous vérifions les conditions de l’éditeur avant de recommander une offre."),
-("Faut-il acheter du matériel ?", "Pas pour un service en ligne. Pour une IA en local, oui, et l’installation comme la maintenance coûtent aussi plus cher."),
+("Faut-il acheter du matériel ?", "Pas pour un service en ligne. Pour une IA en local, oui : le matériel s’ajoute à l’installation (environ 800 €), et la maintenance coûte aussi plus cher."),
 ("La formation est-elle finançable par un OPCO ?", "Non. C’est une prise en main interne, sans certification Qualiopi."),
 ("Qui sera mon interlocuteur ?", "Les deux associés : Axel pour la direction générale et l’administratif, Éloi pour la technique et le produit."),
 ("Êtes-vous liés à un éditeur d’IA ?", "Non. LF Cloud n’est affiliée ni à Anthropic, éditeur de Claude, ni aux éditeurs des autres outils cités."),

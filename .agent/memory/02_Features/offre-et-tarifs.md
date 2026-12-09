@@ -55,7 +55,7 @@ Fixés par Axel le 2026-12-09, avec la consigne d'afficher en gros le prix final
 | Conseil | à partir de 150 € : analyse 50 € + bilan 100 € (le bilan va avec l'analyse) |
 | Conseil + formation IA de l'équipe, en option | 200 € au total (150 € + option à 50 €) |
 | Site internet | environ 100 € + maintenance (prix de la maintenance non fixé) |
-| IA en local | aucun montant, « plus cher » |
+| IA en local | environ 800 € d'installation, matériel à acheter en plus (remplace « plus cher », 2026-12-09) |
 
 Le conseil dès 150 € est affiché sur l'accueil et sur sa page. « Option à 50 € » a été lue comme la
 formation de l'équipe (150 + 50 = 200 €, comme avant) : à reconfirmer avec Axel si doute.
