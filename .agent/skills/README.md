@@ -1,7 +1,8 @@
 # Skills des agents
 
 Skills copiés depuis [wondelai/skills](https://github.com/wondelai/skills), sous licence MIT
-(voir [`LICENSE`](LICENSE)). Chaque dossier contient un `SKILL.md` et ses références.
+(voir [`LICENSE`](LICENSE)). Les sept dossiers sont dans [`marketing/`](marketing/) ; chacun
+contient un `SKILL.md` et ses références.
 
 | Dossier | Usage |
 | --- | --- |
