@@ -45,6 +45,12 @@ Ticket CS17342368 ouvert par Axel le 2026-12-09 à 13:28, état « Nouveau » (p
 **Test codecs** : réglage « Codecs » de la ligne (onglet Téléphone) passé de « g711, g729 » (automatiques :
 non) à « g711 » seul. **Résultat (2026-12-09, 13:31)** : l'appel coupe toujours au décroché ; réglage remis à
 « g711, g729 » (automatiques : non). Les codecs ne sont donc pas la cause ; la réponse du support est attendue.
+**Répondeur depuis Softcall (2026-12-09, 17:2x)** : Axel n'arrivait plus à joindre la messagerie (appel du 123 depuis
+Softcall) depuis l'activation du filtrage des appels sortants en liste blanche. Piste : la liste ne contenait que
+« Répondeur » et +331 à +339 ; la doc OVH demande d'autoriser aussi « Services OVHcloud ». Avec son accord, ajout du
+filtre « Services OVHcloud » (appels sortants, liste blanche) dans Appels > Filtrage ; il apparaît dans la
+configuration actuelle. Résultat du nouvel essai : à confirmer par Axel (sinon vérifier le mot de passe d'accès au
+répondeur, qu'il saisit lui-même, ou passer le sortant en « aucune liste active »).
 
 ## Alternatives envisagées
 
