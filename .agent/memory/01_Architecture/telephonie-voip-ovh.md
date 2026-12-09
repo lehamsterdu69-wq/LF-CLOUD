@@ -43,7 +43,8 @@ plutôt 15 à 19 € HT par mois, et changer de numéro obligerait à refaire Wh
 **Action décidée** : demander de l'aide au support OVH (Softcall est toujours fourni avec l'offre Découverte).
 Ticket CS17342368 ouvert par Axel le 2026-12-09 à 13:28, état « Nouveau » (priorité Critique), sans réponse à 13:30.
 **Test codecs** : réglage « Codecs » de la ligne (onglet Téléphone) passé de « g711, g729 » (automatiques :
-non) à « g711 » seul. Valeur d'origine à remettre si aucun effet. Résultat de l'appel de test : à noter.
+non) à « g711 » seul. **Résultat (2026-12-09, 13:31)** : l'appel coupe toujours au décroché ; réglage remis à
+« g711, g729 » (automatiques : non). Les codecs ne sont donc pas la cause ; la réponse du support est attendue.
 
 ## Alternatives envisagées
 
