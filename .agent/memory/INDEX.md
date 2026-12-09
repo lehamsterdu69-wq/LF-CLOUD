@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 26 notes · 99 mentions · 68 référence(s) liée(s) · 104 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 26 notes · 100 mentions · 68 référence(s) liée(s) · 104 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -43,7 +43,7 @@ _Une note par fonctionnalité : comportement attendu, règles, cas limites._
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
 | [[email-et-formulaire]] | E-mail professionnel et formulaire de contact | Feature | Active | 2026-12-07 | 5 |
-| [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-08 | 7 |
+| [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-09 | 7 |
 | [[referencement-seo]] | Référencement Google (SEO) | Feature | Active | 2026-12-08 | 7 |
 | [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-08 | 11 |
 

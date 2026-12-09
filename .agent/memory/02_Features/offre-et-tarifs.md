@@ -4,16 +4,17 @@ type: feature
 status: draft
 tags: [offre, prix, services]
 created: 2026-12-07
-updated: 2026-12-08
-summary: "Déroulé des 3 offres et prix indicatifs : bilan 100 €, conseil + formation 200 €, installation variable."
+updated: 2026-12-09
+summary: "Déroulé des 3 offres et prix indicatifs au 2026-12-09 : installation environ 400 €, conseil dès 150 €, site 100 € + maintenance."
 related: [lfcloud-vue-ensemble, clients-cibles, referencement-seo]
 author: claude
 ---
 
 # Offre et tarifs
 
-Version donnée par Axel le **2026-12-08**. Elle remplace les montants du 2026-12-07
-(étude 400 à 600 €, IA en local à partir de 1 000 €), à ne plus afficher.
+Prix redéfinis par Axel le **2026-12-09** (section « Prix indicatifs »). Ils remplacent ceux du
+2026-12-08 (bilan 100 € puis installation variable, conseil + formation 200 €, site 100 à 200 €)
+et ceux du 2026-12-07 (étude 400 à 600 €, IA en local à partir de 1 000 €), à ne plus afficher.
 
 ## Prestation IA (cœur de l'activité)
 
@@ -44,17 +45,20 @@ Même entretien, même observation et même bilan préalable, **sans installatio
 
 ## Prix indicatifs
 
-Fixés par Axel le 2026-12-08 après-midi (ils remplacent les « environ 400 € ») :
+Fixés par Axel le 2026-12-09, avec la consigne d'afficher en gros le prix final :
 
 | Prestation | Prix affiché |
 | --- | --- |
 | Entretien préalable | gratuit |
-| Bilan préalable (avec installation ensuite) | environ 100 €, accepté avant l'observation, compris dans le total |
-| Installation | variable selon la taille de l'entreprise |
+| Installation IA | environ 400 € au total, dont 100 € de bilan ; le devis varie selon l'entreprise |
 | Formation après installation, sur demande | environ 50 € la séance |
-| Conseil + formation, sans installation | environ 200 €, quelle que soit la taille |
-| Site internet | environ 100 à 200 €, selon la demande |
+| Conseil | à partir de 150 € : analyse 50 € + bilan 100 € (le bilan va avec l'analyse) |
+| Conseil + formation IA de l'équipe, en option | 200 € au total (150 € + option à 50 €) |
+| Site internet | environ 100 € + maintenance (prix de la maintenance non fixé) |
 | IA en local | aucun montant, « plus cher » |
+
+Le conseil dès 150 € est affiché sur l'accueil et sur sa page. « Option à 50 € » a été lue comme la
+formation de l'équipe (150 + 50 = 200 €, comme avant) : à reconfirmer avec Axel si doute.
 
 Logique : bilan, conseil et site demandent à peu près le même travail quelle que soit
 l'entreprise ; seule l'installation dépend de sa taille.
@@ -70,5 +74,5 @@ le matériel s'ajoutent. Pas de prix dans les données structurées.
 Les abonnements à des outils d'IA sont à souscrire au nom des clients ou d'un adulte
 responsable, selon les conditions de chaque éditeur. Voir [[cadre-juridique]].
 
-Changer un prix = mettre à jour `site/generateur/blocs/offres.html` et `contenu.py`, puis générer
-([[referencement-seo]]).
+Changer un prix = mettre à jour `site/generateur/blocs/offres.html` et `contenu.py` (et `methode.html`),
+puis générer ([[referencement-seo]]). Le gros chiffre vient de `.price b` et `.tarif b` dans `style.css`.

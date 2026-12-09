@@ -49,7 +49,8 @@ author: claude
 ## Entreprise
 
 - [ ] Valider le montage avec parents et expert-comptable ([[cadre-juridique]]).
-- [ ] Fixer les prix du conseil seul, de la formation et de la maintenance ([[offre-et-tarifs]]).
+- [x] Prix du conseil, de la formation, du site et de l'installation fixés le 2026-12-09 ([[offre-et-tarifs]]).
+- [ ] Fixer le prix de la maintenance du site ([[offre-et-tarifs]]).
 
 ## Fini quand
 
