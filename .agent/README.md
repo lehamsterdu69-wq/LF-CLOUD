@@ -13,6 +13,8 @@ du dépôt ne garde que les points d'entrée ([`AGENTS.md`](../AGENTS.md),
   qui produit [`memory/INDEX.md`](memory/INDEX.md) et `public/graph.json`.
 - **Une interface** ([`src/`](src/)) qui dessine la mémoire comme un réseau force-directed :
   catégories, types, mentions croisées, recherche et panneau de détail.
+- **Des skills pour les agents** : sept frameworks marketing et vente, dans
+  [`.agent/skills/`](skills/).
 
 La mémoire est volontairement **peu remplie** pour l'instant : seules les notes qui
 documentent le système existent. Le socle est prêt à recevoir les notes de projet.
