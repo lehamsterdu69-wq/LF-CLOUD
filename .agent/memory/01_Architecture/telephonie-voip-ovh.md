@@ -4,8 +4,8 @@ type: decision
 status: active
 tags: ["telephonie", "ovh", "voip"]
 created: 2026-12-08
-updated: 2026-12-08
-summary: "Un numéro en 04 qui doit sonner sur deux iPhones, via une ligne VoIP OVH Découverte et Softcall. Ligne active et numéro publié sur le site le 2026-12-08 ; second iPhone à configurer."
+updated: 2026-12-09
+summary: "Un numéro en 04 qui doit sonner sur deux iPhones, via une ligne VoIP OVH Découverte et Softcall. Ligne active et numéro publié sur le site le 2026-12-08 ; Softcall coupe l'appel au décroché sur les deux appareils (2026-12-09), support OVH sollicité."
 related: ["hebergement-ovh", "taches-lancement", "lfcloud-vue-ensemble"]
 ---
 
@@ -32,6 +32,17 @@ au décroché. Un appel a ensuite marché, sans cause identifiée : fiabilité �
 appareils. Même symptôme chez lui : l'appel coupe au décroché. Le journal d'appels OVH reste vide, il
 ne sert pas au diagnostic. Décision à prendre : test à un seul appareil, sinon plan B. L'iPhone reste enregistré côté OVH. À essayer : données cellulaires, micro et
 notifications autorisés pour Softcall, test sans Wi-Fi, puis compte supprimé et reconfiguré.
+**2026-12-09, suite** : Axel refuse d'acheter une seconde ligne. Recherche : beaucoup d'avis Softcall
+décrivent la même coupure au décroché (environ 2/5 sur l'App Store). Hors Softcall, une ligne ne
+s'enregistre que sur un appareil ; la double sonnerie sur une seule ligne n'existe qu'en bêta réservée à
+Softcall. Pistes comparées, non décidées : garder Softcall avec WhatsApp en contact principal et le
+répondeur OVH ; un seul téléphone qui sonne avec une autre appli ; renvoi vers les 06 (facturé hors forfait,
+environ 0,08 € HT la minute selon la communauté OVH, filtre de sortie à ouvrir ; deux mobiles en même temps
+demandent une file d'appels, réservée aux numéros alias). Un numéro virtuel chez un autre fournisseur coûte
+plutôt 15 à 19 € HT par mois, et changer de numéro obligerait à refaire WhatsApp Business et le site.
+**Action décidée** : demander de l'aide au support OVH (Softcall est toujours fourni avec l'offre Découverte).
+**Test codecs** : réglage « Codecs » de la ligne (onglet Téléphone) passé de « g711, g729 » (automatiques :
+non) à « g711 » seul. Valeur d'origine à remettre si aucun effet. Résultat de l'appel de test : à noter.
 
 ## Alternatives envisagées
 

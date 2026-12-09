@@ -33,7 +33,7 @@ _Décisions techniques, vue d'ensemble, contrats entre composants._
 | [[hebergement-ovh]] | Hébergement OVH et envoi automatique | Décision | Active | 2026-12-07 | 11 |
 | [[publication-github-pages]] | Publication de la visualisation sur GitHub Pages | Décision | Active | 2026-12-08 | 5 |
 | [[memory-taxonomy]] | Taxonomie de la mémoire | Architecture | Stable | 2026-12-05 | 3 |
-| [[telephonie-voip-ovh]] | Téléphonie VoIP OVH | Décision | Active | 2026-12-08 | 5 |
+| [[telephonie-voip-ovh]] | Téléphonie VoIP OVH | Décision | Active | 2026-12-09 | 5 |
 | [[zone-dns-lfcloud]] | Zone DNS de lfcloud.fr | Architecture | Active | 2026-12-07 | 7 |
 
 ## 02_Features — Features (4)
