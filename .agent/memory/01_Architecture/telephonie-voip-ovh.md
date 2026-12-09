@@ -51,6 +51,11 @@ Softcall) depuis l'activation du filtrage des appels sortants en liste blanche. 
 filtre « Services OVHcloud » (appels sortants, liste blanche) dans Appels > Filtrage ; il apparaît dans la
 configuration actuelle. Résultat du nouvel essai : à confirmer par Axel (sinon vérifier le mot de passe d'accès au
 répondeur, qu'il saisit lui-même, ou passer le sortant en « aucune liste active »).
+**Confirmé (2026-12-09, 17:25)** : la messagerie (123) refonctionne depuis Softcall après l'ajout de « Services OVHcloud ».
+**Réponse OVH au ticket CS17342368 (2026-12-09, 16:09, état « En attente d'infos »)** : le support parle d'erreurs
+réseau dans l'historique des appels manqués et demande de supprimer les 2 appareils, d'en enregistrer un seul, puis
+de refaire le test sur plusieurs appels entrants (guide Softcall d'OVH). Pas encore fait : cela couperait la sonnerie
+sur l'autre téléphone pendant le test ; à décider avec Axel et Éloi avant d'agir, puis répondre au ticket.
 
 ## Alternatives envisagées
 
