@@ -56,6 +56,9 @@ répondeur, qu'il saisit lui-même, ou passer le sortant en « aucune liste acti
 réseau dans l'historique des appels manqués et demande de supprimer les 2 appareils, d'en enregistrer un seul, puis
 de refaire le test sur plusieurs appels entrants (guide Softcall d'OVH). Pas encore fait : cela couperait la sonnerie
 sur l'autre téléphone pendant le test ; à décider avec Axel et Éloi avant d'agir, puis répondre au ticket.
+**Gestion des appareils Softcall** : onglet Softphone de la ligne (2 appareils : un Android, un iPhone). Pas de suppression
+appareil par appareil : seulement « Déconnecter tous vos appareils » puis « Obtenir un code de configuration » (un appareil
+à la fois, trois au maximum). Désactiver un seul téléphone passe donc par l'appli du téléphone concerné.
 
 ## Alternatives envisagées
 
