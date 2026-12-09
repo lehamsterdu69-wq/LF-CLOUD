@@ -27,7 +27,10 @@ configuré. Réglages par défaut vérifiés : annuaire sur « Non », hors-forf
 10 € HT (seule valeur proposée). **Testé le 2026-12-08** : le premier iPhone reçoit les appels même
 application complètement fermée. Reste : le second iPhone, la double sonnerie, la messagerie.
 **Problème intermittent le même soir** : en 5G pas de sonnerie ; en Wi-Fi ça sonne mais l'appel coupe
-au décroché. Un appel a ensuite marché, sans cause identifiée : fiabilité à confirmer. L'iPhone reste enregistré côté OVH. À essayer : données cellulaires, micro et
+au décroché. Un appel a ensuite marché, sans cause identifiée : fiabilité à confirmer.
+**2026-12-09** : le second appareil (un Android, pas un iPhone) est enregistré sur la ligne, donc deux
+appareils. Même symptôme chez lui : l'appel coupe au décroché. Le journal d'appels OVH reste vide, il
+ne sert pas au diagnostic. Décision à prendre : test à un seul appareil, sinon plan B. L'iPhone reste enregistré côté OVH. À essayer : données cellulaires, micro et
 notifications autorisés pour Softcall, test sans Wi-Fi, puis compte supprimé et reconfiguré.
 
 ## Alternatives envisagées
