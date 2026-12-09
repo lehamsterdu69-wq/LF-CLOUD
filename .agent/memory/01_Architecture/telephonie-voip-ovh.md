@@ -65,13 +65,13 @@ appareil par appareil : seulement « Déconnecter tous vos appareils » puis « 
 - **Deux lignes + un numéro alias en file d'appels** (sonnerie simultanée) : environ 3,58 € TTC
   par mois, au-dessus du budget. À garder en secours.
 
-## Reste à vérifier (numéro déjà publié, à la demande d'Axel)
+## Reste à vérifier
 
-- La sonnerie simultanée sur les deux téléphones : OVH annonce jusqu'à 3 appareils par ligne,
-  sans nommer l'offre Découverte. D'autres sources (FAQ OVH, comparatif tiers) disent qu'une
-  ligne ne s'enregistre que sur un appareil à la fois : à tester dès l'activation.
-- La fiabilité de Softcall dans la durée : avis publics faibles. Application fermée : OK au premier
-  essai ; revérifier après plusieurs heures, en Wi-Fi et en 4G.
+- Double sonnerie : testée, elle fonctionne avec Softcall (deux appareils enregistrés).
+- Coupure au décroché : **2026-12-09, 17:3x**, iPhone avec le Wi-Fi coupé (donc en 4G/5G), deux
+  appareils toujours enregistrés : l'appel a sonné (Dynamic Island), il a décroché, Softcall s'est
+  ouvert et la conversation a tenu. Les coupures étaient observées en Wi-Fi : piste réseau local
+  (box, ALG SIP) à confirmer par plusieurs appels dans chaque mode avant de conclure.
 
 ## Conséquences
 
