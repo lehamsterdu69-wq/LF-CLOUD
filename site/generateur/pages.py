@@ -10,7 +10,7 @@ from contenu import METIERS, PAGES, SERVICES
 SITE = Path(__file__).resolve().parent.parent
 BASE = "https://lfcloud.fr"
 DATE = "2026-12-08"  # à avancer quand le contenu change (sert au sitemap)
-CSS = "/style.css?v=16"
+CSS = "/style.css?v=17"
 JS = "/main.js?v=7"
 WHATSAPP = "https://wa.me/33482534425?text=Bonjour%20LF%20Cloud%2C%20"
 PAR_SLUG = {p["slug"]: p for p in PAGES}

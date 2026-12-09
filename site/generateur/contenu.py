@@ -26,7 +26,7 @@ PAGES = [
 "h1": "Conseil IA à Lyon : un bilan clair, sans installation",
 "intro": "Vous voulez savoir ce que l’IA changerait chez vous sans rien installer ? Nous étudions votre travail, nous vous conseillons, et vous décidez seul de la suite.",
 "service": {"nom": "Conseil et audit en intelligence artificielle"},
-"prix": ("Environ", "200\u00a0€", "conseil et formation, quelle que soit la taille de l’entreprise (indicatif)"),
+"prix": ("À partir de", "150\u00a0€", "analyse 50\u00a0€ et bilan 100\u00a0€ ; 200\u00a0€ avec la formation de vos équipes (indicatif)"),
 "sections": [
 ("Comment ça se passe", """<p>Après un premier entretien, vous nous montrez votre travail de deux façons :</p>
 <ul>
@@ -41,8 +41,8 @@ PAGES = [
 <li>Ce que votre entreprise y gagnerait.</li>
 </ul>
 <p>Nous n’installons rien et il n’y a pas de devis : vous gardez le bilan et vous en faites ce que vous voulez.</p>"""),
-("Former vos équipes", """<p>La présentation de l’IA à vos employés est comprise dans ce tarif. <a href="/formation-ia-entreprise-lyon/">Voir la formation</a>.</p>"""),
-("Les prix", """<p>Environ 200 € pour le conseil et la formation, à titre indicatif. Le travail change peu avec la taille de l’entreprise, le prix aussi.</p>"""),
+("Former vos équipes", """<p>En option, nous présentons l’IA à vos employés : environ 50 € de plus, soit 200 € au total. <a href="/formation-ia-entreprise-lyon/">Voir la formation</a>.</p>"""),
+("Les prix", """<p>L’analyse coûte environ 50 € et le bilan environ 100 € : le bilan va avec l’analyse, donc le conseil commence à 150 €. La formation de vos équipes, en option, ajoute environ 50 €. Ces prix sont indicatifs et changent peu avec la taille de l’entreprise. Il n’y a pas de devis en ligne.</p>"""),
 ],
 "faq": [
 ("Faut-il déjà utiliser l’IA pour demander un conseil ?", "Non. Le bilan sert justement à savoir par où commencer."),
@@ -54,12 +54,12 @@ PAGES = [
 "slug": "assistant-ia-entreprise",
 "court": "IA sur mesure",
 "titre": "IA sur mesure pour votre entreprise à Lyon | LF Cloud",
-"description": "Bilan de vos activités, proposition chiffrée, environ 100\u00a0€, puis installation de l’IA adaptée à votre entreprise, à un prix qui dépend de sa taille.",
+"description": "Bilan de vos activités, proposition chiffrée, puis installation de l’IA adaptée à votre entreprise : environ 400\u00a0€ au total, le devis varie selon sa taille.",
 "kicker": "Votre IA sur mesure",
 "h1": "Une IA installée selon le travail de votre entreprise",
 "intro": "Nous regardons d’abord ce que fait votre entreprise, nous vous disons ce que l’IA peut lui apporter, puis nous installons ce que vous avez validé. Il n’y a pas de formule toute faite.",
 "service": {"nom": "IA sur mesure pour entreprise : bilan et installation"},
-"prix": ("Le bilan, environ", "100\u00a0€", "puis installation à prix variable selon la taille de l’entreprise (indicatif)"),
+"prix": ("Prix final, environ", "400\u00a0€", "dont 100\u00a0€ de bilan ; le devis varie selon la taille de l’entreprise (indicatif)"),
 "sections": [
 ("1. L’entretien et l’observation", """<p>Après un premier entretien, vous nous montrez votre travail de deux façons :</p>
 <ul>
@@ -76,7 +76,7 @@ PAGES = [
 <p>Tout dépend de vous. Nous pouvons aussi assurer la maintenance du système.</p>"""),
 ("5. Le bilan final", """<p>Avec le dirigeant, nous passons en revue tout ce qui a été fait. La formation de vos employés vient ensuite, si vous la demandez.</p>"""),
 ("L’IA en local, en option", """<p>C’est possible, mais plus cher : il faut acheter du matériel, l’installation demande plus de main-d’œuvre et la maintenance coûte davantage. Elle est aussi moins performante qu’une grande IA en ligne comme Claude. Elle se justifie surtout quand vos données doivent rester chez vous. <a href="/ia-locale-entreprise/">En savoir plus sur l’IA en local</a>.</p>"""),
-("Les prix", """<p>L’entretien préalable est gratuit. Le bilan coûte environ 100 €, validé avec vous avant l’observation et compris dans le total si vous faites installer. Le prix de l’installation, lui, varie beaucoup selon la taille de l’entreprise. La formation, si vous la demandez ensuite, coûte environ 50 € la séance. Les abonnements aux outils d’IA, pris à votre nom, et le matériel éventuel s’ajoutent. Il n’y a pas de devis en ligne.</p>"""),
+("Les prix", """<p>L’entretien préalable est gratuit. Une installation revient à environ 400 € au total, bilan compris. Le bilan (environ 100 €) est validé avec vous avant l’observation. Le devis, lui, varie selon la taille de l’entreprise et ce que vous faites installer. La formation, si vous la demandez ensuite, coûte environ 50 € la séance. Les abonnements aux outils d’IA, pris à votre nom, et le matériel éventuel s’ajoutent. Il n’y a pas de devis en ligne.</p>"""),
 ],
 "faq": [
 ("Mes données servent-elles à entraîner le modèle ?", "Cela dépend de l’éditeur et de l’offre choisie. C’est un des points que nous vérifions avant de vous recommander un abonnement."),
@@ -126,7 +126,7 @@ PAGES = [
 "h1": "Former vos employés à leurs nouveaux outils d’IA",
 "intro": "Un outil que personne n’ose utiliser ne sert à rien. Nous présentons à vos équipes ce qu’il fait, comment lui parler et où s’arrêter.",
 "service": {"nom": "Formation des équipes à l’intelligence artificielle"},
-"prix": ("Après une installation, environ", "50\u00a0€", "la séance ; sans installation, conseil et formation pour environ 200\u00a0€ (indicatif)"),
+"prix": ("Environ", "50\u00a0€", "la séance, après une installation ; en option d’un conseil (dès 150\u00a0€), 200\u00a0€ au total (indicatif)"),
 "sections": [
 ("Au programme", """<ul>
 <li>Ce que l’IA sait faire, et ce qu’elle fait mal.</li>
@@ -173,12 +173,12 @@ PAGES = [
 "slug": "creation-site-internet-lyon",
 "court": "Site internet",
 "titre": "Création de site internet sur mesure à Lyon | LF Cloud",
-"description": "Création ou refonte de site internet à Lyon : vous dites ce que vous voulez, nous le réalisons. Environ 100 à 200\u00a0€, à titre indicatif.",
+"description": "Création ou refonte de site internet à Lyon : vous dites ce que vous voulez, nous le réalisons. Environ 100\u00a0€ plus la maintenance, à titre indicatif.",
 "kicker": "Site internet",
 "h1": "Un site internet clair pour votre commerce, à Lyon",
 "intro": "Vos clients cherchent vos horaires, votre adresse et ce que vous faites. Un site simple et à jour répond à ces trois questions.",
 "service": {"nom": "Création et refonte de sites internet"},
-"prix": ("Environ", "100 à 200\u00a0€", "selon ce que vous demandez, hors maintenance (indicatif)"),
+"prix": ("Environ", "100\u00a0€", "pour la création, plus la maintenance (indicatif)"),
 "sections": [
 ("Comment ça se passe", """<p>Nous échangeons par téléphone ou par e-mail : vous nous dites ce que vous voulez sur votre site, et nous le réalisons.</p>"""),
 ("Nouveau site ou remise à neuf", """<p>Nous créons votre premier site ou nous reprenons celui que vous avez : présentation plus claire, lecture confortable sur téléphone, informations à jour.</p>"""),
@@ -195,7 +195,7 @@ PAGES = [
 </ul>
 <p>Le nom de domaine, l’hébergement et la maintenance se décident ensemble avant de commencer.</p>"""),
 ("La maintenance", """<p>Une fois le site en ligne, nous pouvons l’entretenir et le tenir à jour. C’est une option, en plus du prix de création.</p>"""),
-("Les prix", """<p>Environ 100 à 200 € à titre indicatif, selon ce que vous demandez. Il n’y a pas de devis en ligne : tout se fait après un échange avec nous.</p>"""),
+("Les prix", """<p>Environ 100 € pour la création, à titre indicatif, plus la maintenance si vous la souhaitez. Il n’y a pas de devis en ligne : tout se fait après un échange avec nous.</p>"""),
 ],
 "faq": [
 ("Pouvez-vous reprendre un site existant ?", "Oui, la refonte fait partie du service."),
@@ -280,7 +280,7 @@ PAGES = [
 <li>Transformer une liste en planning ou en rappel clair.</li>
 </ul>"""),
 ("Commencer petit", """<p>Pas besoin de tout changer. On choisit une seule tâche, on l’essaie sur de vrais exemples, et on garde l’outil seulement s’il fait gagner du temps.</p>"""),
-("Être trouvé par vos clients", """<p>Si vous n’avez pas encore de site, ou s’il date, nous pouvons aussi le créer ou le refaire pour environ 100 à 200 € hors maintenance.</p>"""),
+("Être trouvé par vos clients", """<p>Si vous n’avez pas encore de site, ou s’il date, nous pouvons aussi le créer ou le refaire pour environ 100 € hors maintenance.</p>"""),
 ],
 "faq": [
 ("Faut-il être à l’aise avec l’informatique ?", "Non. Si vous savez envoyer un message sur votre téléphone, vous pouvez apprendre à utiliser un assistant."),
@@ -299,7 +299,7 @@ PAGES = [
 "faq": [
 ("Que fait LF Cloud ?", "Trois offres sur mesure pour les entreprises : une IA adaptée à votre travail (bilan, installation, formation, maintenance), des sites internet, et du conseil et de la formation sur l’IA sans installation."),
 ("Où êtes-vous ?", "À Lyon. Le bilan peut se faire à distance, avec des comptes rendus en vidéo ou par écrit, ou lors d’une visite de quelques heures. Pour une adresse éloignée, écrivez-nous d’abord."),
-("Combien coûte une prestation ?", "À titre indicatif : l’entretien préalable est gratuit et le bilan coûte environ 100\u00a0€, compris dans le total si vous faites installer. Le prix de l’installation varie beaucoup selon la taille de l’entreprise, et une IA en local coûte plus cher. La formation après installation coûte environ 50\u00a0€ la séance. Le conseil avec formation, sans installation, coûte environ 200\u00a0€, et un site internet environ 100 à 200\u00a0€ hors maintenance."),
+("Combien coûte une prestation ?", "À titre indicatif : l’entretien préalable est gratuit. Une installation d’IA coûte environ 400\u00a0€ au total, bilan de 100\u00a0€ compris, et le devis varie selon la taille de l’entreprise ; une IA en local coûte plus cher. La formation après installation coûte environ 50\u00a0€ la séance. Le conseil commence à 150\u00a0€ (analyse 50\u00a0€ et bilan 100\u00a0€), et 200\u00a0€ avec la formation des équipes. Un site internet coûte environ 100\u00a0€, plus la maintenance."),
 ("Peut-on obtenir un devis en ligne ?", "Non. Le devis se fait uniquement après un échange avec nous."),
 ("Installez-vous quelque chose sans mon accord ?", "Non. Nous vous remettons un bilan préalable puis un devis, et nous n’installons qu’après votre accord."),
 ("Qui paie l’abonnement à l’outil d’IA ?", "L’abonnement est souscrit à votre nom et réglé directement à son éditeur."),

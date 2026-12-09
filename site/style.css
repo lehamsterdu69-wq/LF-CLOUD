@@ -69,7 +69,8 @@ nav{display:flex;align-items:center;gap:1.25rem}
 .points li{padding:.45rem 0 .45rem 1.6rem;border-top:1px solid var(--line);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%230054e0' stroke-width='2.2'%3E%3Cpath d='m2 7 3.500 3.500L12 3.500'/%3E%3C/svg%3E") 0 .95rem no-repeat;font-size:.95rem}
 .product .price{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line)}
 .price span{display:block;font-size:.85rem}
-.price b{color:var(--navy);font-size:1.5rem;font-weight:700}
+.product .price span:last-child{min-height:3.2em}
+.price b{display:block;margin:.1rem 0 .15rem;color:var(--navy);font-size:2.5rem;line-height:1.05;font-weight:700}
 
 .why{display:grid;gap:2.5rem;align-items:center}
 .reasons{margin-top:2.25rem}
@@ -195,7 +196,7 @@ footer.panel{padding-block:2.25rem;font-size:.9rem;color:#d3def6}
 .prose li+li{margin-top:.4rem}
 .prose p a{color:var(--blue)}
 .tarif{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;padding:1.1rem 1.4rem;background:var(--mist);border-radius:14px}
-.tarif b{font-size:1.6rem}
+.tarif b{font-size:2.7rem;line-height:1.05}
 .tarif span{color:var(--soft);font-size:.95rem}
 .tableau{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
