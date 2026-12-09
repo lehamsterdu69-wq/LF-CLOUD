@@ -4,7 +4,7 @@ type: task
 status: active
 tags: [todo, lancement]
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 summary: "Chantiers faits et ouverts avant le lancement."
 related: [lfcloud-vue-ensemble, site-vitrine, cadre-juridique, referencement-seo]
 author: claude
@@ -26,7 +26,8 @@ author: claude
 - [x] `sitemap.xml` envoyé à Google, indexation de l'accueil demandée (2026-12-08).
 - [x] Plan du site lu par Google (12 pages), indexation des 3 pages d'offres demandée.
 - [ ] Vérifier dans quelques jours que les pages sont indexées ([[referencement-seo]]).
-- [ ] Fermer le ticket OVH CS17330806 (accord d'Axel avant tout message).
+- [ ] Fermer le ticket OVH CS17330806 (accord d'Axel avant tout message). Au 2026-12-09 : HTTPS vérifié
+  en navigateur sur `lfcloud.fr` et `www`, OVH n'a toujours pas répondu (état « Nouveau »).
 - [ ] Confirmer la réception du message de test du formulaire.
 - [ ] Nommer un directeur de la publication adulte dans les mentions légales.
 - [x] Numéros de téléphone retirés du site et de la copie publique (2026-12-08). Ils restent

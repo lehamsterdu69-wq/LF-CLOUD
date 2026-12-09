@@ -41,6 +41,7 @@ environ 0,08 € HT la minute selon la communauté OVH, filtre de sortie à ouvr
 demandent une file d'appels, réservée aux numéros alias). Un numéro virtuel chez un autre fournisseur coûte
 plutôt 15 à 19 € HT par mois, et changer de numéro obligerait à refaire WhatsApp Business et le site.
 **Action décidée** : demander de l'aide au support OVH (Softcall est toujours fourni avec l'offre Découverte).
+Ticket CS17342368 ouvert par Axel le 2026-12-09 à 13:28, état « Nouveau » (priorité Critique), sans réponse à 13:30.
 **Test codecs** : réglage « Codecs » de la ligne (onglet Téléphone) passé de « g711, g729 » (automatiques :
 non) à « g711 » seul. Valeur d'origine à remettre si aucun effet. Résultat de l'appel de test : à noter.
 

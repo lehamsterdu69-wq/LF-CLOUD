@@ -59,7 +59,7 @@ _Périmètre, jalons, décisions d'organisation, priorités._
 | [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-08 | 4 |
 | [[journal-2026-12-07]] | Journal du 2026-12-07 : lancement de lfcloud.fr | Note | Active | 2026-12-08 | 7 |
 | [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 16 |
-| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-08 | 8 |
+| [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-09 | 8 |
 
 ## 04_Archive — Archive (0)
 
