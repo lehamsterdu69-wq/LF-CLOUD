@@ -26,8 +26,8 @@ author: claude
 - [x] `sitemap.xml` envoyé à Google, indexation de l'accueil demandée (2026-12-08).
 - [x] Plan du site lu par Google (12 pages), indexation des 3 pages d'offres demandée.
 - [ ] Vérifier dans quelques jours que les pages sont indexées ([[referencement-seo]]).
-- [ ] Fermer le ticket OVH CS17330806 (accord d'Axel avant tout message). Au 2026-12-09 : HTTPS vérifié
-  en navigateur sur `lfcloud.fr` et `www`, OVH n'a toujours pas répondu (état « Nouveau »).
+- [x] Ticket OVH CS17330806 fermé le 2026-12-10 sur demande d'Axel (bouton « Fermer le ticket », état « Fermé »,
+  sans message). HTTPS vérifié en navigateur sur `lfcloud.fr` et `www` ; OVH n'avait jamais répondu.
 - [ ] Confirmer la réception du message de test du formulaire.
 - [ ] Nommer un directeur de la publication adulte dans les mentions légales.
 - [x] Numéros de téléphone retirés du site et de la copie publique (2026-12-08). Ils restent
