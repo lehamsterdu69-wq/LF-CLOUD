@@ -10,6 +10,8 @@ que les points d'entrée. L'outillage s'exécute depuis la racine avec `npm --pr
 
 ## Avant toute tâche
 
+Skills disponibles : [`.agent/skills/`](.agent/skills/) (sept frameworks marketing et vente).
+
 1. Lire [`.agent/memory/INDEX.md`](.agent/memory/INDEX.md) : c'est le catalogue de toutes les notes.
 2. Ouvrir les notes pertinentes (priorité à `01_Architecture` et `02_Features`, puis
    `05_Dev_Notes` et `03_Project_Mgmt`).
