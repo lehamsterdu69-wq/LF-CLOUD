@@ -54,8 +54,13 @@ répondeur, qu'il saisit lui-même, ou passer le sortant en « aucune liste acti
 **Confirmé (2026-12-09, 17:25)** : la messagerie (123) refonctionne depuis Softcall après l'ajout de « Services OVHcloud ».
 **Réponse OVH au ticket CS17342368 (2026-12-09, 16:09, état « En attente d'infos »)** : le support parle d'erreurs
 réseau dans l'historique des appels manqués et demande de supprimer les 2 appareils, d'en enregistrer un seul, puis
-de refaire le test sur plusieurs appels entrants (guide Softcall d'OVH). Pas encore fait : cela couperait la sonnerie
-sur l'autre téléphone pendant le test ; à décider avec Axel et Éloi avant d'agir, puis répondre au ticket.
+de refaire le test sur plusieurs appels entrants (guide Softcall d'OVH).
+**2026-12-10, midi** : Axel a fait « Déconnecter tous vos appareils » (téléphone d'Éloi confisqué en classe, il sonnait
+chez la prof) puis généré un code de configuration, à usage unique, envoyé à lui seul et jamais stocké ; seul l'iPhone
+d'Axel doit être réenregistré, Éloi refera le sien plus tard avec un nouveau code. Le mot de passe SIP a changé.
+**2026-12-10, 13:05** : réponse postée sur le ticket, avec l'accord d'Axel et dans ses mots : coupures aléatoires au
+décroché surtout en Wi-Fi, environ 1 appel sur 3, sonnerie pas toujours sur les deux téléphones, mieux depuis un appel
+réussi en 4G/5G ; test à un seul appareil annoncé. Le ticket est repassé à « Ouvert » ; résultat du test à renvoyer.
 **Gestion des appareils Softcall** : onglet Softphone de la ligne (2 appareils : un Android, un iPhone). Pas de suppression
 appareil par appareil : seulement « Déconnecter tous vos appareils » puis « Obtenir un code de configuration » (un appareil
 à la fois, trois au maximum). Désactiver un seul téléphone passe donc par l'appli du téléphone concerné.
