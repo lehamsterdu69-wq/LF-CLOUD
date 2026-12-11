@@ -2,6 +2,9 @@ ErrorDocument 404 /404.html
 DirectoryIndex index.html
 Options -Indexes
 
+# llms.txt est en UTF-8 : sans cette ligne le navigateur l'affiche avec des accents cassés
+AddCharset UTF-8 .txt
+
 # Une seule adresse : https://lfcloud.fr
 # (SERVER_PORT : la condition recommandée sur l'hébergement mutualisé OVH, sans boucle)
 RewriteEngine On
