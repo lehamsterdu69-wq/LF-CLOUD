@@ -72,6 +72,12 @@ la zone DNS, retrouver la zone de saisie en parcourant les `shadowRoot`, écrire
 - Boîtes e-mail : `#/zimbra` (le lien `#/web/zimbra` de la documentation renvoie à l'accueil)
 - Base : `https://manager.eu.ovhcloud.com/`
 
+## Fichiers .txt et accents (2026-12-11)
+
+Apache OVH envoie les `.txt` en `text/plain` sans charset : les accents de `llms.txt` s'affichaient cassés
+(lus en windows-1252). Corrigé par `AddCharset UTF-8 .txt` dans `site/.htaccess` ; vérifier l'en-tête
+`content-type` après tout nouveau fichier texte accentué.
+
 ## Liens
 
 [[zone-dns-lfcloud]], [[agents-navigateur-et-permissions]].
