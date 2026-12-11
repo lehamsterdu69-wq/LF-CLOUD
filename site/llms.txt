@@ -1,0 +1,28 @@
+# LF Cloud
+
+> LF Cloud aide les entreprises de Lyon, surtout les TPE et PME, à mettre l’IA en place : conseil, IA sur mesure, IA en local, formation des équipes et création de sites internet. Les prix sont indicatifs et il n’y a pas de devis en ligne : tout commence par un échange gratuit, par écrit, via la page Contact.
+
+- [Accueil](https://lfcloud.fr/) : présentation de LF Cloud et des offres.
+
+## Services
+
+- [IA sur mesure pour votre entreprise à Lyon](https://lfcloud.fr/assistant-ia-entreprise/) : Bilan de vos activités, proposition chiffrée, puis installation de l’IA adaptée à votre entreprise : environ 400 € au total, le devis varie selon sa taille.
+- [Création de site internet sur mesure à Lyon](https://lfcloud.fr/creation-site-internet-lyon/) : Création ou refonte de site internet à Lyon : vous dites ce que vous voulez, nous le réalisons. Environ 100 € plus la maintenance, à titre indicatif.
+- [Conseil et audit IA à Lyon pour les entreprises](https://lfcloud.fr/audit-ia-lyon/) : Conseil IA à Lyon : nous étudions le travail de vos équipes et vous remettons un bilan de ce que l’IA peut apporter. Sans rien installer.
+- [IA locale en entreprise à Lyon : vos données chez vous](https://lfcloud.fr/ia-locale-entreprise/) : Un modèle de langage sur vos propres machines : vos documents restent chez vous. Une option plus coûteuse qu’une IA en ligne.
+- [Formation IA pour les équipes à Lyon](https://lfcloud.fr/formation-ia-entreprise-lyon/) : Initiation à l’IA pour vos employés à Lyon : prise en main des outils installés, bons réflexes et limites à connaître.
+- [AI Act : la formation à l’IA est-elle obligatoire ?](https://lfcloud.fr/ai-act-formation-ia-entreprise/) : Article 4 de l’AI Act, version de juillet 2026 : ce qu’une entreprise qui utilise l’IA doit faire pour ses équipes, et par où commencer.
+
+## Pour quels métiers
+
+- [Automatisation par l’IA pour TPE et PME à Lyon](https://lfcloud.fr/automatisation-ia-pme/) : E-mails, devis, comptes rendus, saisie, recherche dans les documents : exemples de tâches qu’une TPE ou PME peut automatiser avec l’IA.
+- [IA pour cabinets d’avocats et d’expertise comptable à Lyon](https://lfcloud.fr/ia-cabinets-avocats-experts-comptables/) : Avocats, experts-comptables, assurance : utiliser l’IA quand les dossiers sont confidentiels. IA en local ou en ligne, à Lyon.
+- [IA pour artisans et commerçants à Lyon](https://lfcloud.fr/ia-artisans-commercants/) : Devis, messages clients, textes pour la boutique : comment un artisan ou un commerçant à Lyon peut gagner du temps avec l’IA.
+
+## Informations
+
+- [Notre méthode pour installer l’IA en entreprise](https://lfcloud.fr/methode/) : Entretien, bilan préalable, devis, installation, bilan final : comment LF Cloud met l’IA en place dans une entreprise à Lyon.
+- [À propos de nous](https://lfcloud.fr/a-propos/) : Qui est derrière LF Cloud : Axel Legroux et Éloi Forgeot d’Arc, à Lyon, ensemble sur chaque projet.
+- [Questions fréquentes sur l’IA en entreprise](https://lfcloud.fr/faq/) : Prix, confidentialité des données, matériel, formation, déroulement : les réponses de LF Cloud, prestataire IA à Lyon.
+- [Contacter LF Cloud, prestataire IA à Lyon](https://lfcloud.fr/contact/) : Écrivez à Axel et Éloi, de LF Cloud, à Lyon : WhatsApp, téléphone, formulaire et adresses e-mail.
+- [Mentions légales et données personnelles](https://lfcloud.fr/mentions-legales/) : Éditeur, hébergeur et traitement des données personnelles du site lfcloud.fr.

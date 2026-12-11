@@ -4,7 +4,7 @@ type: feature
 status: active
 tags: [seo, google, search-console, lyon]
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-11
 summary: "Positionnement visé, pages et mots-clés, balisage technique et suivi dans Google Search Console."
 related: [site-vitrine, clients-cibles, offre-et-tarifs, zone-dns-lfcloud]
 author: claude
@@ -51,6 +51,10 @@ promesse de conformité.
   `FAQPage`.
 - `sitemap.xml` (12 adresses), `robots.txt`, compression et cache dans `.htaccess`, liens
   internes entre pages et pied de page.
+- `llms.txt` à la racine (ajouté le 2026-12-11 à la demande d'Axel) : résumé du site pour les assistants d'IA,
+  généré par `pages.py` à partir des titres et descriptions des pages, donc à jour avec les prix. Utilité non
+  prouvée ; sans effet sur Google. Un mail de démarchage d'un annuaire (FirstIndexed) l'a signalé : ignoré, ni
+  fiche revendiquée ni lien cliqué.
 
 ## Règles
 

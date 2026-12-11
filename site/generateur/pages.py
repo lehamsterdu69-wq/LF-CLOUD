@@ -1,4 +1,4 @@
-# Génère les pages, sitemap.xml, et la barre, le contenu et le pied de page de l’accueil de lfcloud.fr.
+# Génère les pages, sitemap.xml, llms.txt, et la barre, le contenu et le pied de page de l’accueil de lfcloud.fr.
 # Usage depuis la racine du dépôt : python3 site/generateur/pages.py
 import html
 import json
@@ -198,6 +198,23 @@ def rendre(page):
 """
 
 
+def llms_txt():
+    """Résumé du site pour les assistants d’IA (https://llmstxt.org), tiré des pages pour rester à jour."""
+    def lignes(slugs):
+        return "".join(f"- [{PAR_SLUG[s]['titre'].removesuffix(' | LF Cloud')}]({BASE}/{s}/) : {PAR_SLUG[s]['description']}\n" for s in slugs)
+
+    return (
+        "# LF Cloud\n\n"
+        "> LF Cloud aide les entreprises de Lyon, surtout les TPE et PME, à mettre l’IA en place : conseil, IA sur mesure, "
+        "IA en local, formation des équipes et création de sites internet. Les prix sont indicatifs et il n’y a pas de devis en ligne : "
+        "tout commence par un échange gratuit, par écrit, via la page Contact.\n\n"
+        f"- [Accueil]({BASE}/) : présentation de LF Cloud et des offres.\n\n"
+        "## Services\n\n" + lignes([s for s, _ in SERVICES]) +
+        "\n## Pour quels métiers\n\n" + lignes([s for s, _ in METIERS]) +
+        "\n## Informations\n\n" + lignes(["methode", "a-propos", "faq", "contact", "mentions-legales"])
+    )
+
+
 def main():
     for page in PAGES:
         dossier = SITE / page["slug"]
@@ -209,6 +226,8 @@ def main():
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + plan + "</urlset>\n",
         encoding="utf-8")
+
+    (SITE / "llms.txt").write_text(llms_txt(), encoding="utf-8")
 
     accueil = SITE / "index.html"
     texte = accueil.read_text(encoding="utf-8")
