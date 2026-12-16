@@ -339,6 +339,8 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
 .zone-liens a:hover span{text-decoration:underline}
 .zone-liens svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .perso .zone-liens a{color:var(--blue);font-weight:600}
+.perso{position:relative}
+.perso .icone{position:absolute;top:.7rem;right:.8rem;width:72px;height:72px;object-fit:contain;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);pointer-events:none}
 .entreprise{background:linear-gradient(160deg,var(--navy),var(--night));color:#fff;display:flex;flex-direction:column;gap:1.3rem;padding:clamp(1.5rem,4vw,2.25rem);border:0;box-shadow:0 28px 60px -38px rgb(3 27 78 / .8)}
 .entreprise .kicker{color:var(--sky);margin-bottom:.5rem}
 .entreprise .zone-liens a{font-size:clamp(1.15rem,3.6vw,1.6rem);font-weight:600;color:#fff}
@@ -352,6 +354,7 @@ a,button,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-co
   .trois{grid-template-columns:1fr 1fr}
   .entreprise{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:2rem}
   .zone-action{align-items:center;text-align:center}
+  .perso .icone{width:84px;height:84px}
 }
 .duo .tags{gap:.3rem}
 .duo .tags li{font-size:.82rem;padding:.18rem .6rem}

@@ -44,7 +44,8 @@ Sur iPhone, l'écran « Vérification » qui dure plusieurs minutes venait d'une
 - Page Contact (2026-12-16) : trois zones. « L'entreprise » mise en avant (fond sombre :
   `contact@lfcloud.fr`, 04 82 53 44 25, bouton vers le formulaire, lien WhatsApp discret), puis
   « Directeur » (Axel) et « Directeur technique » (Éloi), deux cartes identiques, adresse
-  seulement. Axel veut les associés à égalité : rien ne doit mettre l'un en avant. Bloc dans
+  seulement, avec un petit portrait dessiné (`assets/axel.webp`, `eloi.webp`) en haut à droite, sans
+  cadre ni bordure : fond blanc sur fond blanc, on ne voit que les traits (voulu par Axel). Axel veut les associés à égalité : rien ne doit mettre l'un en avant. Bloc dans
   `generateur/blocs/formulaire.html`, styles `.trois` / `.zone` dans `style.css`.
 - Axel exige un envoi direct : pas d'ouverture de la messagerie du visiteur quand PHP répond.
   `main.js` propose un e-mail prérempli seulement si l'envoi échoue.
@@ -62,7 +63,7 @@ externe (Turnstile, hCaptcha ou reCAPTCHA exigeraient un compte et une clé secr
   `{"ok":false,"raison":"captcha"}` ; `main.js` affiche un message et charge une nouvelle image
   (sans ouvrir la messagerie de secours).
 - Bloc HTML : `generateur/blocs/formulaire.html` ; style `.captcha*` dans `style.css` ; liens
-  `?v=` passés à `style.css?v=19` et `main.js?v=8`.
+  `?v=` passés à `style.css?v=20` et `main.js?v=8`.
 - `mentions-legales` mentionne ce cookie technique (exempté de consentement).
 - Si l'image ne se charge pas (GD absent, erreur 500), `main.js` invite à écrire sur WhatsApp ou
   par e-mail : le formulaire reste bloqué, les autres moyens de contact restent visibles.
