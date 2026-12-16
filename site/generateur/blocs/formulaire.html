@@ -17,6 +17,15 @@
         <label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel" maxlength="30"></label>
       </div>
       <label>Votre message<textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+      <div class="captcha">
+        <p class="captcha-q" id="captcha-q">Vérification anti-robot : recopiez les 5 caractères de l’image.</p>
+        <div class="captcha-ligne">
+          <img id="captcha-image" alt="Image de vérification : 5 caractères à recopier" width="180" height="60">
+          <button class="captcha-btn" id="captcha-renouveler" type="button">Autre image</button>
+        </div>
+        <label>Caractères de l’image<input id="captcha-saisie" name="captcha" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="10" aria-describedby="captcha-q"></label>
+        <p class="small">Image illisible&nbsp;? Écrivez-nous sur WhatsApp ou appelez-nous, c’est plus simple.</p>
+      </div>
       <label class="trap" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
       <p class="small">Ces informations servent uniquement à vous répondre.</p>
       <button class="btn btn-main" type="submit">Envoyer</button>

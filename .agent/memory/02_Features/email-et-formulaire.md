@@ -4,8 +4,8 @@ type: feature
 status: active
 tags: [mail, zimbra, formulaire, contact]
 created: 2026-12-07
-updated: 2026-12-07
-summary: "Deux boîtes Zimbra chez OVH, une redirection contact@, et un formulaire PHP qui envoie aux associés cochés."
+updated: 2026-12-16
+summary: "Deux boîtes Zimbra chez OVH, une redirection contact@, et un formulaire PHP avec captcha à image qui envoie aux associés cochés."
 related: [zone-dns-lfcloud, site-vitrine, equipe-et-roles]
 author: claude
 ---
@@ -39,8 +39,33 @@ Sur iPhone, l'écran « Vérification » qui dure plusieurs minutes venait d'une
   **personnelles** `@lfcloud.fr` cochées.
 - Expéditeur : `noreply@lfcloud.fr`. Réponse JSON `{"ok": …}`.
 - Champ piège anti-robots : `site_web` (doit rester vide).
+- Captcha à image (ajouté le 2026-12-16, voir plus bas).
 - Axel exige un envoi direct : pas d'ouverture de la messagerie du visiteur quand PHP répond.
   `main.js` propose un e-mail prérempli seulement si l'envoi échoue.
+
+## Captcha à image (2026-12-16)
+
+Axel recevait environ 4 démarchages par jour. Choix : captcha **maison**, sans compte ni clé
+externe (Turnstile, hCaptcha ou reCAPTCHA exigeraient un compte et une clé secrète à stocker).
+
+- `site/captcha.php` : image PNG de 5 caractères déformés (GD + FreeType, police
+  `assets/captcha.ttf` = Open Sans Bold réduite aux 32 caractères utilisés). Le code attendu reste
+  dans la **session PHP** (cookie technique `lfc`), jamais dans l'image ni l'URL.
+- `site/contact.php` vérifie après la validation des champs : code à **usage unique**, refusé si
+  la réponse arrive moins de **4 s** après l'image ou plus de **30 min** après. Refus : HTTP 403
+  `{"ok":false,"raison":"captcha"}` ; `main.js` affiche un message et charge une nouvelle image
+  (sans ouvrir la messagerie de secours).
+- Bloc HTML : `generateur/blocs/formulaire.html` ; style `.captcha*` dans `style.css` ; liens
+  `?v=` passés à `style.css?v=18` et `main.js?v=8`.
+- `mentions-legales` mentionne ce cookie technique (exempté de consentement).
+- Si l'image ne se charge pas (GD absent, erreur 500), `main.js` invite à écrire sur WhatsApp ou
+  par e-mail : le formulaire reste bloqué, les autres moyens de contact restent visibles.
+- **Limite** : le captcha protège le formulaire seulement. Les adresses `@lfcloud.fr` restent
+  publiques (liens `mailto:`, `llms.txt`) : les démarchages écrits directement aux adresses ne
+  sont pas arrêtés. Si le spam continue malgré le captcha, étudier Cloudflare Turnstile (compte
+  gratuit, clé secrète à placer côté serveur sans la mettre dans le dépôt).
+- À confirmer par Axel : un vrai message envoyé depuis le site arrive bien (le test local ne
+  peut pas envoyer d'e-mail).
 
 ## Test du 2026-12-07
 

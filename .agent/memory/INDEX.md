@@ -42,10 +42,10 @@ _Une note par fonctionnalité : comportement attendu, règles, cas limites._
 
 | Note | Titre | Type | Statut | Mise à jour | Liens |
 | --- | --- | --- | --- | --- | --- |
-| [[email-et-formulaire]] | E-mail professionnel et formulaire de contact | Feature | Active | 2026-12-07 | 5 |
+| [[email-et-formulaire]] | E-mail professionnel et formulaire de contact | Feature | Active | 2026-12-16 | 5 |
 | [[offre-et-tarifs]] | Offre et tarifs | Feature | Brouillon | 2026-12-09 | 7 |
 | [[referencement-seo]] | Référencement Google (SEO) | Feature | Active | 2026-12-11 | 7 |
-| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-08 | 11 |
+| [[site-vitrine]] | Site vitrine et identité | Feature | Active | 2026-12-16 | 11 |
 
 ## 03_Project_Mgmt — Project Mgmt (7)
 

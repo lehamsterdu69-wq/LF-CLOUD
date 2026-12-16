@@ -392,7 +392,7 @@ PAGES = [
 <p>Si vous nous écrivez sur WhatsApp, vos messages passent par ce service, édité par Meta, selon sa propre politique de confidentialité. Vous pouvez toujours préférer l’e-mail, le formulaire ou le téléphone.</p>
 <p>Elles sont conservées le temps de traiter votre demande, et au plus trois ans après le dernier échange. Comme tout hébergeur, OVH tient des journaux techniques (dont l’adresse IP) pour la sécurité du service.</p>
 <p>Vous pouvez demander l’accès, la correction ou la suppression de vos données, ou vous opposer à leur utilisation, en écrivant aux adresses ci-dessus. Vous pouvez aussi saisir la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.</p>"""),
-("Cookies", """<p>Ce site ne dépose aucun cookie publicitaire ni outil de mesure d’audience.</p>"""),
+("Cookies", """<p>Ce site ne dépose aucun cookie publicitaire ni outil de mesure d’audience. Le formulaire de contact utilise un seul cookie technique de session, créé quand l’image de vérification anti-robot s’affiche, uniquement pour vérifier votre réponse. Il disparaît à la fermeture du navigateur et ne sert à aucun suivi ; il ne demande donc pas votre consentement.</p>"""),
 ("Crédits", """<p>Photos de Lyon sur Unsplash : <a href="https://unsplash.com/fr/photos/h-aFVa7lWMM">Meg von Haartman</a>, <a href="https://unsplash.com/fr/photos/lACDVl97BMQ">Valentina Paurevic</a> et <a href="https://unsplash.com/fr/photos/VC6G1P8_6vA">Thomas K</a>.</p>"""),
 ],
 "faq": [],

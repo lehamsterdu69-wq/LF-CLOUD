@@ -140,7 +140,7 @@
   if (pour) { cases.forEach(function (c) { c.checked = c.value === pour; }); }
 
   var retour = $('#retour'), envoyer = $('button[type="submit"]', form);
-  var messages = { nom: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail valide.', message: 'Écrivez votre message.' };
+  var messages = { nom: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail valide.', message: 'Écrivez votre message.', captcha: 'Recopiez les caractères de l’image.' };
   function verifier(champ) {
     var etiquette = champ.closest('label'), note = $('.erreur', etiquette);
     if (champ.validity.valid && champ.value.trim() !== '') { champ.removeAttribute('aria-invalid'); if (note) { note.remove(); } return true; }
@@ -154,6 +154,15 @@
     champ.addEventListener('input', function () { if (champ.hasAttribute('aria-invalid')) { verifier(champ); } });
   });
   form.noValidate = true;
+
+  // Captcha : l'image est créée par le serveur (captcha.php), le texte attendu reste côté serveur
+  var image = $('#captcha-image', form), saisie = $('#captcha-saisie', form);
+  function nouvelleImage() { saisie.value = ''; image.src = '/captcha.php?t=' + Date.now(); }
+  image.addEventListener('error', function () {
+    retour.textContent = 'La vérification anti-robot ne s’affiche pas. Écrivez-nous sur WhatsApp ou par e-mail, c’est tout aussi simple.';
+  });
+  $('#captcha-renouveler', form).addEventListener('click', function () { nouvelleImage(); saisie.focus(); });
+  nouvelleImage();
 
   // Si le serveur ne peut pas envoyer, on prépare un e-mail à la place
   function secours(data) {
@@ -181,8 +190,14 @@
     fetch(form.getAttribute('action'), { method: 'POST', body: data })
       .then(function (reponse) { return reponse.json(); })
       .then(function (resultat) {
+        if (resultat.raison === 'captcha') {
+          retour.textContent = 'Les caractères ne correspondent pas (ou l’image a expiré). Essayez avec la nouvelle image.';
+          nouvelleImage(); saisie.focus();
+          return;
+        }
         if (!resultat.ok) { throw new Error('refus'); }
         form.reset();
+        nouvelleImage();
         retour.textContent = 'Message envoyé, merci.';
       })
       .catch(function () { secours(data); })

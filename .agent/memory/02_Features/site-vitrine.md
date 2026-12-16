@@ -4,7 +4,7 @@ type: feature
 status: active
 tags: [site, logo, marque, design]
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-16
 summary: "Structure du site en ligne sur lfcloud.fr, identité visuelle et préférences de design d'Axel."
 related: [offre-et-tarifs, referencement-seo, hebergement-ovh, email-et-formulaire]
 author: claude
@@ -25,7 +25,7 @@ Site statique en français, sans framework, dans `site/`. **Une page par entrée
   blocs `generateur/blocs/*.html` (partagés entre accueil et pages). **Ne pas modifier le HTML
   généré**, y compris la barre, le contenu et le pied de `index.html` (seul son `<head>` est manuel) ;
 - le menu reste **visible sur téléphone** (2e ligne de la barre), page courante surlignée ;
-- `404.html` (retour après 6 s), `contact.php`, `.htaccess`, `robots.txt`, `sitemap.xml`.
+- `404.html` (retour après 6 s), `contact.php`, `captcha.php`, `.htaccess`, `robots.txt`, `sitemap.xml`.
 Quand `style.css` ou `main.js` change, augmenter le `?v=` (constantes en tête de `pages.py`
 et liens de `index.html`) : le serveur les garde un mois en cache.
 

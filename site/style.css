@@ -134,6 +134,13 @@ legend{margin-bottom:.6rem;padding:0}
 .form input:not([type=checkbox]),.form textarea{width:100%;padding:.7rem .8rem;border:1px solid #c3d0ea;border-radius:8px;font:inherit;font-size:1rem;color:var(--navy);background:#fff}
 .form textarea{resize:vertical}
 .form .trap{position:absolute;left:-9999px}
+.captcha{display:grid;gap:.6rem}
+.captcha-q{margin:0;font-size:.95rem}
+.captcha-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.captcha-ligne img{display:block;width:180px;height:60px;max-width:100%;border:1px solid #c3d0ea;border-radius:8px;background:var(--mist)}
+.captcha-btn{min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-size:.9rem;cursor:pointer}
+.captcha-btn:hover{border-color:var(--blue)}
+.form input[name=captcha]{max-width:12rem;text-transform:uppercase;letter-spacing:.2em}
 .small{font-size:.85rem}
 .form .btn{align-self:flex-start}
 #retour:empty{display:none}
