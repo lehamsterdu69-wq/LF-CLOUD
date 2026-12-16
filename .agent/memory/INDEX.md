@@ -8,7 +8,7 @@
 > Conventions : [README.md](./README.md) · schéma : [SCHEMA.md](./SCHEMA.md) ·
 > graphe : `npm --prefix .agent run dev` (interface de visualisation).
 >
-> 26 notes · 100 mentions · 68 référence(s) liée(s) · 104 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
+> 26 notes · 101 mentions · 68 référence(s) liée(s) · 105 liens uniques · 0 lien(s) cassé(s) · 0 orpheline(s)
 
 ## 00_Meta — Meta (5)
 
@@ -56,7 +56,7 @@ _Périmètre, jalons, décisions d'organisation, priorités._
 | [[cadre-juridique]] | Cadre juridique | Note | Brouillon | 2026-12-07 | 6 |
 | [[clients-cibles]] | Clients cibles | Note | Brouillon | 2026-12-07 | 4 |
 | [[memory-lifecycle]] | Cycle de vie et triage de la mémoire | Tâche | Active | 2026-12-05 | 2 |
-| [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-08 | 4 |
+| [[equipe-et-roles]] | Équipe et rôles | Note | Active | 2026-12-16 | 4 |
 | [[journal-2026-12-07]] | Journal du 2026-12-07 : lancement de lfcloud.fr | Note | Active | 2026-12-08 | 7 |
 | [[lfcloud-vue-ensemble]] | LF Cloud, vue d'ensemble | Note | Active | 2026-12-07 | 16 |
 | [[taches-lancement]] | Tâches de lancement | Tâche | Active | 2026-12-09 | 8 |

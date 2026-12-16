@@ -4,7 +4,7 @@ type: note
 status: active
 tags: [equipe, roles]
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-16
 summary: "Axel porte le commercial et le business, Éloi la technique."
 related: [lfcloud-vue-ensemble]
 author: claude
@@ -26,6 +26,10 @@ author: claude
   Produit.
 
 Les fiches sont dans cet ordre : Éloi à gauche, Axel à droite ([[site-vitrine]]).
+
+Sur la page Contact (2026-12-16), Axel a demandé les intitulés « Directeur » (lui) et « Directeur
+technique » (Éloi), à égalité visuelle ([[email-et-formulaire]]). Ils diffèrent des intitulés de la
+page L'équipe ci-dessus : à harmoniser si Axel le demande.
 
 ## Disponibilité
 

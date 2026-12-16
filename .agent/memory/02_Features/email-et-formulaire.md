@@ -15,10 +15,11 @@ author: claude
 ## Boîtes (offre OVH Zimbra Starter)
 
 - `axel.legroux@lfcloud.fr` et `eloi.forgeotdarc@lfcloud.fr`.
-- `contact@lfcloud.fr` n'est **pas une boîte** : redirection vers les deux. Axel ne veut pas
-  la voir sur le site. La garder ou la supprimer reste à décider : ne rien supprimer sans sa
-  réponse.
-- Réception testée avec succès le 2026-12-07 sur une boîte. `contact@` pas encore testé.
+- `contact@lfcloud.fr` n'est **pas une boîte** : redirection vers les deux. Depuis le
+  2026-12-16 (demande d'Axel) elle est **affichée sur la page Contact** comme adresse de
+  l'entreprise. Ne pas la supprimer.
+- Réception testée avec succès le 2026-12-07 sur une boîte. `contact@` pas encore testé (à
+  faire par Axel : envoyer un mail à `contact@` et vérifier qu'il arrive aux deux boîtes).
 - Éloi doit changer le mot de passe de sa boîte.
 
 ## Réglages pour un logiciel de messagerie (Mail iPhone, Outlook…)
@@ -40,6 +41,11 @@ Sur iPhone, l'écran « Vérification » qui dure plusieurs minutes venait d'une
 - Expéditeur : `noreply@lfcloud.fr`. Réponse JSON `{"ok": …}`.
 - Champ piège anti-robots : `site_web` (doit rester vide).
 - Captcha à image (ajouté le 2026-12-16, voir plus bas).
+- Page Contact (2026-12-16) : trois zones. « L'entreprise » mise en avant (fond sombre :
+  `contact@lfcloud.fr`, 04 82 53 44 25, bouton vers le formulaire, lien WhatsApp discret), puis
+  « Directeur » (Axel) et « Directeur technique » (Éloi), deux cartes identiques, adresse
+  seulement. Axel veut les associés à égalité : rien ne doit mettre l'un en avant. Bloc dans
+  `generateur/blocs/formulaire.html`, styles `.trois` / `.zone` dans `style.css`.
 - Axel exige un envoi direct : pas d'ouverture de la messagerie du visiteur quand PHP répond.
   `main.js` propose un e-mail prérempli seulement si l'envoi échoue.
 
@@ -56,7 +62,7 @@ externe (Turnstile, hCaptcha ou reCAPTCHA exigeraient un compte et une clé secr
   `{"ok":false,"raison":"captcha"}` ; `main.js` affiche un message et charge une nouvelle image
   (sans ouvrir la messagerie de secours).
 - Bloc HTML : `generateur/blocs/formulaire.html` ; style `.captcha*` dans `style.css` ; liens
-  `?v=` passés à `style.css?v=18` et `main.js?v=8`.
+  `?v=` passés à `style.css?v=19` et `main.js?v=8`.
 - `mentions-legales` mentionne ce cookie technique (exempté de consentement).
 - Si l'image ne se charge pas (GD absent, erreur 500), `main.js` invite à écrire sur WhatsApp ou
   par e-mail : le formulaire reste bloqué, les autres moyens de contact restent visibles.
